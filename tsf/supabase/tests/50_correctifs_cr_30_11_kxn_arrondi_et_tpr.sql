@@ -35,7 +35,8 @@ end
 $$;
 
 -- ---------------------------------------------------------------------------
--- 2. Les flux des sept cas KO du CR (tarif km Isère 1,22 €, 4 km couverts par le forfait).
+-- 2. Les flux des sept cas KO du CR (tarif km Isère 1,22 €, 4 km couverts par le forfait), avec les
+--    indicateurs par trajet de l'Annexe 30 (migration 20261201100000 : cas 15, 16 et 19).
 -- ---------------------------------------------------------------------------
 do $$
 declare
@@ -47,7 +48,7 @@ declare
 begin
   for v_cas, v_attendu in
     select * from (values ('09', '0033275'), ('13', '0021629'), ('14', '0026648'),
-                          ('15', '0057350'), ('16', '0083876'), ('18', '0016775'), ('19', '0033550')) t(c, k)
+                          ('15', '0046702'), ('16', '0085191'), ('18', '0016775'), ('19', '0027938')) t(c, k)
   loop
     v_inv := public.cnda_prepare_case(v_cas, 'Suite 50 — cas ' || v_cas);
     perform public.transition_invoice(v_inv.id, 'a_facturer');
