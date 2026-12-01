@@ -14,6 +14,7 @@ enum B2RenderError: LocalizedError, Equatable {
     case flatteningFailed
     case widgetsRemain(Int)
     case unbalancedPricing
+    case carrierSignatureMismatch
 
     var errorDescription: String? {
         switch self {
@@ -35,6 +36,8 @@ enum B2RenderError: LocalizedError, Equatable {
             "L’aplatissement du document a échoué."
         case let .widgetsRemain(count):
             "Le document final contient encore \(count) champ(s) modifiable(s)."
+        case .carrierSignatureMismatch:
+            "Le tracé de signature du transporteur ne correspond pas à celui enregistré pour cette facture."
         case .unbalancedPricing:
             "La tarification ne se recoupe pas : dépense réelle ≠ part organisme + part assuré."
         }
@@ -99,7 +102,20 @@ struct B2FormRenderer {
     }
 
     /// Produit le document final, aplati et vérifié.
-    func render(_ snapshot: B2InvoiceSnapshot) throws -> Output {
+    ///
+    /// `carrierSignaturePNG` est le tracé privé du transporteur. Son empreinte
+    /// doit être celle que porte l'instantané : un autre tracé est refusé.
+    func render(_ snapshot: B2InvoiceSnapshot, carrierSignaturePNG: Data? = nil) throws -> Output {
+        var carrierSignature: UIImage?
+        if let png = carrierSignaturePNG {
+            let found = SHA256.hash(data: png).map { String(format: "%02x", $0) }.joined()
+            guard found == snapshot.companySignature?.signatureSHA256,
+                  let image = UIImage(data: png) else {
+                throw B2RenderError.carrierSignatureMismatch
+            }
+            carrierSignature = image
+        }
+
         // Le recoupement est refait ici, sur l'instantané reçu : imprimer une
         // facture dont les lignes ne se recoupent pas la rendrait indéfendable
         // devant l'organisme, quelle que soit la faute du serveur.
@@ -131,7 +147,8 @@ struct B2FormRenderer {
             pageIndex += 1
         }
 
-        let flat = try flatten(interactive, templateIndexes: [0] + Array(repeating: 1, count: snapshot.annexSheetCount))
+        let flat = try flatten(interactive, templateIndexes: [0] + Array(repeating: 1, count: snapshot.annexSheetCount),
+                               carrierSignature: carrierSignature)
         let digest = SHA256.hash(data: flat).map { String(format: "%02x", $0) }.joined()
         return Output(pdf: flat, sha256: digest,
                       pageCount: interactive.pageCount, formVersion: Self.formVersion)
@@ -185,6 +202,15 @@ struct B2FormRenderer {
             // suppléments locaux : ») ne dispose que de la largeur restante.
             let available = CGSize(width: widget.bounds.width - (Self.labelShift[name]?.dx ?? 0),
                                    height: widget.bounds.height)
+            // Le modèle limite ces champs à 100 caractères, ce que le détail des suppléments d'un cas à
+            // cinq trajets dépasse (129). Le document final est redessiné par notre propre code : la limite
+            // ne protège rien ici et refuserait un détail pourtant complet (CR CNDA du 30/11/2026 : « détail de
+            // chaque trajet »). Elle est relevée pour ces deux champs seulement, jusqu'à 400 caractères ;
+            // les autres champs gardent leur limite et le refus d'un texte coupé.
+            if Self.supplementDetailFields.contains(name), widget.maximumLength > 0,
+               value.count > widget.maximumLength, value.count <= Self.supplementDetailLimit {
+                widget.maximumLength = value.count
+            }
             guard let fit = Self.fit(value, font: font, in: available,
                                      maximumLength: widget.maximumLength) else {
                 throw B2RenderError.valueDoesNotFit(field: name, value: value)
@@ -218,6 +244,10 @@ struct B2FormRenderer {
     }
 
     // MARK: - Corps du texte
+
+    /// Champs « Détail des suppléments locaux » (page principale et annexe) et leur longueur maximale réelle.
+    static let supplementDetailFields: Set<String> = ["detail_supplements_locaux", "annexe_detail_supplements_locaux"]
+    static let supplementDetailLimit = 400
 
     static let defaultFontSize: CGFloat = 7
     static let annexFontSize: CGFloat = 8
@@ -291,16 +321,27 @@ struct B2FormRenderer {
         "annexe_detail_supplements_locaux": (112, 0),
     ]
 
+    private static func drawLine(
+        _ value: String, in target: CGRect, attributes: [NSAttributedString.Key: Any], cgContext: CGContext
+    ) {
+        UIGraphicsPushContext(cgContext)
+        (value as NSString).draw(with: target, options: [.usesLineFragmentOrigin], attributes: attributes, context: nil)
+        UIGraphicsPopContext()
+    }
+
     /// Un caractère par case : centré sur l'abscisse de sa case, sur la ligne du widget.
     private static func drawBoxedCharacters(
         _ value: String,
         boxes: [(min: CGFloat, max: CGFloat)],
         in rect: CGRect,
+        lineY: CGFloat?,
         attributes: [NSAttributedString.Key: Any],
         font: UIFont,
         cgContext: CGContext
     ) {
-        let y = rect.midY - font.lineHeight / 2
+        // Base du chiffre posée juste au-dessus du trait du bas de la case ; à défaut de mesure,
+        // centré sur le champ.
+        let y = lineY.map { $0 - B2DigitBoxes.digitGap - font.ascender } ?? rect.midY - font.lineHeight / 2
         UIGraphicsPushContext(cgContext)
         for (index, character) in value.enumerated() {
             let glyph = String(character) as NSString
@@ -319,7 +360,11 @@ struct B2FormRenderer {
             var box = widget.bounds
             // Case dont le widget du modèle AcroForm n'est pas sur la case imprimée.
             if let dx = Self.buttonShift[widget.fieldName ?? ""] { box.origin.x += dx }
-            let rect = CGRect(x: box.minX, y: pageHeight - box.maxY, width: box.width, height: box.height)
+            var rect = CGRect(x: box.minX, y: pageHeight - box.maxY, width: box.width, height: box.height)
+            // Page principale : la coche se pose sur le carré IMPRIMÉ, pas sur le widget du modèle.
+            if widget.widgetFieldType == .button, let printed = B2PrintedGeometry.checkboxes[widget.fieldName ?? ""] {
+                rect = printed
+            }
             if widget.widgetFieldType == .button {
                 guard widget.buttonWidgetState == .onState else { continue }
                 let inset = min(rect.width, rect.height) * 0.2
@@ -345,7 +390,33 @@ struct B2FormRenderer {
                    value.count <= boxes.count,
                    value.allSatisfy({ $0.isASCII && ($0.isLetter || $0.isNumber) }) {
                     Self.drawBoxedCharacters(value, boxes: boxes, in: rect,
+                                             lineY: B2DigitBoxes.lineY[widget.fieldName ?? ""],
                                              attributes: attributes, font: font, cgContext: cgContext)
+                    continue
+                }
+                let name = widget.fieldName ?? ""
+                // Cellule ou cadre imprimé : texte centré verticalement dedans.
+                if let cell = B2PrintedGeometry.cells[name] {
+                    let width = cell.width - 3
+                    // Texte sur plusieurs lignes (adresse de départ ou d'arrivée) : le bloc est centré ;
+                    // sur une ligne, c'est la hauteur des chiffres qui est centrée.
+                    let block = (value as NSString).boundingRect(
+                        with: CGSize(width: width, height: .greatestFiniteMagnitude),
+                        options: [.usesLineFragmentOrigin], attributes: attributes, context: nil).height
+                    let top = (widget.isMultiline && block > font.lineHeight * 1.2)
+                        ? cell.midY - block / 2
+                        : cell.midY + font.capHeight / 2 - font.ascender
+                    Self.drawLine(value, in: CGRect(x: cell.minX + 2.5, y: top, width: width, height: max(block, font.lineHeight)),
+                                  attributes: attributes, cgContext: cgContext)
+                    continue
+                }
+                // Trait pointillé imprimé : texte posé juste au-dessus, sans le traverser.
+                if let leader = B2PrintedGeometry.leaderY[name] {
+                    var x = rect.minX + 2, width = rect.width - 4
+                    if let shift = Self.labelShift[name] { x += shift.dx; width -= shift.dx }
+                    Self.drawLine(value, in: CGRect(x: x, y: leader - B2PrintedGeometry.leaderGap - font.ascender,
+                                                    width: width, height: font.lineHeight),
+                                  attributes: attributes, cgContext: cgContext)
                     continue
                 }
                 var padded = rect.insetBy(dx: 2, dy: 1)
@@ -369,7 +440,22 @@ struct B2FormRenderer {
         }
     }
 
-    private func flatten(_ document: PDFDocument, templateIndexes: [Int]) throws -> Data {
+    /// Zone du tracé, page principale, repère UIKit : sous le libellé imprimé
+    /// « Signature de l'entreprise de taxi », à l'intérieur de son cadre.
+    static let carrierSignatureArea = CGRect(x: 310, y: 689, width: 240, height: 21)
+
+    private static func drawSignature(_ image: UIImage, in area: CGRect, cgContext: CGContext) {
+        guard image.size.width > 0, image.size.height > 0 else { return }
+        let scale = min(area.width / image.size.width, area.height / image.size.height)
+        let size = CGSize(width: image.size.width * scale, height: image.size.height * scale)
+        UIGraphicsPushContext(cgContext)
+        image.draw(in: CGRect(x: area.midX - size.width / 2, y: area.midY - size.height / 2,
+                              width: size.width, height: size.height))
+        UIGraphicsPopContext()
+    }
+
+    private func flatten(_ document: PDFDocument, templateIndexes: [Int],
+                         carrierSignature: UIImage?) throws -> Data {
         let background = backgroundData.flatMap { PDFDocument(data: $0) }
         guard document.pageCount > 0 else { throw B2RenderError.flatteningFailed }
 
@@ -396,6 +482,9 @@ struct B2FormRenderer {
                 (ground ?? page).draw(with: .mediaBox, to: cgContext)
                 cgContext.restoreGState()
                 Self.drawValues(of: widgets, pageHeight: bounds.height, in: cgContext)
+                if index == 0, let carrierSignature {
+                    Self.drawSignature(carrierSignature, in: Self.carrierSignatureArea, cgContext: cgContext)
+                }
             }
         }
 

@@ -100,7 +100,13 @@ final class SupabaseB2DocumentRepository: B2DocumentRepository {
         let snapshot = try await snapshot(invoiceID: invoiceID)
         // Le rendu est local et pur : aucune donnée ne repart au serveur avant
         // que le document ne soit produit et vérifié.
-        let output = try renderer.render(snapshot)
+        // Une facture signée par le transporteur ne s'imprime jamais sans son
+        // tracé : le téléchargement qui échoue interrompt la production.
+        var carrierSignature: Data?
+        if let digest = snapshot.companySignature?.signatureSHA256 {
+            carrierSignature = try await signatureImage(sha256: digest)
+        }
+        let output = try renderer.render(snapshot, carrierSignaturePNG: carrierSignature)
 
         let document: InvoiceDocumentDTO
         do {
@@ -131,6 +137,29 @@ final class SupabaseB2DocumentRepository: B2DocumentRepository {
         // document conservé ne prouverait pas ce qui a été transmis.
         guard document.sha256 == output.sha256 else { throw DocumentError.digestMismatch }
         return document
+    }
+
+    /// Le tracé privé du transporteur, retrouvé par son empreinte sous RLS.
+    private func signatureImage(sha256: String) async throws -> Data {
+        struct Row: Decodable { let storage_path: String }
+        do {
+            let rows: [Row] = try await client
+                .from("signature_assets")
+                .select("storage_path")
+                .eq("sha256", value: sha256)
+                .eq("kind", value: SignatureAssetKind.carrierSignature.rawValue)
+                .limit(1)
+                .execute()
+                .value
+            guard let path = rows.first?.storage_path else {
+                throw B2RenderError.carrierSignatureMismatch
+            }
+            return try await client.storage
+                .from(SupabaseSignatureAssetRepository.bucket)
+                .download(path: path)
+        } catch let error as B2RenderError {
+            throw error
+        } catch { throw translate(error) }
     }
 
     func documents(invoiceID: UUID) async throws -> [InvoiceDocumentDTO] {
