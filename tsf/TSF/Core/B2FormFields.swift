@@ -1,4 +1,5 @@
 import Foundation
+import CoreGraphics
 
 /// Les 278 champs canoniques du modèle `606b-09/2025`, et rien d'autre.
 ///
@@ -177,7 +178,29 @@ enum B2Format {
     /// Le NIR imprimé par groupes, comme les cases du formulaire l'attendent.
     static func nir(_ value: String?) -> String {
         guard let value else { return "" }
-        return value.filter { !$0.isWhitespace }
+        // Chiffres et lettres : le département corse du NIR s'écrit 2A ou 2B.
+        return value.filter { $0.isASCII && ($0.isNumber || $0.isLetter) }
+    }
+
+    /// Les chiffres seuls : une case ne porte ni espace, ni tiret, ni barre.
+    static func digits(_ value: String?) -> String {
+        (value ?? "").filter { $0.isASCII && $0.isNumber }
+    }
+
+    /// Un numéro porté par `boxes` cases : chiffres seuls, complétés de zéros à
+    /// gauche (le numéro de facture du fichier B2 compte 9 chiffres : 002026167).
+    /// Un numéro plus long que les cases est rendu tel quel, jamais tronqué.
+    static func boxedNumber(_ value: String?, boxes: Int) -> String {
+        let d = digits(value)
+        guard !d.isEmpty else { return "" }
+        return d.count >= boxes ? d : String(repeating: "0", count: boxes - d.count) + d
+    }
+
+    /// Une date ISO du serveur en JJMMAAAA, une case par chiffre, sans barre.
+    /// Une chaîne non conforme est rendue telle quelle (voir `day(_:)`).
+    static func dayDigits(_ iso: String?) -> String {
+        let printed = day(iso)
+        return printed.count == 10 ? printed.replacingOccurrences(of: "/", with: "") : printed
     }
 
     static func name(first: String, last: String, birth: String?) -> String {
@@ -187,4 +210,36 @@ enum B2Format {
         }
         return printed
     }
+}
+
+/// Les cases à chiffres du 606b-09/2025, mesurées sur le fond officiel
+/// (`606b-09-2025.pdf`) : abscisses de début et de fin de chaque case, en points PDF.
+///
+/// CR CNDA du 30/11/2026 : « les digits doivent être renseignés dans les cases
+/// correspondantes ». Le modèle AcroForm ne porte aucun peigne (`/Comb`), et les
+/// cases du NIR sont groupées 1-2-2-2-3-3-2 avec des intervalles irréguliers : un
+/// texte continu chevauche les cases. Chaque chiffre est donc dessiné au centre de
+/// SA case, d'après ces mesures.
+///
+/// Valeurs relevées sur le fond (pages 1 et 2) ; si le modèle change, son empreinte
+/// (`B2FormRenderer.templateSHA256`) change et ces mesures sont à refaire.
+enum B2DigitBoxes {
+    static let boxes: [String: [(min: CGFloat, max: CGFloat)]] = [
+        "numero_facture": [(305.0, 316.1), (318.2, 329.3), (331.1, 342.2), (344.3, 355.4), (357.2, 368.3), (370.4, 381.5), (383.3, 394.4), (396.5, 407.6), (409.5, 420.5)],
+        "date_facture": [(102.0, 113.1), (115.2, 126.3), (131.7, 142.8), (144.9, 156.0), (161.5, 172.5), (174.6, 185.7), (187.6, 198.7), (200.7, 211.8)],
+        "beneficiaire_immatriculation": [(127.4, 138.4), (143.8, 154.9), (157.0, 168.1), (173.5, 184.6), (186.7, 197.8), (203.2, 214.3), (216.4, 227.5), (233.0, 244.0), (246.3, 257.4), (259.5, 270.6), (276.1, 287.1), (289.4, 300.5), (302.6, 313.7), (324.3, 335.4), (337.4, 348.5)],
+        "beneficiaire_date_naissance": [(107.8, 118.9), (120.9, 132.0), (133.9, 145.0), (147.1, 158.1), (160.0, 171.1), (173.2, 184.3), (186.1, 197.2), (199.3, 210.4)],
+        "assure_immatriculation": [(127.4, 138.4), (143.8, 154.9), (157.0, 168.1), (173.5, 184.6), (186.7, 197.8), (203.2, 214.3), (216.4, 227.5), (233.0, 244.0), (246.3, 257.4), (259.5, 270.6), (276.1, 287.1), (289.4, 300.5), (302.6, 313.7), (324.3, 335.4), (337.4, 348.5)],
+        "prescripteur_numero_am": [(66.4, 77.4), (79.5, 90.6), (92.5, 103.5), (105.6, 116.7), (118.6, 129.7), (131.7, 142.8), (144.7, 155.8), (157.9, 168.9), (170.8, 181.9)],
+        "prescripteur_numero_rpps": [(75.0, 86.1), (88.2, 99.3), (101.1, 112.2), (114.3, 125.4), (127.2, 138.3), (140.4, 151.5), (153.3, 164.4), (166.5, 177.6), (179.5, 190.5), (192.4, 203.5), (205.6, 216.7)],
+        "annexe_numero_facture": [(325.0, 336.1), (338.2, 349.3), (351.1, 362.2), (364.3, 375.4), (377.2, 388.3), (390.4, 401.5), (403.3, 414.4), (416.5, 427.6), (429.5, 440.5)],
+        "annexe_immatriculation": [(126.9, 138.0), (143.4, 154.5), (156.6, 167.6), (173.1, 184.2), (186.3, 197.4), (202.8, 213.9), (216.0, 227.1), (232.5, 243.6), (245.9, 257.0), (259.1, 270.2), (275.6, 286.7), (289.0, 300.1), (302.2, 313.3), (323.8, 334.9), (337.0, 348.1)],
+        "annexe_entreprise_numero_am": [(663.0, 674.1), (676.2, 687.3), (689.2, 700.2), (702.3, 713.4), (715.3, 726.4), (728.4, 739.5), (741.4, 752.5), (754.6, 765.6), (767.5, 778.6)],
+    ]
+
+    /// Les champs dont la valeur est faite de chiffres seuls, un par case.
+    static func isBoxed(_ fieldName: String) -> Bool { boxes[fieldName] != nil }
+
+    /// Le nombre de cases d'un champ (0 s'il n'en a pas).
+    static func count(of fieldName: String) -> Int { boxes[fieldName]?.count ?? 0 }
 }

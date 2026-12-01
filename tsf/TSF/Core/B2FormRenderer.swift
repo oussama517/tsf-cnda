@@ -181,7 +181,11 @@ struct B2FormRenderer {
             if allowed == B2FormField.annexPage, font.pointSize < Self.annexFontSize {
                 font = font.withSize(Self.annexFontSize)
             }
-            guard let fit = Self.fit(value, font: font, in: widget.bounds.size,
+            // Le texte d'un champ dont un libellé imprimé occupe le début (« Détail des
+            // suppléments locaux : ») ne dispose que de la largeur restante.
+            let available = CGSize(width: widget.bounds.width - (Self.labelShift[name]?.dx ?? 0),
+                                   height: widget.bounds.height)
+            guard let fit = Self.fit(value, font: font, in: available,
                                      maximumLength: widget.maximumLength) else {
                 throw B2RenderError.valueDoesNotFit(field: name, value: value)
             }
@@ -281,12 +285,32 @@ struct B2FormRenderer {
     ]
 
     private static let labelShift: [String: (dx: CGFloat, dy: CGFloat)] = [
-        "date_facture": (24, 0),
-        "beneficiaire_date_naissance": (44, 0),
+        // Les dates et numéros à cases ne passent plus par ce décalage : voir `B2DigitBoxes`.
         "centre_paiement_nom_numero": (0, 14),
         "detail_supplements_locaux": (112, 0),
         "annexe_detail_supplements_locaux": (112, 0),
     ]
+
+    /// Un caractère par case : centré sur l'abscisse de sa case, sur la ligne du widget.
+    private static func drawBoxedCharacters(
+        _ value: String,
+        boxes: [(min: CGFloat, max: CGFloat)],
+        in rect: CGRect,
+        attributes: [NSAttributedString.Key: Any],
+        font: UIFont,
+        cgContext: CGContext
+    ) {
+        let y = rect.midY - font.lineHeight / 2
+        UIGraphicsPushContext(cgContext)
+        for (index, character) in value.enumerated() {
+            let glyph = String(character) as NSString
+            let width = glyph.size(withAttributes: attributes).width
+            let box = boxes[index]
+            glyph.draw(at: CGPoint(x: (box.min + box.max) / 2 - width / 2, y: y),
+                       withAttributes: attributes)
+        }
+        UIGraphicsPopContext()
+    }
 
     /// Dessine texte et coches des widgets, en repère UIKit (origine en haut à gauche).
     private static func drawValues(of widgets: [PDFAnnotation], pageHeight: CGFloat, in cgContext: CGContext) {
@@ -315,6 +339,15 @@ struct B2FormRenderer {
                 let font = widget.font ?? UIFont(name: "Helvetica", size: defaultFontSize)
                     ?? UIFont.systemFont(ofSize: defaultFontSize)
                 let attributes: [NSAttributedString.Key: Any] = [.font: font, .foregroundColor: UIColor.black]
+                // Champ à cases (NIR, n° de facture, dates, n° AM, RPPS) : un chiffre par case,
+                // au centre de SA case (CR CNDA du 30/11/2026).
+                if let boxes = B2DigitBoxes.boxes[widget.fieldName ?? ""],
+                   value.count <= boxes.count,
+                   value.allSatisfy({ $0.isASCII && ($0.isLetter || $0.isNumber) }) {
+                    Self.drawBoxedCharacters(value, boxes: boxes, in: rect,
+                                             attributes: attributes, font: font, cgContext: cgContext)
+                    continue
+                }
                 var padded = rect.insetBy(dx: 2, dy: 1)
                 // Champs du modèle dont le rectangle recouvre un libellé imprimé :
                 // le texte démarre après le libellé, comme sur le formulaire papier.
