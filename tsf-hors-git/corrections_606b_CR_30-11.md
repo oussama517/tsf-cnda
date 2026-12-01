@@ -43,7 +43,7 @@ Format proposé (le cahier des charges éditeurs taxi n'est pas dans le dépôt 
 - Modification : ne renseigner qu'un des deux champs dans `B2FormFiller.mainPageValues` / `annexValues`.
 
 ## Dépendances sur les flux (à régénérer avant les papiers)
-- Les papiers doivent reprendre les **nouveaux numéros de facture** et les **nouveaux montants** après régénération des flux : le KXN change pour les cas 15, 16 et 19 (573,50 € / 838,76 € / 335,50 €), donc base, part organisme, part assuré et totaux aussi.
+- Les papiers doivent reprendre les **nouveaux numéros de facture** et les **nouveaux montants** après régénération des flux : le KXN change pour les cas 15, 16 et 19 (467,02 € / 851,91 € / 279,38 €, avec les indicateurs par trajet de l'Annexe 30), donc base, part organisme, part assuré et totaux aussi.
 - Le cas 23 passe sur un nouveau lot (T1 à blanc) : son n° de facture change (aujourd'hui F-2026-153).
 - Régénérer chaque papier à partir du même instantané que le flux, puis recalculer les SHA-256.
 

@@ -26,6 +26,9 @@ CONTRÔLES (sur chaque flux, tel que transmis) :
     majoration appliqués au PRIX UNITAIRE, arrondi au centime à chaque étape) ; sans objet pour les
     cas sans KXN, et pour le cas 15 Bis (tarif km de la Drôme, non vérifié ici) ;
   · TPR (cas 19) : quantité 01, dénombrement = nombre de trajets, prix unitaire et base 0000002 ;
+  · KXN exact des cas 9, 13, 14, 15, 16, 18 et 19 (tarif km Isère 1,22 €) ;
+  · actes traceurs des cas 9, 13, 14, 15, 16, 18 et 19 : quantités identiques à celles de l'Annexe 30 (ils
+    portent le retour à vide, le trajet seul, la nuit et le férié, trajet par trajet) ;
   · cohérence du lot (T1 pos. 23-25 et T0 pos. 50-55) avec la table.
 Chaque papier : PDF lisible, 2 pages au moins pour plus de deux trajets, et « Trajet n° » (détail des
 suppléments par trajet) sur UNE seule page.
@@ -49,6 +52,28 @@ MIN_KM = 4                # distance couverte par le forfait
 ABAT = {1: D(0), 2: D("0.23"), 3: D("0.35")}
 FERIES = {"250714"}
 SAMEDI_DIMANCHE_F = {"250705", "250712", "250720", "250727"}   # dates du cas 22 (majoration F)
+
+
+# Actes traceurs attendus (quantité de chaque code), lus sur les feuilles de flux de l'Annexe 30 :
+# « CONVENTION CAS 9, 13, 14, 15, 16 », « TP CONTRE TP CAS 2 » (cas 18) et « CAS 3 » (cas 19). Ils portent les
+# indicateurs par trajet (retour à vide, trajet seul, nuit, férié) que le seul montant du KXN ne permet pas de
+# vérifier. Un code absent de la liste d'un cas ne doit pas figurer dans le flux.
+TRACEURS = ("NXN", "NXF", "AB0", "AB2", "AB3", "AB4", "RX1", "TPR")
+TRACEURS_ATTENDUS = {
+    "09": {"NXF": "01", "RX1": "01"},
+    "13": {"NXN": "01", "AB3": "01", "RX1": "01"},
+    "14": {"NXF": "01", "AB0": "01", "RX1": "01"},
+    "15": {"NXN": "01", "NXF": "01", "AB3": "01", "AB4": "01", "RX1": "01"},
+    "16": {"NXN": "01", "NXF": "02", "AB0": "02", "AB2": "02", "RX1": "02"},
+    "18": {"NXN": "01", "RX1": "01", "TPR": "01"},
+    "19": {"NXN": "01", "NXF": "01", "RX1": "01", "TPR": "01"},
+}
+
+
+# KXN attendu (prix unitaire = base) des cas KO, tarif km Isère 1,22 €, avec les indicateurs par trajet de
+# l'Annexe 30. Le cas 16 en a besoin : ses traceurs ont les mêmes quantités quel que soit le trajet à vide.
+KXN_ATTENDU = {"09": "0033275", "13": "0021629", "14": "0026648", "15": "0046702",
+               "16": "0085191", "18": "0016775", "19": "0027938"}
 
 
 class Anomalie(Exception):
@@ -137,6 +162,14 @@ def verifier_flux(cas, ligne, flux):
         if not trouve:
             raise Anomalie(f"cas {cas} : KXN {attendu} € non conforme à la règle de l'Annexe 30 "
                            f"(prix unitaire arrondi au centime à chaque étape)")
+    if cas in KXN_ATTENDU and (not kxn or kxn[0]["base"] != KXN_ATTENDU[cas]):
+        lu = kxn[0]["base"] if kxn else "absent"
+        raise Anomalie(f"cas {cas} : KXN {lu} ≠ {KXN_ATTENDU[cas]} attendu (Annexe 30, tarif km 1,22 €)")
+    if cas in TRACEURS_ATTENDUS:
+        lus = {a["code"]: a["qty"] for a in flux["acts"] if a["code"] in TRACEURS}
+        if lus != TRACEURS_ATTENDUS[cas]:
+            raise Anomalie(f"cas {cas} : actes traceurs {dict(sorted(lus.items()))} ≠ attendus (Annexe 30) "
+                           f"{dict(sorted(TRACEURS_ATTENDUS[cas].items()))}")
     tpr = [a for a in flux["acts"] if a["code"] == "TPR"]
     if cas == "19":
         if len(tpr) != 1:

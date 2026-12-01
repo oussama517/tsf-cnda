@@ -27,19 +27,26 @@ Règle de l'annexe 30 : `prix_km × (1 + coef vide)` arrondi au centime, puis `�
 (distance − 4 km), puis abattement sur le total.
 Vérifiée sur l'annexe 30 : cas 4 (95,58), 8 (63,18), 9 (79,17), 11 (59,84), 13 (51,46), 14 (135,64).
 
-| Lot | Cas | KXN envoyé | KXN selon l'annexe (tarif km 1,22 €) | Écart |
+| Lot | Cas | KXN envoyé | KXN selon l'annexe 30 (tarif km 1,22 €) | Écart |
 |---|---|---|---|---|
 | 160 | 9 | 332,15 | 332,75 | +0,60 |
 | 162 | 13 | 215,90 | 216,29 | +0,39 |
 | 163 | 14 | 265,99 | 266,48 | +0,49 |
-| 164 | 15 | 572,93 | 573,50 | +0,57 |
-| 165 | 16 | 838,30 | 838,76 | +0,46 |
+| 164 | 15 | 572,93 | **467,02** | −105,91 |
+| 165 | 16 | 838,30 | **851,91** | +13,61 |
 | 167 | 18 | 167,45 | 167,75 | +0,30 |
-| 168 | 19 | 334,90 | 335,50 | +0,60 |
+| 168 | 19 | 334,90 | **279,38** | −55,52 |
 
 Ce sont exactement les 7 cas signalés KO KXN par le CNDA. Les autres flux KXN (cas 3, 4, 11, 17, 20, 21, 22, et les anciens lots) n'ont aucun écart.
-Les valeurs du tableau sont indicatives (tarif km 1,22 € supposé, retours à vide déduits des montants envoyés) ; les montants
-dérivés (base remboursable, AMO, AMC, T5, T6) changent aussi.
+Les valeurs du tableau sont indicatives (tarif km 1,22 € supposé) ; les montants dérivés (base remboursable, AMO, AMC, T5, T6) changent aussi.
+
+**Mise à jour du 01/12/2026 — indicateurs par trajet.** Pour les cas 9, 13, 14 et 18, l'écart vient seulement de l'arrondi. Pour les
+cas 15, 16 et 19, la comparaison avec la feuille « LISTE DES CAS ANNEXE 30 » (retour à vide et trajet seul, trajet par trajet)
+montre en plus trois écarts de la bibliothèque de cas, corrigés par la migration `20261201100000` :
+- **cas 15** : le trajet 3 (4 patients) n'est pas « trajet seul » (abattement 37 %, traceur AB4 au lieu d'AB0) ;
+- **cas 16** : retour à vide sur les trajets 3 et 5, et non 4 et 5 ;
+- **cas 19** : retour à vide sur un seul trajet (RX1 en quantité 01), et non sur les deux.
+Avec la seule correction d'arrondi, ces trois cas auraient donné 573,50 / 838,76 / 335,50 € : ces valeurs sont donc à ne plus utiliser.
 
 ## 3. Cas 19 (lot 168) : TPR — quantité d'actes et base de remboursement
 
