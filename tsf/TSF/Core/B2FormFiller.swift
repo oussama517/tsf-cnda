@@ -30,6 +30,28 @@ enum B2FormFiller {
         return B2Format.euros(cents)
     }
 
+    /// Le détail des suppléments locaux, TRAJET PAR TRAJET (CR CNDA du 30/11/2026 :
+    /// « le détail des suppléments locaux doit préciser le détail de chaque trajet »).
+    ///
+    /// `firstNumber` est le numéro du premier trajet de la liste dans la facture : un
+    /// feuillet d'annexe numérote ses trajets à la suite des feuillets précédents.
+    /// Un trajet sans supplément n'apparaît pas. Exemple :
+    /// « Trajet n° 1 : 01 = 7,11 € ; Trajet n° 2 : 01 + 03 = 18,22 € ».
+    static func supplementDetail(of trips: [B2InvoiceSnapshot.Transport], firstNumber: Int = 1) -> String {
+        var parts: [String] = []
+        for (offset, trip) in trips.enumerated() {
+            guard let cents = trip.localSupplementCents, cents > 0 else { continue }
+            let codes = (trip.localSupplementCode ?? "")
+                .split(whereSeparator: { !$0.isNumber })
+                .map(String.init)
+                .joined(separator: " + ")
+            let amount = B2Format.euros(cents)
+            let label = "Trajet n° \(firstNumber + offset)"
+            parts.append(codes.isEmpty ? "\(label) : \(amount)" : "\(label) : \(codes) = \(amount)")
+        }
+        return parts.joined(separator: " ; ")
+    }
+
     // MARK: - Page principale
 
     static func mainPageValues(
@@ -49,8 +71,11 @@ enum B2FormFiller {
         case "assure":    values.checked.insert("volet_assure")
         default:          values.checked.insert("volet_taxi")
         }
-        values.text["date_facture"] = B2Format.day(invoice.issuedOn)
-        values.text["numero_facture"] = invoice.number
+        // Cases à chiffres (CR CNDA du 30/11/2026) : JJMMAAAA, une case par chiffre ; le
+        // numéro de facture est celui du fichier B2 (9 chiffres, 002026167).
+        values.text["date_facture"] = B2Format.dayDigits(invoice.issuedOn)
+        values.text["numero_facture"] = B2Format.boxedNumber(
+            invoice.number, boxes: B2DigitBoxes.count(of: "numero_facture"))
         if company.b2AgreementNumber?.trimmed.isEmpty == false {
             values.checked.insert("teletransmission_b2_sefi")
         }
@@ -59,7 +84,7 @@ enum B2FormFiller {
         values.text["beneficiaire_nom_prenoms"] = B2Format.name(
             first: beneficiary.firstName, last: beneficiary.lastName, birth: beneficiary.birthName)
         values.text["beneficiaire_immatriculation"] = B2Format.nir(beneficiary.nir)
-        values.text["beneficiaire_date_naissance"] = B2Format.day(beneficiary.birthDate)
+        values.text["beneficiaire_date_naissance"] = B2Format.dayDigits(beneficiary.birthDate)
         values.text["centre_paiement_nom_numero"] =
             [beneficiary.paymentCenter, beneficiary.mutualSection]
                 .compactMap { $0?.trimmed.isEmpty == false ? $0 : nil }
@@ -91,8 +116,8 @@ enum B2FormFiller {
         values.text["prescripteur_nom_prenoms"] = prescriber.map {
             B2Format.name(first: $0.firstName, last: $0.lastName, birth: nil)
         } ?? ""
-        values.text["prescripteur_numero_am"] = prescriber?.amNumber ?? ""
-        values.text["prescripteur_numero_rpps"] = prescriber?.rpps ?? ""
+        values.text["prescripteur_numero_am"] = B2Format.digits(prescriber?.amNumber)
+        values.text["prescripteur_numero_rpps"] = B2Format.digits(prescriber?.rpps)
         values.text["structure_raison_sociale"] = prescriber?.structureName ?? ""
         // Le formulaire attend la valeur ET son type : un numéro seul ne dit
         // pas s'il s'agit d'un AM, d'un FINESS ou d'un SIRET.
@@ -114,7 +139,11 @@ enum B2FormFiller {
         }
 
         // --- Tarification ---------------------------------------------------
-        values.text["detail_supplements_locaux"] = invoice.localSupplementDetail ?? ""
+        // Le détail ne figure QUE sur la facture ou sur son annexe, selon ce qui est rempli
+        // (CR CNDA du 30/11/2026) : au-delà de deux trajets, les trajets vont en annexe et
+        // le détail aussi ; la page principale n'en porte alors aucun.
+        values.text["detail_supplements_locaux"] =
+            snapshot.orderedTransports.count > 2 ? "" : supplementDetail(of: trips)
         values.text["nombre_total_trajets"] = String(snapshot.orderedTransports.count)
         // FX1 et FX2 s'excluent.
         if invoice.forfaitKind == "fx2" {
@@ -252,7 +281,8 @@ enum B2FormFiller {
         let invoice = snapshot.invoice
         let trips = annexTrips(of: snapshot, sheet: sheet)
 
-        values.text["annexe_numero_facture"] = invoice.number
+        values.text["annexe_numero_facture"] = B2Format.boxedNumber(
+            invoice.number, boxes: B2DigitBoxes.count(of: "annexe_numero_facture"))
         values.text["annexe_feuillet_numero"] = "\(sheet + 1) / \(max(snapshot.annexSheetCount, 1))"
         values.text["annexe_immatriculation"] = B2Format.nir(snapshot.beneficiary.nir)
         values.text["annexe_personne_transportee"] = B2Format.name(
@@ -262,7 +292,7 @@ enum B2FormFiller {
         values.text["annexe_assure_nom_prenoms"] = snapshot.insured.map {
             B2Format.name(first: $0.firstName, last: $0.lastName, birth: $0.birthName)
         } ?? ""
-        values.text["annexe_entreprise_numero_am"] = snapshot.company.amNumber ?? ""
+        values.text["annexe_entreprise_numero_am"] = B2Format.digits(snapshot.company.amNumber)
         // Le cachet permanent de la société, distinct de la signature manuelle
         // du transporteur : le confondre reviendrait à signer d'avance.
         values.text["annexe_entreprise_cachet"] = ""
@@ -272,7 +302,9 @@ enum B2FormFiller {
             values.merge(annexTripValues(trip, index: index, timeZone: timeZone))
         }
 
-        values.text["annexe_detail_supplements_locaux"] = invoice.localSupplementDetail ?? ""
+        // Détail trajet par trajet, numéroté à la suite des feuillets précédents.
+        values.text["annexe_detail_supplements_locaux"] =
+            supplementDetail(of: trips, firstNumber: sheet * 10 + 1)
         if invoice.subrogation { values.checked.insert("annexe_subrogation") }
         if invoice.sharedTransportRefused { values.checked.insert("annexe_refus_transport_partage") }
         // L'attestation du feuillet n'est cochée que si TOUS les trajets qu'il

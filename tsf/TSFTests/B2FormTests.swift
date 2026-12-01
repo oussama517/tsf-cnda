@@ -235,6 +235,84 @@ final class B2FormTests: XCTestCase {
         XCTAssertEqual(values.text["attestation_signature"], "")
     }
 
+    // MARK: - CR CNDA du 30/11/2026 : cases à chiffres et détail des suppléments
+
+    func testBoxedHelpersKeepOnlyDigits() {
+        XCTAssertEqual(B2Format.dayDigits("1958-02-23"), "23021958")
+        XCTAssertEqual(B2Format.dayDigits(nil), "")
+        // Une chaîne non conforme reste visible plutôt que d'être masquée.
+        XCTAssertEqual(B2Format.dayDigits("pas-une-date"), "pas-une-date")
+        XCTAssertEqual(B2Format.boxedNumber("F-2026-167", boxes: 9), "002026167")
+        XCTAssertEqual(B2Format.boxedNumber("", boxes: 9), "")
+        XCTAssertEqual(B2Format.boxedNumber("1234567890", boxes: 9), "1234567890")   // jamais tronqué
+        XCTAssertEqual(B2Format.nir("2 75 12 26 220 075 01"), "275122622007501")
+        XCTAssertEqual(B2Format.nir("1 79 2A 26 220 075 01"), "1792A2622007501")   // Corse
+    }
+
+    func testBoxGeometryMatchesTheOfficialForm() {
+        // Nombre de cases mesuré sur le fond 606b-09/2025.
+        let expected: [String: Int] = [
+            "numero_facture": 9, "date_facture": 8,
+            "beneficiaire_immatriculation": 15, "assure_immatriculation": 15,
+            "beneficiaire_date_naissance": 8,
+            "prescripteur_numero_am": 9, "prescripteur_numero_rpps": 11,
+            "annexe_numero_facture": 9, "annexe_immatriculation": 15, "annexe_entreprise_numero_am": 9
+        ]
+        for (name, count) in expected {
+            XCTAssertEqual(B2DigitBoxes.count(of: name), count, name)
+            XCTAssertTrue(B2FormField.mainPage.contains(name) || B2FormField.annexPage.contains(name), name)
+            // Les cases se suivent de gauche à droite, sans se chevaucher.
+            let boxes = B2DigitBoxes.boxes[name] ?? []
+            for (left, right) in zip(boxes, boxes.dropFirst()) {
+                XCTAssertLessThan(left.max, right.min, name)
+            }
+        }
+    }
+
+    func testDigitFieldsCarryOnlyDigitsOneForEachBox() {
+        let main = B2FormFiller.mainPageValues(for: makeSnapshot(), timeZone: Self.paris)
+        XCTAssertEqual(main.text["numero_facture"], "002026777")
+        XCTAssertEqual(main.text["date_facture"], "21082026")
+        XCTAssertEqual(main.text["beneficiaire_date_naissance"], "23021958")
+        XCTAssertEqual(main.text["beneficiaire_immatriculation"], "299999900000071")
+        XCTAssertEqual(main.text["prescripteur_numero_am"], "991122334")
+        XCTAssertEqual(main.text["prescripteur_numero_rpps"], "10101010101")
+        for name in B2DigitBoxes.boxes.keys where main.text[name] != nil {
+            let value = main.text[name] ?? ""
+            XCTAssertLessThanOrEqual(value.count, B2DigitBoxes.count(of: name), name)
+            XCTAssertTrue(value.allSatisfy { $0.isASCII && ($0.isNumber || $0.isLetter) }, "\(name) : « \(value) »")
+        }
+        let annex = B2FormFiller.annexPageValues(for: makeSnapshot(trips: 3), sheet: 0, timeZone: Self.paris)
+        XCTAssertEqual(annex.text["annexe_numero_facture"], "002026777")
+        XCTAssertEqual(annex.text["annexe_entreprise_numero_am"], "990123456")
+    }
+
+    func testSupplementDetailNamesEveryTripAndItsCodes() {
+        let trips = [
+            makeTrip(leg: 1, departure: "2026-08-20T06:45:00Z", arrival: "2026-08-20T07:20:00Z", supplement: "01"),
+            makeTrip(leg: 2, departure: "2026-08-20T08:45:00Z", arrival: "2026-08-20T09:20:00Z"),
+            makeTrip(leg: 3, departure: "2026-08-21T06:45:00Z", arrival: "2026-08-21T07:20:00Z", supplement: "01-03")
+        ]
+        XCTAssertEqual(B2FormFiller.supplementDetail(of: trips),
+                       "Trajet n° 1 : 01 = 7,11 € ; Trajet n° 3 : 01 + 03 = 7,11 €")
+        // Un feuillet numérote ses trajets à la suite des précédents.
+        XCTAssertEqual(B2FormFiller.supplementDetail(of: [trips[0]], firstNumber: 11), "Trajet n° 11 : 01 = 7,11 €")
+        XCTAssertEqual(B2FormFiller.supplementDetail(of: [trips[1]]), "")
+    }
+
+    func testSupplementDetailAppearsOnlyOnTheMainPageOrOnTheAnnexNeverBoth() {
+        // Deux trajets ou moins : pas d'annexe, le détail est sur la facture.
+        let two = makeSnapshot(trips: 2)
+        XCTAssertEqual(B2FormFiller.mainPageValues(for: two, timeZone: Self.paris).text["detail_supplements_locaux"],
+                       "Trajet n° 1 : 01 = 7,11 €")
+        XCTAssertEqual(two.annexSheetCount, 0)
+        // Plus de deux trajets : tout est en annexe, le détail y est et la facture n'en porte aucun.
+        let three = makeSnapshot(trips: 3)
+        XCTAssertEqual(B2FormFiller.mainPageValues(for: three, timeZone: Self.paris).text["detail_supplements_locaux"], "")
+        XCTAssertEqual(B2FormFiller.annexPageValues(for: three, sheet: 0, timeZone: Self.paris)
+            .text["annexe_detail_supplements_locaux"], "Trajet n° 1 : 01 = 7,11 €")
+    }
+
     func testSupplementIsPrintedInEuros() {
         // CR CNDA du 25/11/2026 : la case « supplément local » attend le montant en euros.
         let values = B2FormFiller.mainPageValues(for: makeSnapshot(), timeZone: Self.paris)
@@ -576,7 +654,8 @@ final class B2FormTests: XCTestCase {
         let renderer = try makeRenderer()
         let text = textOf(try renderer.render(makeSnapshot()).pdf)
         XCTAssertTrue(text.contains("86,68"), "Le total ne figure pas dans le document rendu.")
-        XCTAssertTrue(text.contains("F-2026-777"), "Le numéro de facture ne figure pas.")
+        // Le numéro de facture se dessine chiffre par chiffre dans ses cases : sa preuve est
+        // la valeur de champ (voir testDigitFieldsCarryOnlyDigitsOneForEachBox).
     }
 
     private func textOf(_ pdf: Data) -> String {
