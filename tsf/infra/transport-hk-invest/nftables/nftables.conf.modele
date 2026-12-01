@@ -1,0 +1,72 @@
+#!/usr/sbin/nft -f
+# =============================================================================
+# Pare-feu du serveur de transport HK INVEST. Installé en /etc/nftables.conf.
+#
+# Serveur DÉDIÉ : tout est refusé, sauf ce que la télétransmission exige.
+#   entrée : 25 (retours du RSV), 465 (dépôt TSF), 995 (relève TSF),
+#            80 (renouvellement Let's Encrypt), 22 (administration seulement) ;
+#   sortie : 25 vers le MX du RSV et lui seul, DNS, NTP, 80/443 (mises à jour,
+#            Let's Encrypt), 389 vers l'annuaire OSI (preuve croisée) ;
+#   réseau : bail DHCPv4 et découverte des voisins IPv6, sans lesquels l'instance
+#            perd ses adresses.
+# TSF tourne sur Supabase Edge, dont les adresses ne sont pas fixes : 465 et 995
+# restent ouverts, protégés par l'authentification et fail2ban.
+# =============================================================================
+flush ruleset
+
+define MX_RSV = { ${RSV_MX_IPV4} }
+define PASSERELLES_RSV = { ${RSV_EMETTEURS} }
+define ADMIN_SSH = { ${ADMIN_SSH_CIDR} }
+define ANNUAIRE_OSI = { 194.206.122.25 }
+
+table inet filtre {
+  chain entree {
+    type filter hook input priority filter; policy drop;
+    ct state established,related accept
+    ct state invalid drop
+    iif "lo" accept
+    icmp type { echo-request, destination-unreachable, time-exceeded } limit rate 10/second accept
+    # IPv6 : sans découverte des voisins ni annonces du routeur, plus rien ne
+    # passe en IPv6 — or le nom de l'hôte peut porter un AAAA.
+    icmpv6 type { nd-neighbor-solicit, nd-neighbor-advert, nd-router-advert, destination-unreachable, packet-too-big, time-exceeded, parameter-problem } accept
+    icmpv6 type echo-request limit rate 10/second accept
+    # Réponses DHCPv4 : chez Scaleway, l'IPv4 de l'instance est un bail de 6 h.
+    udp sport 67 udp dport 68 accept
+
+    tcp dport 22 ip saddr $ADMIN_SSH accept
+
+    # Les retours arrivent des passerelles du RSV. On les accepte d'où qu'ils
+    # viennent — un 4000 perdu coûterait un test —, mais on trace le reste.
+    tcp dport 25 ip saddr != $PASSERELLES_RSV log prefix "tsf-smtp25-hors-rsv " level info
+    tcp dport 25 accept
+
+    tcp dport { 465, 995 } accept
+    tcp dport 80 accept
+  }
+
+  chain transfert {
+    type filter hook forward priority filter; policy drop;
+  }
+
+  chain sortie {
+    type filter hook output priority filter; policy drop;
+    ct state established,related accept
+    oif "lo" accept
+    # Réponses de sshd : la session qui active ce pare-feu, ouverte avant lui,
+    # n'est pas encore suivie par conntrack ; sans cette règle, elle se fige.
+    tcp sport 22 accept
+    udp dport { 53, 123 } accept
+    tcp dport 53 accept
+    # Renouvellement du bail DHCPv4 : sans lui, l'instance perd son IPv4.
+    udp sport 68 udp dport 67 accept
+    icmpv6 type { nd-neighbor-solicit, nd-neighbor-advert, nd-router-solicit, echo-request } accept
+
+    # La seule destination SMTP de ce serveur : le MX du RSV.
+    tcp dport 25 ip daddr $MX_RSV accept
+    tcp dport 25 log prefix "tsf-smtp25-sortie-refusee " level warn drop
+
+    tcp dport { 80, 443 } accept
+    tcp dport 389 ip daddr $ANNUAIRE_OSI accept
+    icmp type echo-request accept
+  }
+}

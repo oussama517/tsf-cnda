@@ -1,0 +1,3 @@
+# Alias du domaine ${DOMAINE_B2}. Rien ne part vers l'extérieur : le pare-feu
+# n'autorise la sortie sur le port 25 que vers le MX du RSV.
+abuse@${DOMAINE_B2}    postmaster@${DOMAINE_B2}

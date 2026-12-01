@@ -1,0 +1,71 @@
+# =============================================================================
+# Dovecot — la BAL technique HK INVEST. Installé en
+# /etc/dovecot/conf.d/99-bal-technique.conf ; lu après les fichiers Debian.
+#
+#   * POP3 en TLS implicite (995) et rien d'autre : pas de POP3 en clair, pas
+#     d'IMAP — TSF relève en POP3 (pop3.ts), par UIDL, sans supprimer ;
+#   * livraison par LMTP depuis Postfix, en Maildir ;
+#   * comptes virtuels, mots de passe en SHA512-CRYPT dans un fichier à part :
+#     aucun compte Unix ne peut ouvrir la boîte.
+# =============================================================================
+
+protocols = pop3 lmtp
+listen = *, ::
+
+ssl = required
+ssl_cert = </etc/letsencrypt/live/${HOTE_MX}/fullchain.pem
+ssl_key = </etc/letsencrypt/live/${HOTE_MX}/privkey.pem
+ssl_min_protocol = TLSv1.2
+disable_plaintext_auth = yes
+auth_mechanisms = plain login
+
+mail_location = maildir:/var/vmail/%d/%n/Maildir
+first_valid_uid = 5000
+last_valid_uid = 5000
+
+passdb {
+  driver = passwd-file
+  args = scheme=SHA512-CRYPT username_format=%u /etc/dovecot/bal_techniques.passwd
+}
+
+userdb {
+  driver = static
+  args = uid=vmail gid=vmail home=/var/vmail/%d/%n
+}
+
+service pop3-login {
+  inet_listener pop3 {
+    port = 0
+  }
+  inet_listener pop3s {
+    port = 995
+    ssl = yes
+  }
+}
+
+# Postfix livre ici (virtual_transport = lmtp:unix:private/dovecot-lmtp).
+service lmtp {
+  unix_listener /var/spool/postfix/private/dovecot-lmtp {
+    mode = 0600
+    user = postfix
+    group = postfix
+  }
+}
+
+# Postfix authentifie TSF par ici (smtpd_sasl_path = private/auth).
+service auth {
+  unix_listener /var/spool/postfix/private/auth {
+    mode = 0660
+    user = postfix
+    group = postfix
+  }
+}
+
+protocol lmtp {
+  postmaster_address = postmaster@${DOMAINE_B2}
+}
+
+protocol pop3 {
+  # Identifiant stable par message : la relève de TSF s'y fie (UIDL).
+  pop3_uidl_format = %08Xu%08Xv
+}

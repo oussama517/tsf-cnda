@@ -1,0 +1,5 @@
+# Le relais n'achemine que vers le Réseau Santé Social : XXYYY@YYY.XX.rss.fr
+# (ETS-DT-001 § 4.1.3) et les BAL AMC du même domaine. Tout le reste est
+# refusé, même pour un client authentifié.
+/\.rss\.fr$/    OK
+/./             REJECT 5.7.1 Destinataire hors RSS : ce relais n'achemine que vers *.rss.fr

@@ -1,0 +1,85 @@
+# =============================================================================
+# Postfix — relais de télétransmission HK INVEST (VALID-PTV-001 v1.06).
+# Rendu par installer.sh : seules ${DOMAINE_B2} et ${HOTE_MX} sont remplacées ;
+# les variables Postfix ($myhostname, ${data_directory}…) restent telles quelles.
+#
+# Rôles :
+#   port 25  : reçoit les retours du RSV pour la BAL technique ; ne relaie pour
+#              personne ;
+#   port 465 : TSF, authentifié, dépose ses flux — vers *.rss.fr seulement
+#              (voir master.cf.ajout) ;
+#   sortie   : remise au MX du RSV sur le port 25.
+# =============================================================================
+
+# --- Identité ----------------------------------------------------------------
+myhostname = ${HOTE_MX}
+mydomain = ${DOMAINE_B2}
+myorigin = $mydomain
+# Le domaine de la BAL est virtuel : rien n'est livré en local Unix.
+mydestination = localhost
+mynetworks = 127.0.0.0/8 [::1]/128
+inet_interfaces = all
+# Réception en IPv4 et en IPv6 : si le nom de l'hôte porte un AAAA, TSF ou une
+# passerelle peuvent s'y présenter. Émission : le MX du RSV n'a qu'une IPv4, et
+# c'est elle qui est préférée partout.
+inet_protocols = all
+smtp_address_preference = ipv4
+smtpd_banner = $myhostname ESMTP
+# Le nom annoncé au MX du RSV est celui du PTR.
+smtp_helo_name = $myhostname
+biff = no
+append_dot_mydomain = no
+compatibility_level = 3.6
+
+# RG_EM120 : 7 Mo de fichier au plus, compressé ou non ; le base 64 et l'objet
+# CMS l'alourdissent d'un tiers. 15 Mo laissent la marge.
+message_size_limit = 15728640
+
+# --- La BAL technique, livrée à Dovecot --------------------------------------
+virtual_mailbox_domains = ${DOMAINE_B2}
+virtual_mailbox_maps = texthash:/etc/postfix/bal_techniques
+virtual_alias_maps = texthash:/etc/postfix/alias_b2
+virtual_transport = lmtp:unix:private/dovecot-lmtp
+
+# --- Port 25 : on reçoit, on ne relaie pour personne -------------------------
+smtpd_sasl_auth_enable = no
+smtpd_helo_required = yes
+disable_vrfy_command = yes
+smtpd_relay_restrictions = permit_mynetworks, reject_unauth_destination
+smtpd_recipient_restrictions =
+    reject_unauth_pipelining,
+    reject_non_fqdn_recipient,
+    permit_mynetworks,
+    reject_unauth_destination
+
+# --- TLS ---------------------------------------------------------------------
+smtpd_tls_cert_file = /etc/letsencrypt/live/${HOTE_MX}/fullchain.pem
+smtpd_tls_key_file = /etc/letsencrypt/live/${HOTE_MX}/privkey.pem
+smtpd_tls_security_level = may
+smtpd_tls_protocols = >=TLSv1.2
+smtpd_tls_mandatory_protocols = >=TLSv1.2
+smtpd_tls_loglevel = 1
+# Vers le RSV : STARTTLS s'il est proposé. ETS-DT-001 n'exige pas de TLS de
+# canal — l'exigence est le chiffrement S/MIME du contenu, que TSF applique ;
+# exiger TLS ferait échouer la remise si la passerelle ne le propose pas.
+smtp_tls_security_level = may
+smtp_tls_loglevel = 1
+smtp_tls_session_cache_database = btree:${data_directory}/smtp_scache
+
+# --- Avis d'acheminement -----------------------------------------------------
+# TSF demande l'avis de non-remise (ETS-DT-001 § 4.1.6 : NOTIFY=SUCCESS,
+# FAILURE,DELAY). Les avis reviennent dans la BAL technique, où la relève les
+# classe. Un échec doit se savoir vite : un jour, pas cinq.
+delay_warning_time = 4h
+maximal_queue_lifetime = 1d
+bounce_queue_lifetime = 1d
+
+# --- DKIM (OpenDKIM) ---------------------------------------------------------
+milter_default_action = accept
+milter_protocol = 6
+smtpd_milters = inet:127.0.0.1:8891
+non_smtpd_milters = $smtpd_milters
+
+# --- Journal -----------------------------------------------------------------
+# journalctl -u postfix porte l'identifiant de file et la réponse du MX du RSV
+# (« 250 … queued as … ») : c'est la preuve de remise, à garder avec la trace.

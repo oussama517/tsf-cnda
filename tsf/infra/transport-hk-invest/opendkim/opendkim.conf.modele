@@ -1,0 +1,23 @@
+# =============================================================================
+# OpenDKIM — signe ce que TSF dépose (soumission ORIGINATING, port 465), et
+# vérifie ce qui arrive. Installé en /etc/opendkim.conf.
+#
+# La signature ne touche pas au contenu : l'objet S/MIME, déjà chiffré, reste
+# octet pour octet ce que TSF a produit. Elle ajoute un en-tête d'environ 500
+# octets, loin des 16 Ko d'en-têtes qu'ETS-DT-001 § 4.1.6 autorise.
+# =============================================================================
+Syslog                  yes
+UMask                   007
+UserID                  opendkim
+Mode                    sv
+Canonicalization        relaxed/simple
+SignatureAlgorithm      rsa-sha256
+OversignHeaders         From
+KeyTable                refile:/etc/opendkim/KeyTable
+SigningTable            refile:/etc/opendkim/SigningTable
+InternalHosts           refile:/etc/opendkim/TrustedHosts
+ExternalIgnoreList      refile:/etc/opendkim/TrustedHosts
+MacroList               daemon_name|ORIGINATING
+Socket                  inet:8891@127.0.0.1
+PidFile                 /run/opendkim/opendkim.pid
+TrustAnchorFile         /usr/share/dns/root.key

@@ -1,0 +1,27 @@
+// Configuration Supabase — Production
+//
+// Copier ce fichier vers Production.xcconfig et renseigner les valeurs.
+// Production.xcconfig est ignoré par git : les valeurs réelles ne sont pas
+// versionnées, conformément à la passation.
+//
+// PIÈGE XCCONFIG : « // » ouvre un commentaire, y compris au milieu d'une
+// valeur. Écrire « https://x » tronquerait l'URL à « https: ». Le marqueur
+// $() — vide à l'évaluation — sépare les deux barres obliques.
+
+// URL du projet hébergé.
+SUPABASE_URL = https:/$()/votre-projet.supabase.co
+
+// Clé anon du projet hébergé.
+// Cette clé est publique par conception : elle n'ouvre que ce que la RLS
+// autorise. Ne JAMAIS mettre ici la clé service_role.
+SUPABASE_ANON_KEY =
+
+// Bascule locale/distante. NO fait fonctionner l'application entièrement hors
+// ligne sur SwiftData, comme avant l'intégration réseau.
+TSF_USE_SUPABASE = YES
+
+// --- Signature ---------------------------------------------------------
+// Identifiant d'équipe Apple, propre à votre compte, nécessaire seulement
+// pour installer sur un iPhone physique. Laisser vide pour le simulateur.
+// `security find-identity -v -p codesigning` puis le champ OU du certificat.
+DEVELOPMENT_TEAM =

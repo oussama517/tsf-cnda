@@ -1,0 +1,60 @@
+name: TSF
+options:
+  bundleIdPrefix: fr.tsf
+  deploymentTarget:
+    iOS: "17.0"
+  xcodeVersion: "16.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    ENABLE_DEBUG_DYLIB: NO
+    CODE_SIGN_STYLE: Automatic
+    # DEVELOPMENT_TEAM est fourni par TSF/Config/*.xcconfig, non versionné :
+    # il est propre à chaque développeur et n'a rien à faire dans le dépôt.
+packages:
+  # Version exacte, comme l'exige la passation : une montée de version doit être
+  # un choix explicite, jamais un effet de bord d'une résolution de paquets.
+  Supabase:
+    url: https://github.com/supabase/supabase-swift
+    exactVersion: 2.55.1
+targets:
+  TSF:
+    type: application
+    platform: iOS
+    # Les valeurs Supabase arrivent par xcconfig, non versionné.
+    # Copier TSF/Config/Development.xcconfig.example avant de générer le projet.
+    configFiles:
+      Debug: TSF/Config/Development.xcconfig
+      Release: TSF/Config/Production.xcconfig
+    sources:
+      - path: TSF
+        excludes:
+          - Resources
+          - Config
+      - path: TSF/Resources
+        buildPhase: resources
+    dependencies:
+      - package: Supabase
+        product: Supabase
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: fr.tsf.prototype
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        INFOPLIST_FILE: TSF/Info.plist
+        TARGETED_DEVICE_FAMILY: "1"
+  TSFTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - TSFTests
+    dependencies:
+      - target: TSF
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: fr.tsf.prototype.tests
+        # Sans cela, la signature du bundle de tests échoue : « the target does
+        # not have an Info.plist file and one is not being generated
+        # automatically ». La cible de tests n'en fournit aucun et n'a aucune
+        # raison d'en versionner un — Xcode sait le produire.
+        GENERATE_INFOPLIST_FILE: YES

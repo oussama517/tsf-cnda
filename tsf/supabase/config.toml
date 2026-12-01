@@ -1,0 +1,67 @@
+# Configuration Supabase locale du projet TSF.
+# Aucune valeur secrète ici : les clés anon/service_role sont générées par la CLI au démarrage.
+
+project_id = "tsf"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "graphql_public"]
+# Le schéma "app" n'est volontairement PAS exposé : il porte les fonctions
+# security definer utilisées par les policies RLS.
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+shadow_port = 54320
+# La CLI 2.116 n'accepte plus 16. Le PostgreSQL local du mode shim reste en 16 :
+# aucune fonctionnalité propre à 17 n'est utilisée par les migrations, les deux
+# environnements restent donc interchangeables.
+major_version = 17
+
+[db.pooler]
+enabled = false
+
+[studio]
+enabled = true
+port = 54323
+
+# Serveur SMTP de capture : les e-mails de confirmation et de récupération
+# restent locaux et consultables, aucun message ne part réellement.
+[local_smtp]
+enabled = true
+port = 54324
+
+[storage]
+# Le moteur 606b dépose le PDF aplati dans un bucket PRIVÉ et en rend une URL
+# signée courte : sans ce service, la dernière étape de la chaîne réglementaire
+# ne peut pas être éprouvée localement.
+enabled = true
+
+[auth]
+enabled = true
+site_url = "tsf://auth-callback"
+additional_redirect_urls = ["tsf://auth-callback"]
+jwt_expiry = 3600
+enable_refresh_token_rotation = true
+refresh_token_reuse_interval = 10
+enable_signup = true
+enable_anonymous_sign_ins = false
+
+[auth.email]
+enable_signup = true
+double_confirm_changes = true
+# Laissé désactivé en local pour que le simulateur puisse s'inscrire sans boîte mail.
+# À activer impérativement en production.
+enable_confirmations = false
+
+[auth.sms]
+enable_signup = false
+enable_confirmations = false
+
+[analytics]
+enabled = false
+
+[edge_runtime]
+enabled = false

@@ -1,0 +1,1 @@
+${SELECTEUR_DKIM}._domainkey.${DOMAINE_B2} ${DOMAINE_B2}:${SELECTEUR_DKIM}:/etc/opendkim/keys/${DOMAINE_B2}/${SELECTEUR_DKIM}.private

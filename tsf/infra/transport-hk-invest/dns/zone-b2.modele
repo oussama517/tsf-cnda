@@ -1,0 +1,27 @@
+; =============================================================================
+; Enregistrements DNS du sous-domaine de télétransmission HK INVEST.
+; À créer dans la zone <domaine HK INVEST> (noms relatifs à cette zone).
+; ${…} : valeurs de variables.env ; la clé DKIM est produite par
+; « installer.sh dkim », sur le serveur.
+; =============================================================================
+
+; Le serveur. Pas d'AAAA : l'IPv6 n'est pas configuré (inet_protocols = ipv4).
+mail.b2                           IN A      ${IPV4}
+
+; Les retours du RSV arrivent ici : MX du domaine de la BAL technique.
+b2                                IN MX     10 ${HOTE_MX}.
+
+; SPF : seul ce serveur émet pour le domaine, et pour son nom HELO.
+b2                                IN TXT    "v=spf1 ip4:${IPV4} -all"
+mail.b2                           IN TXT    "v=spf1 ip4:${IPV4} -all"
+
+; DKIM : la clé publique, telle que l'imprime installer.sh dkim.
+${SELECTEUR_DKIM}._domainkey.b2   IN TXT    "v=DKIM1; k=rsa; s=email; p=<CLÉ PUBLIQUE>"
+
+; DMARC : observation d'abord (p=none), alignement strict ; les rapports vont
+; à la boîte postmaster du serveur. Passer à p=quarantine après la campagne.
+_dmarc.b2                         IN TXT    "v=DMARC1; p=none; adkim=s; aspf=s; rua=mailto:postmaster@${DOMAINE_B2}"
+
+; PTR — PAS dans cette zone : à demander à l'hébergeur de l'adresse IP.
+;   ${IPV4}  →  ${HOTE_MX}.
+; Le nom annoncé au HELO, le PTR, l'A et le certificat doivent coïncider.

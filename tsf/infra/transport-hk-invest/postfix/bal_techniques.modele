@@ -1,0 +1,9 @@
+# Les boîtes du domaine ${DOMAINE_B2} (virtual_mailbox_maps). Toute autre
+# adresse est refusée à la réception.
+#
+# ${EMETTEUR}@${DOMAINE_B2} : la BAL technique. Expéditrice des flux (From et
+# enveloppe), destinataire des retours du RSV (ETS-DT-001 § 5.1.4 : les
+# retours vont à l'adresse de l'expéditeur du flux aller), relevée par TSF.
+${EMETTEUR}@${DOMAINE_B2}    ${DOMAINE_B2}/${EMETTEUR}/
+# postmaster : obligatoire (RFC 5321), reçoit aussi les rapports DMARC.
+postmaster@${DOMAINE_B2}     ${DOMAINE_B2}/postmaster/

@@ -1,0 +1,25 @@
+# =============================================================================
+# À AJOUTER à /etc/postfix/master.cf (installer.sh le fait, une seule fois).
+#
+# Soumission en TLS implicite, port 465 — pour TSF, et pour TSF seul :
+#   * authentification SASL par Dovecot, obligatoire ;
+#   * l'identifiant ne peut expédier qu'en son propre nom ;
+#   * les destinataires ne peuvent être que *.rss.fr : une fuite du mot de passe
+#     ne ferait pas de ce serveur un relais de courrier indésirable ;
+#   * signé DKIM (ORIGINATING).
+# Pas de chroot : les tables sont lues sans détour.
+# =============================================================================
+smtps     inet  n       -       n       -       -       smtpd
+  -o syslog_name=postfix/smtps
+  -o smtpd_tls_wrappermode=yes
+  -o smtpd_tls_security_level=encrypt
+  -o smtpd_sasl_auth_enable=yes
+  -o smtpd_sasl_type=dovecot
+  -o smtpd_sasl_path=private/auth
+  -o smtpd_sasl_security_options=noanonymous
+  -o smtpd_client_restrictions=permit_sasl_authenticated,reject
+  -o smtpd_sender_login_maps=texthash:/etc/postfix/expediteurs_autorises
+  -o smtpd_sender_restrictions=reject_sender_login_mismatch
+  -o smtpd_relay_restrictions=permit_sasl_authenticated,reject
+  -o smtpd_recipient_restrictions=reject_non_fqdn_recipient,check_recipient_access,regexp:/etc/postfix/destinataires_rss.regexp,reject
+  -o milter_macro_daemon_name=ORIGINATING

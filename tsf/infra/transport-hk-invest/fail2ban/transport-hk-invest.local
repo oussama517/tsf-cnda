@@ -1,0 +1,22 @@
+# =============================================================================
+# fail2ban — /etc/fail2ban/jail.d/transport-hk-invest.local
+# 465 et 995 sont ouverts à Internet (Supabase Edge n'a pas d'adresse fixe) :
+# les essais de mot de passe répétés sont bannis.
+# =============================================================================
+[DEFAULT]
+backend   = systemd
+banaction = nftables-multiport
+bantime   = 1h
+findtime  = 10m
+maxretry  = 5
+
+[sshd]
+enabled = true
+
+[postfix-sasl]
+enabled = true
+port    = 465
+
+[dovecot]
+enabled = true
+port    = 995
