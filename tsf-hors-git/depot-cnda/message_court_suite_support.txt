@@ -1,0 +1,18 @@
+Bonjour,
+
+Le flux minimal corrigé a été transmis (lot LOT-2026-027, facture F-2026-029,
+le 25/09/2026 à 15:35:45 heure de Paris, fichier B2 joint). Les cinq zones
+d'en-tête que vous aviez relevées sont corrigées d'après la norme B2 juin 2007.
+
+Pour la suite, pouvez-vous nous indiquer :
+
+  1. si ce flux passe bien du Frontal au Système Central sans être écarté ;
+  2. à quelle session il est traité et quand les retours NOEMIE sont attendus ;
+  3. s'il manque quoi que ce soit de notre côté pour débloquer les retours ;
+  4. une fois ce témoin validé, si nous devons retransmettre les 24 cas dans des
+     lots neufs avec l'en-tête corrigé.
+
+Merci d'avance.
+
+Cordialement,
+HABBANI Souleimane - HK INVEST

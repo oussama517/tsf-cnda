@@ -1,0 +1,16 @@
+lot LOT-2026-023 (lot_id 086380ed-a237-4a3a-9753-6fab4e8f14bd, SIRET 00000000000000) — /send demandé à 2026-09-18T20:04:25Z UTC
+rendu à 2026-09-18T20:04:26Z UTC — HTTP 200
+{
+  "envoye": true,
+  "transport": "smtp_cnda",
+  "fichier": "992521013_LOT-2026-023.b2",
+  "identifiantFichier": "023",
+  "sha256": "49b10854796fe77fb3a0fa32391ddaffd0f79bbb5d55e30aab31f0391c32f299",
+  "sujet": "IR/00000992521013/2026091820042620798/00001",
+  "compostage": "2026091820042620798",
+  "destinataire": "01348@348.01.rss.fr",
+  "natureDuContenu": "IRISTEST/B2",
+  "remoteMessageId": "250 2.0.0 Ok: queued as B018F2172B",
+  "erreur": null,
+  "consigne": true
+}

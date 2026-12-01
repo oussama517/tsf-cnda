@@ -1,0 +1,16 @@
+lot LOT-2026-010 (lot_id 5db53010-5462-4114-b268-8eecd083affa, SIRET 00000000000000) — /send demandé à 2026-09-18T15:51:46Z UTC
+rendu à 2026-09-18T15:51:48Z UTC — HTTP 200
+{
+  "envoye": true,
+  "transport": "smtp_cnda",
+  "fichier": "992521013_LOT-2026-010.b2",
+  "identifiantFichier": "010",
+  "sha256": "33abd70e1daf5018a7e88cb35761f49f221f1da657100ffd02993b8d0ad060ce",
+  "sujet": "IR/00000992521013/2026091815514753044/00001",
+  "compostage": "2026091815514753044",
+  "destinataire": "01348@348.01.rss.fr",
+  "natureDuContenu": "IRISTEST/B2",
+  "remoteMessageId": "250 2.0.0 Ok: queued as BA5352172B",
+  "erreur": null,
+  "consigne": true
+}

@@ -1,0 +1,29 @@
+# Journal Postfix du relais mail.b2.investhk.fr (instance « hk-invest », 163.172.168.37),
+# lu le 2026-10-20 vers 13:15 UTC par journalctl (démarrage 0 : 2026-10-16 21:14:27 UTC → en cours),
+# fenêtre 2026-10-16 22:10–22:30 UTC, horloge du serveur en UTC. mailq : file vide.
+# 24 remises au MX du RSV pour 01348@348.01.rss.fr, toutes « status=sent (250 2.0.0 Ok) ».
+# Identifiant de file côté RSV après « queued as ».
+to=<01348@348.01.rss.fr> status=sent (250 2.0.0 Ok: queued as 247A38B000AF
+to=<01348@348.01.rss.fr> status=sent (250 2.0.0 Ok: queued as 15E7F8B000AF
+to=<01348@348.01.rss.fr> status=sent (250 2.0.0 Ok: queued as 10E668F0050D
+to=<01348@348.01.rss.fr> status=sent (250 2.0.0 Ok: queued as EFA7B8F00506
+to=<01348@348.01.rss.fr> status=sent (250 2.0.0 Ok: queued as ECAEB8F0050D
+to=<01348@348.01.rss.fr> status=sent (250 2.0.0 Ok: queued as B1A708A004CE
+to=<01348@348.01.rss.fr> status=sent (250 2.0.0 Ok: queued as EA2DD8B000AF
+to=<01348@348.01.rss.fr> status=sent (250 2.0.0 Ok: queued as 499558A004C7
+to=<01348@348.01.rss.fr> status=sent (250 2.0.0 Ok: queued as 247FB8B0048E
+to=<01348@348.01.rss.fr> status=sent (250 2.0.0 Ok: queued as 0B9BB8F00506
+to=<01348@348.01.rss.fr> status=sent (250 2.0.0 Ok: queued as 0D42D8F00503
+to=<01348@348.01.rss.fr> status=sent (250 2.0.0 Ok: queued as 7E4C08F00506
+to=<01348@348.01.rss.fr> status=sent (250 2.0.0 Ok: queued as 2FAF88A0064D
+to=<01348@348.01.rss.fr> status=sent (250 2.0.0 Ok: queued as AF08E8B0048E
+to=<01348@348.01.rss.fr> status=sent (250 2.0.0 Ok: queued as 01E438A004C7
+to=<01348@348.01.rss.fr> status=sent (250 2.0.0 Ok: queued as D6A468A004C7
+to=<01348@348.01.rss.fr> status=sent (250 2.0.0 Ok: queued as C60AD8A00645
+to=<01348@348.01.rss.fr> status=sent (250 2.0.0 Ok: queued as 6BDDE8F002A1
+to=<01348@348.01.rss.fr> status=sent (250 2.0.0 Ok: queued as 2125A8F00504
+to=<01348@348.01.rss.fr> status=sent (250 2.0.0 Ok: queued as 93A098F002A1
+to=<01348@348.01.rss.fr> status=sent (250 2.0.0 Ok: queued as C1E138A0051B
+to=<01348@348.01.rss.fr> status=sent (250 2.0.0 Ok: queued as 5B8458A0064D
+to=<01348@348.01.rss.fr> status=sent (250 2.0.0 Ok: queued as A94CB8A004C9
+to=<01348@348.01.rss.fr> status=sent (250 2.0.0 Ok: queued as 361438B0028B

@@ -1,0 +1,22 @@
+Bonjour,
+
+Suite à l'attribution du nouveau numéro 992508762, nous avons retransmis les 24 cas
+de test passants (un cas = une facture = un lot = un fichier) le vendredi 16/10/2026
+entre 22:16 et 22:18 UTC (samedi 17/10, 00:16 à 00:18 heure de Paris), en mode TEST
+non chiffré, agrément TESTCNDA0100, depuis 992508762@b2.investhk.fr vers
+01348@348.01.rss.fr (lots LOT-2026-053 à LOT-2026-076, identifiants 053 à 076).
+Le correctif du motif 0021 (code accord préalable = 9) est appliqué.
+Notre relais a remis les 24 messages au MX du RSV, chacun accepté
+« 250 2.0.0 Ok: queued as … » (journal Postfix du 16/10, 22:16–22:18 UTC).
+
+À ce jour, aucun retour (RSP ni message de service) ne nous est parvenu sur
+992508762@b2.investhk.fr.
+
+Pouvez-vous nous confirmer que ces flux ont bien été reçus et traités par le Système
+Central de test, et que les RSP seront retournés à l'adresse 992508762@b2.investhk.fr ?
+
+Le détail des 24 envois (cas, facture, lot, identifiant, heure, sujet SMTP) est en
+pièce jointe.
+
+Cordialement,
+HABBANI Souleimane - HK INVEST

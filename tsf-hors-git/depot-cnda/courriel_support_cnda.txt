@@ -1,0 +1,95 @@
+Objet : Absence de retours NOEMIE (531/900) - n° de facturation de test 992521013 - HK INVEST / TSF 1.0
+
+Bonjour,
+
+Éditeur : HK INVEST
+Logiciel : TSF, version 1.0
+Numéro de facturation de test : 992521013
+Package : Facturation B2 Nouvelle Convention Taxis v03.00.00
+Plan de tests personnalisé : révision 6
+
+Dans le cadre de notre demande de conformité, nous avons transmis le vendredi
+18/09/2026 vingt-quatre fichiers B2 de test, une facture par lot et par fichier,
+à l'adresse 01348@348.01.rss.fr, depuis la boîte aux lettres émettrice
+992521013@b2.investhk.fr, en mode TEST, sans chiffrement de transport
+(volet technique rev2, § 1.2.5), avec le numéro d'agrément TESTCNDA0100 en
+type 6, positions 61 à 72.
+
+Chaque message a été remis au RSV. Le journal de notre relais porte, pour la
+journée du 18/09/2026, vingt-cinq remises « status=sent » vers
+01348@348.01.rss.fr — les vingt-quatre factures et le flux de notre test
+technique —, chacune avec l'identifiant de message rendu par le serveur
+destinataire. Ces lignes sont à votre disposition.
+
+À ce jour, mercredi 23/09/2026, nous n'avons reçu AUCUN retour NOEMIE (ni 531,
+ni 900) pour ces vingt-quatre fichiers. Notre boîte aux lettres ne contient,
+depuis le 18/09, qu'un seul retour : le message de service 2111 attendu pour
+notre test technique de gestion des messages de service, décrit plus bas. Aucun
+message de service n'a été reçu pour les vingt-quatre factures, ce qui laisse
+penser qu'elles ont passé les contrôles de structure du Frontal.
+
+Nous avons appliqué le calendrier du volet technique (§ 1.2.2) : nos fichiers
+ayant été émis après 7h00 le vendredi 18/09, ils devaient prendre la session
+FFSE vers le Système Central du lundi 21/09 à 7h30, pour des retours postés le
+mercredi 23/09 vers 13h00. La boîte est relevée toutes les dix minutes, sans
+suppression, et reste vide de tout RSP.
+
+Nos questions :
+
+1. Pouvez-vous confirmer la réception, par le serveur Frontal, des vingt-quatre
+   fichiers listés ci-dessous ?
+2. Pouvez-vous confirmer leur transmission au Système Central, et à quelle
+   session ?
+3. Des retours NOEMIE ont-ils déjà été produits pour ces fichiers ?
+4. Si oui, sur quelle boîte aux lettres ont-ils été postés ? La boîte de retour
+   enregistrée pour notre numéro de facturation de test est-elle bien
+   992521013@b2.investhk.fr ? Si une autre adresse figure dans notre dossier,
+   pouvez-vous nous l'indiquer ?
+5. Une action de notre part est-elle nécessaire pour débloquer ces retours ?
+
+Détail des fichiers transmis le 18/09/2026 :
+
+  Cas      Facture       Lot            ID    Transmis (Paris)      Sujet SMTP                                  
+  -------  ------------  -------------  ----  --------------------  --------------------------------------------
+  1        F-2026-001    LOT-2026-001   001   18/09/2026 09:34:59   IR/00000992521013/2026091807345972705/00001
+  2        F-2026-002    LOT-2026-002   002   18/09/2026 13:17:23   IR/00000992521013/2026091811172306174/00001
+  3        F-2026-003    LOT-2026-003   003   18/09/2026 13:45:42   IR/00000992521013/2026091811454177245/00001
+  4        F-2026-004    LOT-2026-004   004   18/09/2026 14:10:57   IR/00000992521013/2026091812105674814/00001
+  5        F-2026-015    LOT-2026-013   013   18/09/2026 21:42:25   IR/00000992521013/2026091819422507905/00001
+  6        F-2026-016    LOT-2026-014   014   18/09/2026 21:42:31   IR/00000992521013/2026091819423111690/00001
+  7        F-2026-017    LOT-2026-015   015   18/09/2026 21:42:37   IR/00000992521013/2026091819423691628/00001
+  8        F-2026-018    LOT-2026-016   016   18/09/2026 21:42:42   IR/00000992521013/2026091819424260204/00001
+  9        F-2026-019    LOT-2026-017   017   18/09/2026 21:42:48   IR/00000992521013/2026091819424810866/00001
+  10       F-2026-020    LOT-2026-018   018   18/09/2026 21:42:54   IR/00000992521013/2026091819425375803/00001
+  11       F-2026-005    LOT-2026-005   005   18/09/2026 14:27:49   IR/00000992521013/2026091812274902791/00001
+  12       F-2026-021    LOT-2026-019   019   18/09/2026 21:53:03   IR/00000992521013/2026091819530291475/00001
+  13       F-2026-022    LOT-2026-020   020   18/09/2026 21:53:08   IR/00000992521013/2026091819530824469/00001
+  14       F-2026-006    LOT-2026-006   006   18/09/2026 14:40:57   IR/00000992521013/2026091812405609304/00001
+  15       F-2026-023    LOT-2026-021   021   18/09/2026 21:53:14   IR/00000992521013/2026091819531454500/00001
+  15 Bis   F-2026-024    LOT-2026-022   022   18/09/2026 21:53:19   IR/00000992521013/2026091819531956555/00001
+  16       F-2026-025    LOT-2026-023   023   18/09/2026 22:04:26   IR/00000992521013/2026091820042620798/00001
+  17       F-2026-007    LOT-2026-007   007   18/09/2026 14:59:36   IR/00000992521013/2026091812593554377/00001
+  18       F-2026-008    LOT-2026-008   008   18/09/2026 15:07:13   IR/00000992521013/2026091813071357285/00001
+  19       F-2026-009    LOT-2026-009   009   18/09/2026 15:21:21   IR/00000992521013/2026091813212032981/00001
+  20       F-2026-010    LOT-2026-010   010   18/09/2026 17:51:48   IR/00000992521013/2026091815514753044/00001
+  21       F-2026-026    LOT-2026-024   024   18/09/2026 22:04:32   IR/00000992521013/2026091820043261157/00001
+  22       F-2026-027    LOT-2026-025   025   18/09/2026 22:04:40   IR/00000992521013/2026091820043993367/00001
+  23       F-2026-011    LOT-2026-011   011   18/09/2026 17:55:26   IR/00000992521013/2026091815552552796/00001
+
+Test technique, mentionné au seul titre du bon fonctionnement de la chaîne de
+retour vers notre boîte — nous ne demandons rien à son sujet :
+
+  Tech 1 · F-2026-014 · LOT-2026-012 · ID 012 · transmis le 18/09/2026 22:10:47
+  Numéro d'émetteur du type 0 volontairement remplacé par XXXXXXXXXXXXXX.
+  Message de service 2111 reçu le 18/09/2026 à 22:11:48, conforme à l'attendu.
+  Ce retour nous est donc bien parvenu, en quelques minutes, sur la boîte
+  992521013@b2.investhk.fr.
+
+Nous restons à votre disposition pour tout complément : journaux d'envoi,
+accusés du relais, ou copie des fichiers transmis.
+
+Cordialement,
+
+HABBANI Souleimane
+HK INVEST
+soulh@live.fr

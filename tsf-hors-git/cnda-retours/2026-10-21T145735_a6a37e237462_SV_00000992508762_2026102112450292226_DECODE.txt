@@ -1,0 +1,23 @@
+DÉCODAGE RSP 900 (REJET GROUPÉ) — lecture seule, brut intact
+Brut : 2026-10-21T145735_a6a37e237462_SV_00000992508762_2026102112450292226
+SHA-256 du brut : a6a37e23746276aa75543c6200c5d958790d1b0d593f2b8a01b9530b437275c9
+Reçu : mercredi 21/10/2026 12:45:58 (Paris), de 01348@348.01.rss.fr à 992508762@b2.investhk.fr
+Content-Description : RSPTEST/NOEMIE — importé en base (return_files 3becf812-88f1-48c9-b739-92594693ac39)
+
+En-tête 000 : '000CP      01348000      TP00000992508762      RJCTIRAA211026900 003NU'
+Nature RJCT, date 211026, référence 900
+
+LOTS CITÉS (20) : LOT-2026-053 à LOT-2026-069, LOT-2026-074, LOT-2026-075, LOT-2026-076
+  (factures F-2026-056 à F-2026-072, F-2026-077, F-2026-078, F-2026-079)
+
+MOTIFS DE REJET (code — libellé — occurrences), tels quels :
+  0740 — SPECIALITE EXEC. NON NUMERIQUE  (x20)
+  0750 — ZONE TARIF EXEC. NON NUMERIQUE  (x20)
+  Une ligne citée par lot, les deux motifs sur la même ligne.
+
+LOTS ENVOYÉS NON CITÉS DANS CE RSP (4) : LOT-2026-070, 071, 072, 073
+  (cas 17, 18, 19, 20 — factures F-2026-073 à F-2026-076) : ni rejetés ici, ni payés à ce jour.
+
+Motifs du 900 précédent (30/09) ABSENTS de ce RSP : 0512 PARTENAIRE DE SANTE INCONNU,
+0021 ABSENCE DATE ENVOI ENTENTE PREAL. — le nouveau n° 992508762 est reconnu et le
+correctif 0021 est accepté.

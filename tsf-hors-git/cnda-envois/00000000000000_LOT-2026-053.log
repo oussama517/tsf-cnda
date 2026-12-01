@@ -1,0 +1,16 @@
+lot LOT-2026-053 (lot_id 40097aa2-cf3e-49ef-81b7-bdc34cd53edc, SIRET 00000000000000) — /send demandé à 2026-10-16T22:16:33Z UTC
+rendu à 2026-10-16T22:16:35Z UTC — HTTP 200
+{
+  "envoye": true,
+  "transport": "smtp_cnda",
+  "fichier": "992508762_LOT-2026-053.b2",
+  "identifiantFichier": "053",
+  "sha256": "f8d6dbac160729bc439bbd42f006198c21f689f8f15753fa02a9322165a269ec",
+  "sujet": "IR/00000992508762/2026101622163497313/00001",
+  "compostage": "2026101622163497313",
+  "destinataire": "01348@348.01.rss.fr",
+  "natureDuContenu": "IRISTEST/B2",
+  "remoteMessageId": "250 2.0.0 Ok: queued as 0D7D020095",
+  "erreur": null,
+  "consigne": true
+}

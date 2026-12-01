@@ -1,0 +1,27 @@
+Objet : Recette CONVENTION TAXIS - n° de facturation de test 992508762 - HK INVEST / TSF 1.0 - tous les cas payés (RSP 531) - demande de confirmation de clôture
+
+Bonjour,
+
+Merci pour vos réponses sur le motif 0601 (taux AMO de 55 %, commune d'ADS 38053, distinction entre C2S et AME).
+Nous avons corrigé nos flux en conséquence et retransmis les cas. Tous ont été payés (RSP 531) :
+
+  - RPCT du 18/11/2026 : cas 01 (LOT-2026-136), 05 (LOT-2026-138) et 15 (LOT-2026-140).
+  - RPCT du 20/11/2026 : cas 02, 03, 04, 06 à 14, 15 Bis, 21, 22 et 23
+    (LOT-2026-141 à LOT-2026-156), soit 16 factures pour 1 741,39 EUR.
+  - Cas 16 (maternité) : LOT-2026-113, RSP 531 du 02/11/2026, 711,52 EUR.
+  - Cas 17 à 20 (hors tiers payant) : validés, aucun RSP attendu (votre confirmation du 23/10/2026).
+
+Corrections apportées :
+  - nature d'assurance 10, tiers payant AMO seul : taux 055, part AMO égale à 55 % de la base arrondie ;
+  - C2S, tiers payant AMO et AMC (cas 15, 15 Bis, 21, 22) : même taux 055, part complémentaire (positions 122-128)
+    égale à la dépense moins la part AMO, et, en type 5, participation assuré avant AMC égale au total AMC.
+
+Questions :
+  1. Confirmez-vous que l'ensemble des cas du plan de tests (01 à 23) est désormais validé de votre côté ?
+  2. Pour les cas C2S, le numéro d'organisme complémentaire (type 2, positions 119-128) que nous transmettons est
+     0099999997, le cahier de tests n'en fournissant pas : cette valeur convient-elle, ou une autre est-elle attendue ?
+  3. Reste-t-il une étape pour clore la recette (document de conformité, passage en direct, cas à ressaisir pendant
+     l'examen) ?
+
+Cordialement,
+HABBANI Souleimane - HK INVEST

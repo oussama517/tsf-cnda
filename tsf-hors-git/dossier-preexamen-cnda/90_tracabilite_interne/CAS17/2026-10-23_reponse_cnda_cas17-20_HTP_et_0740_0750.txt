@@ -1,0 +1,12 @@
+RÉPONSE DU SUPPORT CNDA — reçue le 23/10/2026
+(texte tel que transmis par HK INVEST ; à compléter par la copie du ticket si elle est versée)
+
+Le CNDA confirme officiellement :
+  - les cas 17, 18, 19 et 20 sont hors tiers payant ;
+  - aucun RSP n'est attendu pour ces 4 cas ;
+  - il ne faut pas les retransmettre ;
+  - les valeurs 00 / 00 pour zone tarif / spécialité exécutant sont correctes.
+
+Objet de la question posée : lots LOT-2026-070 à 073 (factures F-2026-073 à 076),
+transmis le 17/10/2026 00:18-00:19 (Paris) depuis 992508762@b2.investhk.fr, non cités
+par le RSP 900 du 21/10/2026 et sans retour ; destinataire du règlement 00 (HTP).

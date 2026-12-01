@@ -1,0 +1,16 @@
+lot LOT-2026-152 (lot_id e3771d8a-2e3d-4beb-938d-0fa32fbd8868, SIRET 00000000000000) — /send demandé à 2026-11-18T16:13:15Z UTC
+rendu à 2026-11-18T16:13:16Z UTC — HTTP 200
+{
+  "envoye": true,
+  "transport": "smtp_cnda",
+  "fichier": "992508762_LOT-2026-152.b2",
+  "identifiantFichier": "152",
+  "sha256": "68be107f7315bfce3ebc0fab7e1ceaf876567ad30de99b7e234d90ea44502ba3",
+  "sujet": "IR/00000992508762/2026111816131600538/00001",
+  "compostage": "2026111816131600538",
+  "destinataire": "01348@348.01.rss.fr",
+  "natureDuContenu": "IRISTEST/B2",
+  "remoteMessageId": "250 2.0.0 Ok: queued as 955BE20984",
+  "erreur": null,
+  "consigne": true
+}

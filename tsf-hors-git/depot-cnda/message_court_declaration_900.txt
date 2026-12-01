@@ -1,0 +1,23 @@
+Bonjour,
+
+Nous vous déclarons un RSP de rejet (900) reçu le 30/09/2026 à 13:30 (Paris) sur
+nos flux corrigés retransmis le 28/09. Il est groupé et porte, sur chaque flux,
+deux motifs :
+
+  - 0512  PARTENAIRE DE SANTE INCONNU
+  - 0021  ABSENCE DATE ENVOI ENTENTE PREAL.
+
+Nos flux portent en numéro de partenaire de santé le 992521013 (notre numéro de
+facturation de test). Les corrections d'en-tête et de compteurs sont passées :
+le central traite désormais nos flux.
+
+Que devons-nous faire pour lever ces deux motifs ? En particulier, le numéro
+992521013 doit-il être déclaré comme partenaire de santé au référentiel du
+central de test, ou faut-il porter un autre identifiant ? Et où/pour quels cas
+renseigner la date d'envoi de l'entente préalable ?
+
+Le RSP brut est à votre disposition. Nous ne retransmettons rien avant votre
+retour.
+
+Cordialement,
+HABBANI Souleimane - HK INVEST

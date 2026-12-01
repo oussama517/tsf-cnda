@@ -1,0 +1,3 @@
+# Journal Postfix du relais mail.b2.investhk.fr (instance « hk-invest »), lu le 2026-09-23 par journalctl, horloge du serveur en UTC.
+# Lignes reproduites telles quelles : remise du lot LOT-2026-013 au serveur du CNDA (01348@348.01.rss.fr).
+Sep 18 19:42:27 hk-invest postfix/smtp[28708]: B86F72172B: to=<01348@348.01.rss.fr>, relay=smtp25.rsv.rss.fr[31.44.208.128]:25, delay=1.7, delays=0.1/0.01/1.5/0.13, dsn=2.0.0, status=sent (250 2.0.0 Ok: queued as 63F868F00750)

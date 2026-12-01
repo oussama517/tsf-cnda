@@ -1,0 +1,23 @@
+{
+  "/Users/oussamaolt/Developer/DerivedData-TSF/SourcePackages/checkouts/supabase-swift/Sources/Helpers/SharedModels/HTTPError.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Helpers.build/Objects-normal/arm64/HTTPError.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Helpers.build/Objects-normal/arm64/HTTPError.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Helpers.build/Objects-normal/arm64/HTTPError.dia",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Helpers.build/Objects-normal/arm64/HTTPError.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Helpers.build/Objects-normal/arm64/HTTPError.swiftdeps"
+  },
+  "/Users/oussamaolt/Developer/DerivedData-TSF/SourcePackages/checkouts/supabase-swift/Sources/Helpers/SharedModels/PostgrestError.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Helpers.build/Objects-normal/arm64/PostgrestError.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Helpers.build/Objects-normal/arm64/PostgrestError.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Helpers.build/Objects-normal/arm64/PostgrestError.dia",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Helpers.build/Objects-normal/arm64/PostgrestError.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Helpers.build/Objects-normal/arm64/PostgrestError.swiftdeps"
+  },
+  "/Users/oussamaolt/Developer/DerivedData-TSF/SourcePackages/checkouts/supabase-swift/Sources/Helpers/Task+withTimeout.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Helpers.build/Objects-normal/arm64/Task+withTimeout.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Helpers.build/Objects-normal/arm64/Task+withTimeout.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Helpers.build/Objects-normal/arm64/Task+withTimeout.dia",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Helpers.build/Objects-normal/arm64/Task+withTimeout.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Helpers.build/Objects-normal/arm64/Task+withTimeout.swiftdeps"
+  }
+}

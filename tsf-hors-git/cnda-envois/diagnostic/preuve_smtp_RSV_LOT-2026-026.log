@@ -1,0 +1,8 @@
+# Journal Postfix du relais mail.b2.investhk.fr (instance « hk-invest »), lu le 2026-09-24 par
+# journalctl, horloge du serveur en UTC. Remise du lot LOT-2026-026 (flux de diagnostic demandé
+# par le support CNDA) au serveur du CNDA, 01348@348.01.rss.fr.
+Sep 24 17:06:55 hk-invest postfix/smtps/smtpd[62002]: C9E4520B86: client=ec2-15-237-100-25.eu-west-3.compute.amazonaws.com[15.237.100.25], sasl_method=LOGIN, sasl_username=992521013@b2.investhk.fr
+Sep 24 17:06:55 hk-invest postfix/cleanup[62007]: C9E4520B86: message-id=<2026092417065516407@b2.investhk.fr>
+Sep 24 17:06:55 hk-invest postfix/qmgr[12172]: C9E4520B86: from=<992521013@b2.investhk.fr>, size=2349, nrcpt=1 (queue active)
+Sep 24 17:06:56 hk-invest postfix/smtp[62008]: C9E4520B86: to=<01348@348.01.rss.fr>, relay=smtp25.rsv.rss.fr[31.44.208.128]:25, delay=0.5, delays=0.11/0.02/0.25/0.11, dsn=2.0.0, status=sent (250 2.0.0 Ok: queued as 3F5368F01D79)
+Sep 24 17:06:56 hk-invest postfix/qmgr[12172]: C9E4520B86: removed

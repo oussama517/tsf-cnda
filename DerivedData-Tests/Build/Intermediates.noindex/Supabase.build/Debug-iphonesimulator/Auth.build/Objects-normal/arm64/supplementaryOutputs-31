@@ -1,0 +1,37 @@
+{
+  "/Users/oussamaolt/Developer/DerivedData-Tests/SourcePackages/checkouts/supabase-swift/Sources/Auth/AuthMFA.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-Tests/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/AuthMFA.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-Tests/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/AuthMFA.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-Tests/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/AuthMFA.dia",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-Tests/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/AuthMFA.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-Tests/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/AuthMFA.swiftdeps"
+  },
+  "/Users/oussamaolt/Developer/DerivedData-Tests/SourcePackages/checkouts/supabase-swift/Sources/Auth/AuthOAuthServer.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-Tests/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/AuthOAuthServer.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-Tests/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/AuthOAuthServer.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-Tests/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/AuthOAuthServer.dia",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-Tests/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/AuthOAuthServer.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-Tests/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/AuthOAuthServer.swiftdeps"
+  },
+  "/Users/oussamaolt/Developer/DerivedData-Tests/SourcePackages/checkouts/supabase-swift/Sources/Auth/AuthStateChangeListener.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-Tests/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/AuthStateChangeListener.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-Tests/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/AuthStateChangeListener.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-Tests/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/AuthStateChangeListener.dia",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-Tests/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/AuthStateChangeListener.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-Tests/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/AuthStateChangeListener.swiftdeps"
+  },
+  "/Users/oussamaolt/Developer/DerivedData-Tests/SourcePackages/checkouts/supabase-swift/Sources/Auth/Defaults.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-Tests/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/Defaults.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-Tests/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/Defaults.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-Tests/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/Defaults.dia",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-Tests/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/Defaults.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-Tests/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/Defaults.swiftdeps"
+  },
+  "/Users/oussamaolt/Developer/DerivedData-Tests/SourcePackages/checkouts/supabase-swift/Sources/Auth/Deprecated.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-Tests/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/Deprecated.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-Tests/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/Deprecated.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-Tests/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/Deprecated.dia",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-Tests/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/Deprecated.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-Tests/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/Deprecated.swiftdeps"
+  }
+}

@@ -1,0 +1,16 @@
+lot LOT-2026-057 (lot_id b4e70a02-02ef-49e9-90cf-1cb55adf56b6, SIRET 00000000000000) — /send demandé à 2026-10-16T22:16:56Z UTC
+rendu à 2026-10-16T22:16:57Z UTC — HTTP 200
+{
+  "envoye": true,
+  "transport": "smtp_cnda",
+  "fichier": "992508762_LOT-2026-057.b2",
+  "identifiantFichier": "057",
+  "sha256": "032980fb0f1b1bd9b7d3525ac9d1cc61cc78774fefa69fa7bedad15bc178014b",
+  "sujet": "IR/00000992508762/2026101622165784075/00001",
+  "compostage": "2026101622165784075",
+  "destinataire": "01348@348.01.rss.fr",
+  "natureDuContenu": "IRISTEST/B2",
+  "remoteMessageId": "250 2.0.0 Ok: queued as C75AE20095",
+  "erreur": null,
+  "consigne": true
+}

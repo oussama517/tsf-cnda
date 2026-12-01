@@ -1,0 +1,16 @@
+lot LOT-2026-138 (lot_id 9158fde4-df6b-400e-a831-fa7bef1391af, SIRET 00000000000000) — /send demandé à 2026-11-15T15:54:01Z UTC
+rendu à 2026-11-15T15:54:02Z UTC — HTTP 200
+{
+  "envoye": true,
+  "transport": "smtp_cnda",
+  "fichier": "992508762_LOT-2026-138.b2",
+  "identifiantFichier": "138",
+  "sha256": "ad9209632b279191de82fd1b8157757f623d3fbba949e8eaae7f304b42fc8869",
+  "sujet": "IR/00000992508762/2026111515540146492/00001",
+  "compostage": "2026111515540146492",
+  "destinataire": "01348@348.01.rss.fr",
+  "natureDuContenu": "IRISTEST/B2",
+  "remoteMessageId": "250 2.0.0 Ok: queued as D4B3720982",
+  "erreur": null,
+  "consigne": true
+}

@@ -1,0 +1,16 @@
+lot LOT-2026-088 (lot_id 9fab50da-5537-4966-bfcf-298847d0a0df, SIRET 00000000000000) — /send demandé à 2026-10-21T15:21:29Z UTC
+rendu à 2026-10-21T15:21:30Z UTC — HTTP 200
+{
+  "envoye": true,
+  "transport": "smtp_cnda",
+  "fichier": "992508762_LOT-2026-088.b2",
+  "identifiantFichier": "088",
+  "sha256": "eb2aab2c733baf88b667eda7fdabb03fb271094b21509af0ea19ac63c0270c5a",
+  "sujet": "IR/00000992508762/2026102115213085193/00001",
+  "compostage": "2026102115213085193",
+  "destinataire": "01348@348.01.rss.fr",
+  "natureDuContenu": "IRISTEST/B2",
+  "remoteMessageId": "250 2.0.0 Ok: queued as 9AA80203CC",
+  "erreur": null,
+  "consigne": true
+}

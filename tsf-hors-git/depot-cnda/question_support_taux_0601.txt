@@ -1,0 +1,35 @@
+Objet : RSP 900 motif 0601 - confirmation du taux 055 (nature 10) et du schema C2S - n° de facturation de test 992508762 - HK INVEST / TSF 1.0
+
+Bonjour,
+
+Nous avons recu deux RSP de rejet (900) dont le seul motif est 0601 :
+"LE TAUX DE REMBOURSEMENT DEMANDE EST DIFFERENT DU TAUX DE REMBOURSEMENT CALCULE".
+
+  - RSP du 02/11/2026 : 19 lots rejetes (LOT-2026-097 a 112, 114 a 116), taux transmis 065.
+  - RSP du 13/11/2026 : 19 lots rejetes (LOT-2026-117 a 135), taux transmis 100.
+
+Le cas 16 (maternite, nature 30, taux 100) est paye : LOT-2026-113, RSP 531 de 711,52 EUR.
+
+Apres relecture de l'Annexe 30 (26/09/2025), nous constatons que les exemples
+"CONVENTION CAS 1, 5, 6, 7, 10" (nature 10, justificatif 0, TP AMO seul) portent le
+taux 055 (positions 103-105) sur toutes les lignes tarifantes (FX1, KXN, SX1, PEA, TMR),
+avec par exemple FX1 : base 0001300, AMO 0000715, honoraires 0001300.
+Nos lots portaient 065 puis 100.
+
+Questions :
+
+  1. Confirmez-vous que le taux calcule par le Systeme Central de test est bien 055 pour les
+     cas 01 a 14, 15 Bis (hors C2S) et 23 (nature 10, justificatif 0, regime 01 caisse 348 centre 9881) ?
+  2. Pour les cas C2S en TP AMO et AMC (15, 15 Bis, 21, 22), confirmez-vous le schema du
+     cas 19 de l'Annexe 30 : taux 000, base et part AMO a zero, qualificatif N (position 120),
+     part AMC (122-128) egale au montant, numero d'organisme complementaire en type 2
+     positions 119-128 ? Le cahier de tests ne fournit pas ce numero : quelle valeur utiliser
+     (l'exemple de l'Annexe 30 est 0075500017) ?
+  3. Pour les cas 05 a 13 (vehicule AD-002-FG, ADS 380531), la commune d'ADS attendue est-elle
+     38053 (memento) ou 38035 (pages des cas) ?
+
+Nous ne retransmettrons aucun lot avant votre reponse, hormis, si vous en convenez,
+trois lots temoins distincts.
+
+Cordialement,
+HABBANI Souleimane - HK INVEST

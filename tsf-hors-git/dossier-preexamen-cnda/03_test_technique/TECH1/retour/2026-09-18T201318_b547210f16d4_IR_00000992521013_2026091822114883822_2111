@@ -1,0 +1,43 @@
+Return-Path: <01348@348.01.rss.fr>
+Delivered-To: 992521013@b2.investhk.fr
+Received: from mail.b2.investhk.fr
+	by hk-invest with LMTP
+	id LAr3IjSbrWpgcAAAZtWX/Q
+	(envelope-from <01348@348.01.rss.fr>)
+	for <992521013@b2.investhk.fr>; Fri, 18 Sep 2026 20:12:36 +0000
+Received: from smtp-docaposte.rss.fr (smtp3-docaposte.rss.fr [31.44.208.131])
+	by mail.b2.investhk.fr (Postfix) with ESMTP id 3B7482172B
+	for <992521013@b2.investhk.fr>; Fri, 18 Sep 2026 20:12:36 +0000 (UTC)
+Received: from mtarsv1-docaposte.rss.fr (mtarsv1.hds.local [10.186.0.17])
+	by smtp-docaposte.rss.fr (Postfix) with ESMTP id 81D398A004F6
+	for <992521013@b2.investhk.fr>; Fri, 18 Sep 2026 22:12:35 +0200 (CEST)
+Received: from localhost (unknown [10.186.3.126])
+	by mtarsv1-docaposte.rss.fr (Postfix) with ESMTP id 7F29A1D0169D
+	for <992521013@b2.investhk.fr>; Fri, 18 Sep 2026 22:12:35 +0200 (CEST)
+Received: from 10.186.3.126 (EHLO mtarsv1-docaposte.rss.fr) ([10.186.3.126])
+          by mda1 (JAMES Protocols Server) with ESMTP ID 1657450441
+          for <992521013@b2.investhk.fr>;
+          Fri, 18 Sep 2026 22:12:35 +0200 (CEST)
+Received: from 55.228.11.25 (unknown [10.253.2.44])
+	by mtarsv1-docaposte.rss.fr (Postfix) with ESMTP id 3599E1D0169D
+	for <992521013@b2.investhk.fr>; Fri, 18 Sep 2026 22:12:35 +0200 (CEST)
+Date: Fri, 18 Sep 2026 22:12:35 +0200 (CEST)
+Message-Id: <IR/00000992521013/2026091822114883822/2111@55.228.11.25>
+In-Reply-To: IR/00000992521013/2026091820104739931/00001
+Subject: IR/00000992521013/2026091822114883822/2111
+From: 01348@348.01.rss.fr
+To: 992521013@b2.investhk.fr
+X-XaM3-API-Version: 1.1.9
+Content-Type: Application/EDI-consent
+Content-Description: SERVICE/REJET_FICHIER
+Content-Transfer-Encoding: BASE64
+MIME-Version: 1.0
+X-Virus-Scanned: clamav-milter 1.4.3 at mtarsv1
+X-Virus-Status: Clean
+
+W0ZJQ0hJRVJdCkRBVEVfUkVDPTE4LzA5LzIwMjYKSEVVUkVfUkVDPTIyOjExOjQ4CltESUFH
+XQpEQVRFX1JFSkVUPTE4LzA5LzIwMjYKSEVVUkVfUkVKRVQ9MjI6MTE6NDgKQ09ERV9SRUpF
+VD0yMTExCkxJQl9SRUpFVD1UMDAwIDogbnVtZXJvIGVtZXR0ZXVyIG5vbiBudW1lcmlxdWUK
+REVTQ19DSEFNUD1OdW1FbWV0LgpWQUxfQ0hBTVA9WFhYWFhYWFhYWFhYWFgKT0ZGU0VUPTYK
+VFlQRV9FTlI9MApNT1RJRj1ub24gbnVtZXJpcXVlCg==
+

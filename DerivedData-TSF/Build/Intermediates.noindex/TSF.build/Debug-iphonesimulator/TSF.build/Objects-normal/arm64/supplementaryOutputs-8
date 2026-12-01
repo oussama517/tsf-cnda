@@ -1,0 +1,30 @@
+{
+  "/Users/oussamaolt/Developer/tsf/TSF/App/TSFApp.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/TSFApp.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/TSFApp.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/TSFApp.dia",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/TSFApp.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/TSFApp.swiftdeps"
+  },
+  "/Users/oussamaolt/Developer/tsf/TSF/Design/Theme.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/Theme.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/Theme.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/Theme.dia",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/Theme.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/Theme.swiftdeps"
+  },
+  "/Users/oussamaolt/Developer/tsf/TSF/Features/SupportingModuleViews.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/SupportingModuleViews.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/SupportingModuleViews.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/SupportingModuleViews.dia",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/SupportingModuleViews.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/SupportingModuleViews.swiftdeps"
+  },
+  "/Users/oussamaolt/Developer/tsf/TSF/Features/TransportsAndAgendaViews.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/TransportsAndAgendaViews.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/TransportsAndAgendaViews.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/TransportsAndAgendaViews.dia",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/TransportsAndAgendaViews.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/TransportsAndAgendaViews.swiftdeps"
+  }
+}

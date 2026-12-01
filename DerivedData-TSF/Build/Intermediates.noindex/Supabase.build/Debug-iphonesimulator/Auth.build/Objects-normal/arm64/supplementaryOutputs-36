@@ -1,0 +1,30 @@
+{
+  "/Users/oussamaolt/Developer/DerivedData-TSF/SourcePackages/checkouts/supabase-swift/Sources/Auth/Storage/KeychainLocalStorage.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/KeychainLocalStorage.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/KeychainLocalStorage.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/KeychainLocalStorage.dia",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/KeychainLocalStorage.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/KeychainLocalStorage.swiftdeps"
+  },
+  "/Users/oussamaolt/Developer/DerivedData-TSF/SourcePackages/checkouts/supabase-swift/Sources/Auth/Storage/WinCredLocalStorage.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/WinCredLocalStorage.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/WinCredLocalStorage.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/WinCredLocalStorage.dia",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/WinCredLocalStorage.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/WinCredLocalStorage.swiftdeps"
+  },
+  "/Users/oussamaolt/Developer/DerivedData-TSF/SourcePackages/checkouts/supabase-swift/Sources/Auth/Types.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/Types.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/Types.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/Types.dia",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/Types.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/Types.swiftdeps"
+  },
+  "/Users/oussamaolt/Developer/DerivedData-TSF/SourcePackages/checkouts/supabase-swift/Sources/Auth/WebAuthn/AuthAdmin+Passkey.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/AuthAdmin+Passkey.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/AuthAdmin+Passkey.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/AuthAdmin+Passkey.dia",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/AuthAdmin+Passkey.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/AuthAdmin+Passkey.swiftdeps"
+  }
+}

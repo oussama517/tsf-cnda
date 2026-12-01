@@ -1,0 +1,25 @@
+DÉCODAGE RSP 900 (REJET GROUPÉ) — lecture seule, brut intact
+Brut : 2026-10-23T124350_b8426a1d4719_SV_00000992508762_2026102312450292994
+SHA-256 du brut : b8426a1d47197204… (base : return_files 15c06c52-3d89-45a6-8ee4-0dbb0ea0eecf)
+Reçu : vendredi 23/10/2026 12:45:11 (Paris), de 01348@348.01.rss.fr à 992508762@b2.investhk.fr
+Content-Description : RSPTEST/NOEMIE
+En-tête 000 : '000CP      01348000      TP00000992508762      RJCTIRAA231026900 003NU'
+Nature RJCT, date 231026, référence 900
+
+LOTS CITÉS (20/20) : LOT-2026-077 à LOT-2026-096 (lots du 21/10), factures F-2026-080 à F-2026-099.
+Une ligne citée par lot.
+
+MOTIFS DE REJET (code — libellé — occurrences), tels quels :
+  9060 — NUMERO DE SEQUENCE NON NUMERIQUE  (x20 : tous les lots)
+  0650 — PRIX UNITAIRE ABSENT              (x11 : LOT-2026-080, 084, 085, 086, 087, 088,
+                                                   089, 090, 091, 093, 095)
+
+Motifs ABSENTS par rapport au 900 du 21/10 : 0740, 0750 → correctif 00/00 validé.
+
+CONSTATS SUR NOS FICHIERS (lecture seule, aucune correction) :
+  - Positions 37-38 : à BLANC sur toutes les lignes 4 (73) et 4A (20) ; servies (01, 02…)
+    sur les 4T et 4U. L'Annexe 30 (26/09/2025) porte « 00 » en 37-38 de ses lignes 4A.
+  - Prix unitaire (89-95) = 0000000 sur les lignes des actes traceurs RX1, NXN, NXF, AB0,
+    AB2, AB3, AB4. Les 11 lots cités pour 0650 sont EXACTEMENT ceux qui portent au moins
+    un de ces traceurs. Le cahier des charges taxi NC fixe le PU de l'acte traceur TPR à
+    0,02 € (« 0000002 ») ; la règle des autres traceurs reste à vérifier.

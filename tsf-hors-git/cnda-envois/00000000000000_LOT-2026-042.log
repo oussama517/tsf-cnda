@@ -1,0 +1,16 @@
+lot LOT-2026-042 (lot_id c7300892-56eb-456d-a0e0-69639f90316a, SIRET 00000000000000) — /send demandé à 2026-09-28T15:19:17Z UTC
+rendu à 2026-09-28T15:19:18Z UTC — HTTP 200
+{
+  "envoye": true,
+  "transport": "smtp_cnda",
+  "fichier": "992521013_LOT-2026-042.b2",
+  "identifiantFichier": "042",
+  "sha256": "b79afb00eadb742ced5a40ec639ee5fc68b26f0d6ccc2a0dd7a69a13d372d5d6",
+  "sujet": "IR/00000992521013/2026092815191797584/00001",
+  "compostage": "2026092815191797584",
+  "destinataire": "01348@348.01.rss.fr",
+  "natureDuContenu": "IRISTEST/B2",
+  "remoteMessageId": "250 2.0.0 Ok: queued as 177ED20B8B",
+  "erreur": null,
+  "consigne": true
+}

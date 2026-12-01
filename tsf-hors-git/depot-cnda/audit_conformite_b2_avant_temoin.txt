@@ -1,0 +1,71 @@
+AUDIT DE CONFORMITÉ B2 — avant le prochain témoin (23/10/2026)
+=================================================================
+Méthode : chaque enregistrement des 20 lots LOT-2026-077 → 096, régénérés APRÈS les
+correctifs 0740/0750 et 9060/0650, comparé position par position aux 24 factures B2
+d'exemple de l'Annexe 30 (CNAM, 26/09/2025, tableur : une cellule par champ), puis
+chaque écart vérifié dans les textes. Les écarts de pure donnée (NIR, n° de facture,
+n° de PS, dates, caisse/centre du cahier) sont écartés.
+
+Constat de fond : chaque RSP 900 ne cite qu'UNE ligne par facture (0021+0512, puis
+0740+0750, puis 9060+0650). Le central semble s'arrêter à la première ligne en faute :
+d'autres écarts peuvent encore attendre derrière.
+
+ÉCARTS CONFIRMÉS PAR LES TEXTES
+-------------------------------
+A. Type 2, position 36 — complément du type
+   Norme B2 juin 2007, type 2 : « Obligatoire dans la norme transport sanitaire si
+   présence de 2S ou 2E. Obligatoire dans toutes les autres normes (sauf CP).
+   A compléter avec la lettre A. »  Annexe 30 : « A ».   NOUS : blanc (et un 2E suit).
+
+B. Type 4 / 4A / traceurs, position 121 — code lieu
+   Norme, type 4 : « 0 si actes effectués au cabinet […] 1 si actes effectués au
+   domicile du malade. Transports : Valeur 1 ».  Annexe 30 : « 1 ».   NOUS : « 0 ».
+
+C. Type 4T — valorisation par défaut
+   CDC taxis NC § 3.3.3, règle 4T_001 : valorisation par défaut « à blanc ou à 0 »
+   des champs du 4T, selon l'Annexe Facturation taxi 07/2021.
+   Annexe 29 à la norme B2 TA (Taxis), 21/07/2021 : série 46 = 0, hospitalisation
+   47 = 0, longue distance 48 = 0, type de forfait 50 = 0 (pas de forfait), puis
+   51-123 à zéro (PU forfait, quantités, PU km, kilomètres, supplément, péage,
+   abattements, courte distance).  Annexe 30 : 4T tout à zéro.
+   NOUS : forfait, km, suppléments, péages, abattements, hospitalisation, longue
+   distance remplis (valorisation de l'ancienne convention).
+
+D. Type 4U — zones de tarification et facultatifs
+   Annexe 29 (21/07/2021) : % abattement 101-102 = 00, montant abattement 103-108 =
+   000000, km facturés 109-112 = 0000, utilisation du distancier 117 = blanc, niveau
+   de certification 118 = blanc, majoration courte distance 119-124 = 000000,
+   indicateur de période 125 = blanc.  Annexe 30 : idem.
+   NOUS : 101-112 remplis, 118 = « 0 », 125 = « N » / « F » selon le trajet.
+
+E. Type 4 / 4A, positions 44-49 — date d'accord préalable
+   Norme § 27 : zone numérique non servie = zéros.  Annexe 30 : « 000000 ».
+   NOUS : blanc. Jamais rejeté jusqu'ici ; périmètre du correctif 0021 (code 9
+   inchangé, seule la date passerait de blanc à 000000).
+
+À NOTER, SANS ÉCART DE FORMAT
+-----------------------------
+F. Type 2, position 58 — nature de la pièce justificative (Annexe 8) : CNAM « 2 »
+   (attestation de droits), NOUS « 4 » (carte Vitale). Valeur de données, non
+   imposée par le cahier de tests.
+G. Type 000 42-47 et type 1 11-16 : différences d'en-tête ; nos en-têtes suivent le
+   volet technique CNDA et sont acceptés depuis le 28/09. Non touchés.
+
+CONFORMES (vérifiés)
+--------------------
+Types 5, 6 et 999 ; type 4/4A : séquence 00, zone tarif / spécialité 00, code
+accord préalable 9, prix unitaire et base des actes tarifants et traceurs, quantité,
+coefficient, dénombrement, taux, qualificatif ; 4T/4U : complément, séquence, dates,
+heures, lieux, véhicule, conducteur, distance réelle.
+
+APRÈS CORRECTIF (migration 20261023170000_b2_conformite_annexes_29_30, déployée le 23/10/2026)
+------------------------------------------------------------------------------------------
+A à E corrigés (D : niveau de certification du 4U redéclaré alphanumérique au gabarit).
+Nouvel audit des 20 lots régénérés contre l'Annexe 30 : plus aucun écart sur les types
+4, 4A, traceurs, 4T, 4U, 5 et 6. Écarts restants, tous attestés par une autre source :
+000 92-128 « TSF 1.0.0 » et type 1 11-16 « 000 » (volet technique CNDA) ; 000 42-47
+(en-tête accepté par le central depuis le 28/09) ; 2E 48-61 SIRET structure prescripteur
+(plan Rev6) ; type 2 58 nature de pièce justificative 4 (CNAM : 2) — donnée, pas format.
+Comparaison transmis le 21/10 / régénéré : seules les positions visées changent ;
+types 5, 6, 000, 1, 2E, 999 identiques octet pour octet ; aucun montant modifié.
+Tests : 01-23 et 25-47 OK (24 et 40 : ambiguïté connue de classify_return_file, sans lien).

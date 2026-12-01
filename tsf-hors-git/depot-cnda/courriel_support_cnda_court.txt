@@ -1,0 +1,38 @@
+Objet : Absence de retours NOEMIE - n° de facturation de test 992521013 - HK INVEST / TSF 1.0
+
+Bonjour,
+
+Éditeur HK INVEST, logiciel TSF 1.0, numéro de facturation de test 992521013,
+package Facturation B2 Nouvelle Convention Taxis v03.00.00, plan de tests Rev6.
+
+Le vendredi 18/09/2026, nous avons transmis vingt-quatre fichiers B2 de test —
+une facture, un lot, un fichier — à 01348@348.01.rss.fr, depuis notre boîte
+émettrice 992521013@b2.investhk.fr, en mode TEST, agrément TESTCNDA0100. Tous
+ont été remis au RSV : le journal de notre relais porte, pour le 18/09/2026,
+vingt-cinq remises « status=sent » vers 01348@348.01.rss.fr — les vingt-quatre
+factures et le flux de notre test technique —, chacune avec l'identifiant rendu
+par le serveur destinataire. Nous tenons ces lignes à votre disposition.
+
+À ce jour, mercredi 23/09/2026, nous n'avons reçu aucun retour NOEMIE, ni 531
+ni 900, pour ces vingt-quatre fichiers, et aucun message de service les
+concernant. Le seul retour reçu depuis le 18/09 est le message de service 2111
+attendu pour notre test technique : la chaîne de retour vers notre boîte
+fonctionne donc.
+
+Pouvez-vous nous confirmer :
+
+1. la réception de ces vingt-quatre fichiers par le serveur Frontal ;
+2. leur transmission au Système Central ;
+3. si des retours NOEMIE ont déjà été produits ;
+4. sur quelle boîte aux lettres ils ont été postés, et quelle adresse de retour
+   est enregistrée pour notre numéro de facturation de test ;
+5. si une action de notre part est nécessaire.
+
+Le détail des vingt-quatre flux — cas, facture, lot, identifiant de fichier,
+date et heure d'émission, sujet SMTP — figure en pièce jointe.
+
+Cordialement,
+
+HABBANI Souleimane
+HK INVEST
+soulh@live.fr

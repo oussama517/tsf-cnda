@@ -1,0 +1,8 @@
+# Journal Postfix de mail.b2.investhk.fr (instance « hk-invest », 163.172.168.37), relu le 2026-09-18 à 08:48:05 UTC
+# par infra/transport-hk-invest/scripts/preuve_envoi.sh — horloge du serveur en Etc/UTC. Lignes reproduites telles quelles.
+2026-09-18T07:34:59+0000 hk-invest postfix/smtps/smtpd[26730]: 8F71F217F5: client=ec2-15-237-138-44.eu-west-3.compute.amazonaws.com[15.237.138.44], sasl_method=LOGIN, sasl_username=992521013@b2.investhk.fr
+2026-09-18T07:34:59+0000 hk-invest postfix/cleanup[26735]: 8F71F217F5: message-id=<2026091807345972705@b2.investhk.fr>
+2026-09-18T07:34:59+0000 hk-invest postfix/qmgr[12172]: 8F71F217F5: from=<992521013@b2.investhk.fr>, size=2349, nrcpt=1 (queue active)
+2026-09-18T07:35:00+0000 hk-invest postfix/smtp[26736]: 8F71F217F5: to=<01348@348.01.rss.fr>, relay=smtp25.rsv.rss.fr[31.44.208.128]:25, delay=0.54, delays=0.1/0.01/0.29/0.13, dsn=2.0.0, status=sent (250 2.0.0 Ok: queued as 0E1408F00506)
+2026-09-18T07:35:00+0000 hk-invest postfix/qmgr[12172]: 8F71F217F5: removed
+# File d'attente au moment de la relecture : « Mail queue is empty ».

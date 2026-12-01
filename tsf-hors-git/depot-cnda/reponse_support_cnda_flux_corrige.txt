@@ -1,0 +1,64 @@
+Objet : Flux minimal corrigé transmis - n° de facturation de test 992521013 - HK INVEST / TSF 1.0
+
+Bonjour,
+
+Merci pour votre analyse : elle nous a permis d'identifier l'origine de
+l'absence de retours. Les cinq zones d'en-tête que vous avez relevées portaient
+des valeurs devinées, faute d'avoir la norme B2 juin 2007 sous les yeux. Nous
+les avons corrigées à partir du « Cahier des charges de la norme B2 - version
+juin 2007 avec errata » (types 000 et 1, et son annexe 4 des codes normes :
+TA = transports sanitaires et taxis), puis nous avons régénéré un flux minimal.
+
+Correction de chacun des cinq points que vous avez signalés :
+
+  - Type 000 [62-65] Norme                  : « TA » (annexe 4, cadré à gauche)
+  - Type 1   [70-71] Version de norme util. : « B2 »
+  - Type 1   [79-80] Code norme             : « TA » (annexe 4)
+  - Type 1   [81]    Top certification      : blanc (B2 non sécurisée, non
+                                              chiffrée - notre cas IRIS/B2)
+  - Type 1   [88]    Unité monétaire        : « U » (monnaie unique, euros)
+
+Nous avons profité de la correction pour renseigner aussi le numéro de version
+de norme, que la norme fixe et qui partait à zéro :
+
+  - Type 1   [82-87] Numéro de version de norme : « 062007 »
+
+Conformément à votre demande, nous avons renvoyé UN SEUL flux minimal, une
+facture dans un lot neuf jamais transmis, sans rejouer aucun des vingt-quatre
+lots précédents. Détail de l'envoi :
+
+  Date et heure d'émission : 25/09/2026 15:35:45 (heure de Paris)
+  Facture                  : F-2026-029
+  Lot                      : LOT-2026-027
+  Identifiant de fichier   : 027
+  Nom du fichier B2        : 992521013_LOT-2026-027.b2
+  Taille                   : 1 280 octets
+  SHA-256                  : 980ebfdad3f2a296ca9fca69d5968de0279e3793cb9ae81ada9617724c20159d
+  Sujet SMTP               : IR/00000992521013/2026092513354403852/00001
+  Réponse du relais        : 250 2.0.0 Ok: queued as CEA6320B8B
+  Identifiant côté RSV     : 631F08A003D7
+
+Envoi effectué depuis notre boîte émettrice 992521013@b2.investhk.fr vers
+01348@348.01.rss.fr, en mode TEST, sans chiffrement de transport (volet
+technique rev2, § 1.2.5), agrément TESTCNDA0100 en type 6.
+
+Le fichier B2 exact transmis est joint à ce message.
+
+Nos questions :
+
+  1. Confirmez-vous que ce flux corrigé passe désormais du Frontal au Système
+     Central sans être écarté ?
+  2. À quelle session FFSE sera-t-il traité, et à quelle date les retours
+     NOEMIE sont-ils attendus ?
+  3. Une fois ce flux témoin validé, confirmez-vous que la marche à suivre est
+     bien de retransmettre les vingt-quatre cas dans des lots neufs avec cet
+     en-tête corrigé, sans rejouer les anciens lots ?
+
+Nous restons à votre disposition pour tout complément : journaux d'envoi,
+accusés du relais, copie des fichiers.
+
+Cordialement,
+
+HABBANI Souleimane
+HK INVEST
+soulh@live.fr

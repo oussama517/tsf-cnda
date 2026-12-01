@@ -1,0 +1,479 @@
+{
+  "" : {
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/TSF-primary.dia",
+    "emit-module-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/TSF-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/TSF-primary-emit-module.dia",
+    "pch" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/TSF-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/TSF-primary.swiftdeps"
+  },
+  "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/DerivedSources/GeneratedAssetSymbols.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/GeneratedAssetSymbols.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/GeneratedAssetSymbols.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/GeneratedAssetSymbols.dia",
+    "index-unit-output-path" : "/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/GeneratedAssetSymbols.o",
+    "llvm-bc" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/GeneratedAssetSymbols.bc",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/GeneratedAssetSymbols.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/GeneratedAssetSymbols.swiftdeps",
+    "swiftmodule" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/GeneratedAssetSymbols~partial.swiftmodule"
+  },
+  "/Users/oussamaolt/Developer/tsf/TSF/App/TSFApp.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/TSFApp.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/TSFApp.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/TSFApp.dia",
+    "index-unit-output-path" : "/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/TSFApp.o",
+    "llvm-bc" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/TSFApp.bc",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/TSFApp.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/TSFApp.swiftdeps",
+    "swiftmodule" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/TSFApp~partial.swiftmodule"
+  },
+  "/Users/oussamaolt/Developer/tsf/TSF/Components/SharedComponents.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/SharedComponents.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/SharedComponents.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/SharedComponents.dia",
+    "index-unit-output-path" : "/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/SharedComponents.o",
+    "llvm-bc" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/SharedComponents.bc",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/SharedComponents.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/SharedComponents.swiftdeps",
+    "swiftmodule" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/SharedComponents~partial.swiftmodule"
+  },
+  "/Users/oussamaolt/Developer/tsf/TSF/Core/AppDependencies.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/AppDependencies.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/AppDependencies.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/AppDependencies.dia",
+    "index-unit-output-path" : "/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/AppDependencies.o",
+    "llvm-bc" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/AppDependencies.bc",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/AppDependencies.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/AppDependencies.swiftdeps",
+    "swiftmodule" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/AppDependencies~partial.swiftmodule"
+  },
+  "/Users/oussamaolt/Developer/tsf/TSF/Core/AppStore.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/AppStore.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/AppStore.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/AppStore.dia",
+    "index-unit-output-path" : "/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/AppStore.o",
+    "llvm-bc" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/AppStore.bc",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/AppStore.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/AppStore.swiftdeps",
+    "swiftmodule" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/AppStore~partial.swiftmodule"
+  },
+  "/Users/oussamaolt/Developer/tsf/TSF/Core/B2DocumentRepository.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/B2DocumentRepository.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/B2DocumentRepository.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/B2DocumentRepository.dia",
+    "index-unit-output-path" : "/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/B2DocumentRepository.o",
+    "llvm-bc" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/B2DocumentRepository.bc",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/B2DocumentRepository.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/B2DocumentRepository.swiftdeps",
+    "swiftmodule" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/B2DocumentRepository~partial.swiftmodule"
+  },
+  "/Users/oussamaolt/Developer/tsf/TSF/Core/B2DraftPayload.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/B2DraftPayload.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/B2DraftPayload.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/B2DraftPayload.dia",
+    "index-unit-output-path" : "/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/B2DraftPayload.o",
+    "llvm-bc" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/B2DraftPayload.bc",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/B2DraftPayload.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/B2DraftPayload.swiftdeps",
+    "swiftmodule" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/B2DraftPayload~partial.swiftmodule"
+  },
+  "/Users/oussamaolt/Developer/tsf/TSF/Core/B2DraftRepository.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/B2DraftRepository.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/B2DraftRepository.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/B2DraftRepository.dia",
+    "index-unit-output-path" : "/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/B2DraftRepository.o",
+    "llvm-bc" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/B2DraftRepository.bc",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/B2DraftRepository.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/B2DraftRepository.swiftdeps",
+    "swiftmodule" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/B2DraftRepository~partial.swiftmodule"
+  },
+  "/Users/oussamaolt/Developer/tsf/TSF/Core/B2FormFields.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/B2FormFields.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/B2FormFields.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/B2FormFields.dia",
+    "index-unit-output-path" : "/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/B2FormFields.o",
+    "llvm-bc" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/B2FormFields.bc",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/B2FormFields.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/B2FormFields.swiftdeps",
+    "swiftmodule" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/B2FormFields~partial.swiftmodule"
+  },
+  "/Users/oussamaolt/Developer/tsf/TSF/Core/B2FormFiller.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/B2FormFiller.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/B2FormFiller.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/B2FormFiller.dia",
+    "index-unit-output-path" : "/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/B2FormFiller.o",
+    "llvm-bc" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/B2FormFiller.bc",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/B2FormFiller.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/B2FormFiller.swiftdeps",
+    "swiftmodule" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/B2FormFiller~partial.swiftmodule"
+  },
+  "/Users/oussamaolt/Developer/tsf/TSF/Core/B2FormRenderer.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/B2FormRenderer.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/B2FormRenderer.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/B2FormRenderer.dia",
+    "index-unit-output-path" : "/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/B2FormRenderer.o",
+    "llvm-bc" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/B2FormRenderer.bc",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/B2FormRenderer.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/B2FormRenderer.swiftdeps",
+    "swiftmodule" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/B2FormRenderer~partial.swiftmodule"
+  },
+  "/Users/oussamaolt/Developer/tsf/TSF/Core/B2InvoiceSnapshot.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/B2InvoiceSnapshot.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/B2InvoiceSnapshot.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/B2InvoiceSnapshot.dia",
+    "index-unit-output-path" : "/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/B2InvoiceSnapshot.o",
+    "llvm-bc" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/B2InvoiceSnapshot.bc",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/B2InvoiceSnapshot.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/B2InvoiceSnapshot.swiftdeps",
+    "swiftmodule" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/B2InvoiceSnapshot~partial.swiftmodule"
+  },
+  "/Users/oussamaolt/Developer/tsf/TSF/Core/BillingRepository.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/BillingRepository.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/BillingRepository.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/BillingRepository.dia",
+    "index-unit-output-path" : "/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/BillingRepository.o",
+    "llvm-bc" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/BillingRepository.bc",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/BillingRepository.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/BillingRepository.swiftdeps",
+    "swiftmodule" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/BillingRepository~partial.swiftmodule"
+  },
+  "/Users/oussamaolt/Developer/tsf/TSF/Core/Models.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/Models.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/Models.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/Models.dia",
+    "index-unit-output-path" : "/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/Models.o",
+    "llvm-bc" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/Models.bc",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/Models.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/Models.swiftdeps",
+    "swiftmodule" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/Models~partial.swiftmodule"
+  },
+  "/Users/oussamaolt/Developer/tsf/TSF/Core/PatientRecord.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PatientRecord.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PatientRecord.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PatientRecord.dia",
+    "index-unit-output-path" : "/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PatientRecord.o",
+    "llvm-bc" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PatientRecord.bc",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PatientRecord.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PatientRecord.swiftdeps",
+    "swiftmodule" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PatientRecord~partial.swiftmodule"
+  },
+  "/Users/oussamaolt/Developer/tsf/TSF/Core/PatientRepository.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PatientRepository.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PatientRepository.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PatientRepository.dia",
+    "index-unit-output-path" : "/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PatientRepository.o",
+    "llvm-bc" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PatientRepository.bc",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PatientRepository.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PatientRepository.swiftdeps",
+    "swiftmodule" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PatientRepository~partial.swiftmodule"
+  },
+  "/Users/oussamaolt/Developer/tsf/TSF/Core/PersistenceModels.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PersistenceModels.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PersistenceModels.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PersistenceModels.dia",
+    "index-unit-output-path" : "/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PersistenceModels.o",
+    "llvm-bc" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PersistenceModels.bc",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PersistenceModels.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PersistenceModels.swiftdeps",
+    "swiftmodule" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PersistenceModels~partial.swiftmodule"
+  },
+  "/Users/oussamaolt/Developer/tsf/TSF/Core/PersistenceServices.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PersistenceServices.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PersistenceServices.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PersistenceServices.dia",
+    "index-unit-output-path" : "/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PersistenceServices.o",
+    "llvm-bc" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PersistenceServices.bc",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PersistenceServices.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PersistenceServices.swiftdeps",
+    "swiftmodule" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PersistenceServices~partial.swiftmodule"
+  },
+  "/Users/oussamaolt/Developer/tsf/TSF/Core/ReferenceRepository.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/ReferenceRepository.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/ReferenceRepository.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/ReferenceRepository.dia",
+    "index-unit-output-path" : "/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/ReferenceRepository.o",
+    "llvm-bc" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/ReferenceRepository.bc",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/ReferenceRepository.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/ReferenceRepository.swiftdeps",
+    "swiftmodule" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/ReferenceRepository~partial.swiftmodule"
+  },
+  "/Users/oussamaolt/Developer/tsf/TSF/Core/RemoteErrorMapping.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/RemoteErrorMapping.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/RemoteErrorMapping.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/RemoteErrorMapping.dia",
+    "index-unit-output-path" : "/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/RemoteErrorMapping.o",
+    "llvm-bc" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/RemoteErrorMapping.bc",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/RemoteErrorMapping.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/RemoteErrorMapping.swiftdeps",
+    "swiftmodule" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/RemoteErrorMapping~partial.swiftmodule"
+  },
+  "/Users/oussamaolt/Developer/tsf/TSF/Core/RemoteModels.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/RemoteModels.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/RemoteModels.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/RemoteModels.dia",
+    "index-unit-output-path" : "/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/RemoteModels.o",
+    "llvm-bc" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/RemoteModels.bc",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/RemoteModels.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/RemoteModels.swiftdeps",
+    "swiftmodule" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/RemoteModels~partial.swiftmodule"
+  },
+  "/Users/oussamaolt/Developer/tsf/TSF/Core/SignatureAssetRepository.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/SignatureAssetRepository.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/SignatureAssetRepository.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/SignatureAssetRepository.dia",
+    "index-unit-output-path" : "/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/SignatureAssetRepository.o",
+    "llvm-bc" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/SignatureAssetRepository.bc",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/SignatureAssetRepository.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/SignatureAssetRepository.swiftdeps",
+    "swiftmodule" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/SignatureAssetRepository~partial.swiftmodule"
+  },
+  "/Users/oussamaolt/Developer/tsf/TSF/Core/SupabaseAuthenticationRepository.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/SupabaseAuthenticationRepository.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/SupabaseAuthenticationRepository.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/SupabaseAuthenticationRepository.dia",
+    "index-unit-output-path" : "/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/SupabaseAuthenticationRepository.o",
+    "llvm-bc" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/SupabaseAuthenticationRepository.bc",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/SupabaseAuthenticationRepository.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/SupabaseAuthenticationRepository.swiftdeps",
+    "swiftmodule" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/SupabaseAuthenticationRepository~partial.swiftmodule"
+  },
+  "/Users/oussamaolt/Developer/tsf/TSF/Core/SupabaseBusinessRepository.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/SupabaseBusinessRepository.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/SupabaseBusinessRepository.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/SupabaseBusinessRepository.dia",
+    "index-unit-output-path" : "/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/SupabaseBusinessRepository.o",
+    "llvm-bc" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/SupabaseBusinessRepository.bc",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/SupabaseBusinessRepository.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/SupabaseBusinessRepository.swiftdeps",
+    "swiftmodule" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/SupabaseBusinessRepository~partial.swiftmodule"
+  },
+  "/Users/oussamaolt/Developer/tsf/TSF/Core/SupabaseConfiguration.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/SupabaseConfiguration.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/SupabaseConfiguration.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/SupabaseConfiguration.dia",
+    "index-unit-output-path" : "/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/SupabaseConfiguration.o",
+    "llvm-bc" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/SupabaseConfiguration.bc",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/SupabaseConfiguration.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/SupabaseConfiguration.swiftdeps",
+    "swiftmodule" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/SupabaseConfiguration~partial.swiftmodule"
+  },
+  "/Users/oussamaolt/Developer/tsf/TSF/Core/Validation.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/Validation.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/Validation.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/Validation.dia",
+    "index-unit-output-path" : "/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/Validation.o",
+    "llvm-bc" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/Validation.bc",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/Validation.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/Validation.swiftdeps",
+    "swiftmodule" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/Validation~partial.swiftmodule"
+  },
+  "/Users/oussamaolt/Developer/tsf/TSF/Design/Theme.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/Theme.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/Theme.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/Theme.dia",
+    "index-unit-output-path" : "/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/Theme.o",
+    "llvm-bc" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/Theme.bc",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/Theme.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/Theme.swiftdeps",
+    "swiftmodule" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/Theme~partial.swiftmodule"
+  },
+  "/Users/oussamaolt/Developer/tsf/TSF/Features/AkosModuleViews.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/AkosModuleViews.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/AkosModuleViews.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/AkosModuleViews.dia",
+    "index-unit-output-path" : "/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/AkosModuleViews.o",
+    "llvm-bc" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/AkosModuleViews.bc",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/AkosModuleViews.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/AkosModuleViews.swiftdeps",
+    "swiftmodule" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/AkosModuleViews~partial.swiftmodule"
+  },
+  "/Users/oussamaolt/Developer/tsf/TSF/Features/AkosPresentationModels.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/AkosPresentationModels.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/AkosPresentationModels.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/AkosPresentationModels.dia",
+    "index-unit-output-path" : "/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/AkosPresentationModels.o",
+    "llvm-bc" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/AkosPresentationModels.bc",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/AkosPresentationModels.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/AkosPresentationModels.swiftdeps",
+    "swiftmodule" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/AkosPresentationModels~partial.swiftmodule"
+  },
+  "/Users/oussamaolt/Developer/tsf/TSF/Features/AkosSharedComponents.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/AkosSharedComponents.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/AkosSharedComponents.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/AkosSharedComponents.dia",
+    "index-unit-output-path" : "/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/AkosSharedComponents.o",
+    "llvm-bc" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/AkosSharedComponents.bc",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/AkosSharedComponents.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/AkosSharedComponents.swiftdeps",
+    "swiftmodule" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/AkosSharedComponents~partial.swiftmodule"
+  },
+  "/Users/oussamaolt/Developer/tsf/TSF/Features/AuthViews.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/AuthViews.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/AuthViews.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/AuthViews.dia",
+    "index-unit-output-path" : "/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/AuthViews.o",
+    "llvm-bc" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/AuthViews.bc",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/AuthViews.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/AuthViews.swiftdeps",
+    "swiftmodule" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/AuthViews~partial.swiftmodule"
+  },
+  "/Users/oussamaolt/Developer/tsf/TSF/Features/AuthenticatedViews.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/AuthenticatedViews.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/AuthenticatedViews.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/AuthenticatedViews.dia",
+    "index-unit-output-path" : "/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/AuthenticatedViews.o",
+    "llvm-bc" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/AuthenticatedViews.bc",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/AuthenticatedViews.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/AuthenticatedViews.swiftdeps",
+    "swiftmodule" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/AuthenticatedViews~partial.swiftmodule"
+  },
+  "/Users/oussamaolt/Developer/tsf/TSF/Features/BillingViews.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/BillingViews.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/BillingViews.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/BillingViews.dia",
+    "index-unit-output-path" : "/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/BillingViews.o",
+    "llvm-bc" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/BillingViews.bc",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/BillingViews.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/BillingViews.swiftdeps",
+    "swiftmodule" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/BillingViews~partial.swiftmodule"
+  },
+  "/Users/oussamaolt/Developer/tsf/TSF/Features/CndaBillingView.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/CndaBillingView.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/CndaBillingView.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/CndaBillingView.dia",
+    "index-unit-output-path" : "/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/CndaBillingView.o",
+    "llvm-bc" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/CndaBillingView.bc",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/CndaBillingView.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/CndaBillingView.swiftdeps",
+    "swiftmodule" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/CndaBillingView~partial.swiftmodule"
+  },
+  "/Users/oussamaolt/Developer/tsf/TSF/Features/GuideUIModels.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/GuideUIModels.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/GuideUIModels.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/GuideUIModels.dia",
+    "index-unit-output-path" : "/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/GuideUIModels.o",
+    "llvm-bc" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/GuideUIModels.bc",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/GuideUIModels.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/GuideUIModels.swiftdeps",
+    "swiftmodule" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/GuideUIModels~partial.swiftmodule"
+  },
+  "/Users/oussamaolt/Developer/tsf/TSF/Features/PatientsAndPrescriptionsViews.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PatientsAndPrescriptionsViews.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PatientsAndPrescriptionsViews.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PatientsAndPrescriptionsViews.dia",
+    "index-unit-output-path" : "/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PatientsAndPrescriptionsViews.o",
+    "llvm-bc" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PatientsAndPrescriptionsViews.bc",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PatientsAndPrescriptionsViews.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PatientsAndPrescriptionsViews.swiftdeps",
+    "swiftmodule" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PatientsAndPrescriptionsViews~partial.swiftmodule"
+  },
+  "/Users/oussamaolt/Developer/tsf/TSF/Features/PrototypeB2DraftAdapter.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeB2DraftAdapter.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeB2DraftAdapter.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeB2DraftAdapter.dia",
+    "index-unit-output-path" : "/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeB2DraftAdapter.o",
+    "llvm-bc" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeB2DraftAdapter.bc",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeB2DraftAdapter.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeB2DraftAdapter.swiftdeps",
+    "swiftmodule" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeB2DraftAdapter~partial.swiftmodule"
+  },
+  "/Users/oussamaolt/Developer/tsf/TSF/Features/PrototypeBillingFlowViews.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeBillingFlowViews.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeBillingFlowViews.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeBillingFlowViews.dia",
+    "index-unit-output-path" : "/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeBillingFlowViews.o",
+    "llvm-bc" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeBillingFlowViews.bc",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeBillingFlowViews.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeBillingFlowViews.swiftdeps",
+    "swiftmodule" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeBillingFlowViews~partial.swiftmodule"
+  },
+  "/Users/oussamaolt/Developer/tsf/TSF/Features/PrototypeModuleViews.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeModuleViews.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeModuleViews.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeModuleViews.dia",
+    "index-unit-output-path" : "/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeModuleViews.o",
+    "llvm-bc" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeModuleViews.bc",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeModuleViews.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeModuleViews.swiftdeps",
+    "swiftmodule" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeModuleViews~partial.swiftmodule"
+  },
+  "/Users/oussamaolt/Developer/tsf/TSF/Features/PrototypeTransportFlowViews.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeTransportFlowViews.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeTransportFlowViews.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeTransportFlowViews.dia",
+    "index-unit-output-path" : "/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeTransportFlowViews.o",
+    "llvm-bc" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeTransportFlowViews.bc",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeTransportFlowViews.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeTransportFlowViews.swiftdeps",
+    "swiftmodule" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeTransportFlowViews~partial.swiftmodule"
+  },
+  "/Users/oussamaolt/Developer/tsf/TSF/Features/PrototypeWorkflowCoordinator.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeWorkflowCoordinator.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeWorkflowCoordinator.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeWorkflowCoordinator.dia",
+    "index-unit-output-path" : "/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeWorkflowCoordinator.o",
+    "llvm-bc" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeWorkflowCoordinator.bc",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeWorkflowCoordinator.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeWorkflowCoordinator.swiftdeps",
+    "swiftmodule" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeWorkflowCoordinator~partial.swiftmodule"
+  },
+  "/Users/oussamaolt/Developer/tsf/TSF/Features/PrototypeWorkflowStore.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeWorkflowStore.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeWorkflowStore.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeWorkflowStore.dia",
+    "index-unit-output-path" : "/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeWorkflowStore.o",
+    "llvm-bc" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeWorkflowStore.bc",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeWorkflowStore.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeWorkflowStore.swiftdeps",
+    "swiftmodule" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeWorkflowStore~partial.swiftmodule"
+  },
+  "/Users/oussamaolt/Developer/tsf/TSF/Features/PublicFlowViews.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PublicFlowViews.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PublicFlowViews.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PublicFlowViews.dia",
+    "index-unit-output-path" : "/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PublicFlowViews.o",
+    "llvm-bc" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PublicFlowViews.bc",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PublicFlowViews.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PublicFlowViews.swiftdeps",
+    "swiftmodule" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PublicFlowViews~partial.swiftmodule"
+  },
+  "/Users/oussamaolt/Developer/tsf/TSF/Features/RegistrationView.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/RegistrationView.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/RegistrationView.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/RegistrationView.dia",
+    "index-unit-output-path" : "/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/RegistrationView.o",
+    "llvm-bc" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/RegistrationView.bc",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/RegistrationView.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/RegistrationView.swiftdeps",
+    "swiftmodule" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/RegistrationView~partial.swiftmodule"
+  },
+  "/Users/oussamaolt/Developer/tsf/TSF/Features/SupportingModuleViews.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/SupportingModuleViews.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/SupportingModuleViews.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/SupportingModuleViews.dia",
+    "index-unit-output-path" : "/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/SupportingModuleViews.o",
+    "llvm-bc" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/SupportingModuleViews.bc",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/SupportingModuleViews.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/SupportingModuleViews.swiftdeps",
+    "swiftmodule" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/SupportingModuleViews~partial.swiftmodule"
+  },
+  "/Users/oussamaolt/Developer/tsf/TSF/Features/TransmissionModuleView.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/TransmissionModuleView.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/TransmissionModuleView.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/TransmissionModuleView.dia",
+    "index-unit-output-path" : "/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/TransmissionModuleView.o",
+    "llvm-bc" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/TransmissionModuleView.bc",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/TransmissionModuleView.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/TransmissionModuleView.swiftdeps",
+    "swiftmodule" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/TransmissionModuleView~partial.swiftmodule"
+  },
+  "/Users/oussamaolt/Developer/tsf/TSF/Features/TransportsAndAgendaViews.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/TransportsAndAgendaViews.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/TransportsAndAgendaViews.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/TransportsAndAgendaViews.dia",
+    "index-unit-output-path" : "/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/TransportsAndAgendaViews.o",
+    "llvm-bc" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/TransportsAndAgendaViews.bc",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/TransportsAndAgendaViews.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/TransportsAndAgendaViews.swiftdeps",
+    "swiftmodule" : "/Users/oussamaolt/Developer/DerivedData-TSF/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/TransportsAndAgendaViews~partial.swiftmodule"
+  }
+}

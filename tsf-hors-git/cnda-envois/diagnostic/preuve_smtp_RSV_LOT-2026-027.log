@@ -1,0 +1,8 @@
+# Journal Postfix du relais mail.b2.investhk.fr (instance « hk-invest »), lu le 2026-09-25 par
+# journalctl, horloge du serveur en UTC. Remise du lot LOT-2026-027 (flux témoin corrigé,
+# en-tête conforme norme B2 juin 2007) au serveur du CNDA, 01348@348.01.rss.fr.
+Sep 25 13:35:44 hk-invest postfix/smtps/smtpd[69132]: CEA6320B8B: client=ec2-13-39-150-125.eu-west-3.compute.amazonaws.com[13.39.150.125], sasl_method=LOGIN, sasl_username=992521013@b2.investhk.fr
+Sep 25 13:35:44 hk-invest postfix/cleanup[69136]: CEA6320B8B: message-id=<2026092513354403852@b2.investhk.fr>
+Sep 25 13:35:44 hk-invest postfix/qmgr[12172]: CEA6320B8B: from=<992521013@b2.investhk.fr>, size=2349, nrcpt=1 (queue active)
+Sep 25 13:35:45 hk-invest postfix/smtp[69137]: CEA6320B8B: to=<01348@348.01.rss.fr>, relay=smtp25.rsv.rss.fr[31.44.208.128]:25, delay=0.63, delays=0.1/0.02/0.38/0.12, dsn=2.0.0, status=sent (250 2.0.0 Ok: queued as 631F08A003D7)
+Sep 25 13:35:45 hk-invest postfix/qmgr[12172]: CEA6320B8B: removed

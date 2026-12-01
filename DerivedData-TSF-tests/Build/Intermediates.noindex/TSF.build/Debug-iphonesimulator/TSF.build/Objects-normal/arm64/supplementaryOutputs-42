@@ -1,0 +1,44 @@
+{
+  "/Users/oussamaolt/Developer/tsf/TSF/Features/PrototypeB2DraftAdapter.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeB2DraftAdapter.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeB2DraftAdapter.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeB2DraftAdapter.dia",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeB2DraftAdapter.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeB2DraftAdapter.swiftdeps"
+  },
+  "/Users/oussamaolt/Developer/tsf/TSF/Features/PrototypeBillingFlowViews.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeBillingFlowViews.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeBillingFlowViews.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeBillingFlowViews.dia",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeBillingFlowViews.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeBillingFlowViews.swiftdeps"
+  },
+  "/Users/oussamaolt/Developer/tsf/TSF/Features/PrototypeModuleViews.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeModuleViews.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeModuleViews.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeModuleViews.dia",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeModuleViews.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeModuleViews.swiftdeps"
+  },
+  "/Users/oussamaolt/Developer/tsf/TSF/Features/PrototypeTransportFlowViews.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeTransportFlowViews.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeTransportFlowViews.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeTransportFlowViews.dia",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeTransportFlowViews.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeTransportFlowViews.swiftdeps"
+  },
+  "/Users/oussamaolt/Developer/tsf/TSF/Features/PrototypeWorkflowCoordinator.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeWorkflowCoordinator.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeWorkflowCoordinator.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeWorkflowCoordinator.dia",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeWorkflowCoordinator.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeWorkflowCoordinator.swiftdeps"
+  },
+  "/Users/oussamaolt/Developer/tsf/TSF/Features/PrototypeWorkflowStore.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeWorkflowStore.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeWorkflowStore.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeWorkflowStore.dia",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeWorkflowStore.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/TSF.build/Debug-iphonesimulator/TSF.build/Objects-normal/arm64/PrototypeWorkflowStore.swiftdeps"
+  }
+}

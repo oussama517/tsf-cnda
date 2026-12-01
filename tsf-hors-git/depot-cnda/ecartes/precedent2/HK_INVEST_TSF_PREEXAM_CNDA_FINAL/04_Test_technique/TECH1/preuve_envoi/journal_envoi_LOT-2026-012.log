@@ -1,0 +1,20 @@
+lot LOT-2026-012 (lot_id af600c85-a2b2-4948-9447-41a07840f940, SIRET 00000000000000) — /test-technique demandé à 2026-09-18T20:10:46Z UTC
+rendu à 2026-09-18T20:10:47Z UTC — HTTP 200
+{
+  "envoye": true,
+  "testTechnique": true,
+  "transport": "smtp_cnda",
+  "fichier": "992521013_LOT-2026-012.b2",
+  "identifiantFichier": "012",
+  "emetteurTransmis": "XXXXXXXXXXXXXX",
+  "emetteurReel": "00000992521013",
+  "sha256Transmis": "8ca26ae0f40e7236d2069fb18d34477a183bdbcedbaf337bbb48f7f86233ebcc",
+  "sha256FichierDuLot": "cf480118b7d1e084445515c74d566c7f6f1f346fb9ffb65bb2813222fae7fb4d",
+  "sujet": "IR/00000992521013/2026091820104739931/00001",
+  "compostage": "2026091820104739931",
+  "destinataire": "01348@348.01.rss.fr",
+  "natureDuContenu": "IRISTEST/B2",
+  "remoteMessageId": "250 2.0.0 Ok: queued as 6B24B2172B",
+  "erreur": null,
+  "consigne": true
+}

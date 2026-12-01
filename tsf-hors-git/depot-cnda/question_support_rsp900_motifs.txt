@@ -1,0 +1,35 @@
+Bonjour,
+
+Merci, nous avons bien reçu le 30/09/2026 à 13:30 (Paris) un RSP de rejet (900)
+sur nos flux corrigés retransmis le 28/09. Il est groupé et porte, pour chaque
+flux, les deux mêmes motifs :
+
+  - 0512  PARTENAIRE DE SANTE INCONNU
+  - 0021  ABSENCE DATE ENVOI ENTENTE PREAL.
+
+Les corrections d'en-tête et de compteurs du pied de lot sont donc bien passées :
+le central traite désormais nos flux. Nous souhaitons votre éclairage sur ces
+deux motifs avant toute nouvelle transmission.
+
+1) « PARTENAIRE DE SANTE INCONNU » (0512)
+   Nos flux portent, en numéro de partenaire de santé (type 1 pos 2-10, et
+   types 2/4/5/6), le numéro 992521013 - notre numéro de facturation de test.
+   Le motif étant identique sur tous les flux :
+   - ce numéro 992521013 est-il bien déclaré et actif dans le référentiel du
+     Système Central de TEST comme partenaire de santé ?
+   - sinon, quel identifiant le taxi doit-il porter en numéro de partenaire de
+     santé pour la campagne de test (numéro de conventionnement / ADS, autre) ?
+
+2) « ABSENCE DATE ENVOI ENTENTE PREALABLE » (0021)
+   - quels cas de test exigent une entente/accord préalable ?
+   - dans quelle zone du fichier B2 (type et positions) doit figurer la « date
+     d'envoi de l'entente préalable », et sous quel format ?
+   - ce motif peut-il être une conséquence du précédent (PS inconnu), ou est-il
+     indépendant ?
+
+Le RSP brut (fichier de retour) et la liste des lots concernés sont à votre
+disposition. Dès vos précisions, nous corrigeons et retransmettons dans des lots
+neufs, sans rejouer les précédents.
+
+Cordialement,
+HABBANI Souleimane - HK INVEST

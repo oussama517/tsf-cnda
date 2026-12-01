@@ -1,0 +1,30 @@
+{
+  "/Users/oussamaolt/Developer/DerivedData-TSF-tests/SourcePackages/checkouts/supabase-swift/Sources/Auth/Internal/JWK+RSA.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/JWK+RSA.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/JWK+RSA.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/JWK+RSA.dia",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/JWK+RSA.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/JWK+RSA.swiftdeps"
+  },
+  "/Users/oussamaolt/Developer/DerivedData-TSF-tests/SourcePackages/checkouts/supabase-swift/Sources/Auth/Internal/JWTAlgorithm.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/JWTAlgorithm.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/JWTAlgorithm.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/JWTAlgorithm.dia",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/JWTAlgorithm.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/JWTAlgorithm.swiftdeps"
+  },
+  "/Users/oussamaolt/Developer/DerivedData-TSF-tests/SourcePackages/checkouts/supabase-swift/Sources/Auth/Internal/Keychain.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/Keychain.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/Keychain.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/Keychain.dia",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/Keychain.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/Keychain.swiftdeps"
+  },
+  "/Users/oussamaolt/Developer/DerivedData-TSF-tests/SourcePackages/checkouts/supabase-swift/Sources/Auth/Internal/PKCE.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/PKCE.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/PKCE.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/PKCE.dia",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/PKCE.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/Supabase.build/Debug-iphonesimulator/Auth.build/Objects-normal/arm64/PKCE.swiftdeps"
+  }
+}

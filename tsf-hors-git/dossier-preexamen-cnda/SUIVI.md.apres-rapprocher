@@ -1,0 +1,72 @@
+# Suivi du dossier de pré-examen CNDA — TSF 1.0, HK INVEST
+
+Convention Taxis, package Facturation B2 v03.00.00. **Numéro AM / facturation : 992508762** (attribué par le CNDA en remplacement de 992521013). Émission depuis 992508762@b2.investhk.fr vers 01348@348.01.rss.fr, mode TEST non chiffré, agrément TESTCNDA0100. État au 02/11/2026 12:45 (Paris).
+
+★ = cas retenu pour l'examen de conformité (ressaisi en direct pendant l'examen).
+
+## Compteur des RSP
+
+| Périmètre | Lots | RSP attendus | RSP reçus | Statut |
+|---|---|---|---|---|
+| 20 cas en tiers payant (01–16, 15 Bis, 21–23) | LOT-2026-097 → LOT-2026-116 | **20** | **20 / 20** — reçus le 02/11/2026 12:45 (Paris) : RSP 900 pour 19 lots (097–112, 114–116), motif 0601 ; RSP 531 de paiement pour LOT-2026-113 (711,52 €) | **19 à corriger — ne rien renvoyer ; 1 validé (cas 16)** |
+| 4 cas hors tiers payant (17–20) | LOT-2026-070 → LOT-2026-073 | **0** — aucun RSP attendu (confirmé par le CNDA le 23/10/2026) | sans objet | HTP — validés, ne pas retransmettre |
+
+## Cas passants — lot de référence
+
+| Cas | Facture | Lot | Fichier | Envoi (Paris) | Remise relais | RSP attendu | RSP | Statut |
+|---|---|---|---|---|---|---|---|---|
+| 01 | F-2026-139 | LOT-2026-136 | 992508762_LOT-2026-136.b2 | 15/11/2026 15:50:33 UTC | non exigée | non exigé | 900 — REJET/SIGNALEMENT, reçu 2026-11-15 12:50 UTC — À CORRIGER | **validé** — taux 055 (Annexe 30) |
+| 02 | F-2026-154 | LOT-2026-151 | 992508762_LOT-2026-151.b2 | 18/11/2026 16:13:07 UTC | non exigée | non exigé | 531 — paiement 7,15 €, reçu 2026-11-20 16:16 UTC (RPCT du 20/11 12:45 Paris) — validé côté retour | **validé** — taux 055 (Annexe 30) |
+| 03 | F-2026-155 | LOT-2026-152 | 992508762_LOT-2026-152.b2 | 18/11/2026 16:13:16 UTC | non exigée | non exigé | 531 — paiement 50,09 €, reçu 2026-11-20 16:16 UTC (RPCT du 20/11 12:45 Paris) — validé côté retour | **validé** — taux 055 (Annexe 30) |
+| 04 | F-2026-156 | LOT-2026-153 | 992508762_LOT-2026-153.b2 | 18/11/2026 16:13:27 UTC | non exigée | non exigé | 531 — paiement 28,62 €, reçu 2026-11-20 16:16 UTC (RPCT du 20/11 12:45 Paris) — validé côté retour | **validé** — taux 055 (Annexe 30) |
+| 05 | F-2026-141 | LOT-2026-138 | 992508762_LOT-2026-138.b2 | 15/11/2026 15:54:02 UTC | non exigée | non exigé | 531 — paiement 73,46 €, reçu 2026-11-18 15:54 UTC (RPCT du 18/11 12:45 Paris) — validé côté retour | **validé** — taux 055 (Annexe 30) |
+| 06 | F-2026-144 | LOT-2026-141 | 992508762_LOT-2026-141.b2 | 18/11/2026 15:59:54 UTC | non exigée | non exigé | 531 — paiement, reçu 2026-11-20 16:16 UTC — validé côté retour | **validé** — taux 055 (Annexe 30) |
+| 07 | F-2026-145 | LOT-2026-142 | 992508762_LOT-2026-142.b2 | 18/11/2026 16:00:10 UTC | non exigée | non exigé | 531 — paiement 86,05 €, reçu 2026-11-20 16:16 UTC (RPCT du 20/11 12:45 Paris) — validé côté retour | **validé** — taux 055 (Annexe 30) |
+| 08 | F-2026-146 | LOT-2026-143 | 992508762_LOT-2026-143.b2 | 18/11/2026 16:00:23 UTC | non exigée | non exigé | 531 — paiement 161,29 €, reçu 2026-11-20 16:16 UTC (RPCT du 20/11 12:45 Paris) — validé côté retour | **validé** — taux 055 (Annexe 30) |
+| 09 | F-2026-147 | LOT-2026-144 | 992508762_LOT-2026-144.b2 | 18/11/2026 16:01:21 UTC | non exigée | non exigé | 531 — paiement 100,40 €, reçu 2026-11-20 16:16 UTC (RPCT du 20/11 12:45 Paris) — validé côté retour | **validé** — taux 055 (Annexe 30) |
+| 10 | F-2026-148 | LOT-2026-145 | 992508762_LOT-2026-145.b2 | 18/11/2026 16:01:54 UTC | non exigée | non exigé | 531 — paiement 91,72 €, reçu 2026-11-20 16:16 UTC (RPCT du 20/11 12:45 Paris) — validé côté retour | **validé** — taux 055 (Annexe 30) |
+| 11 | F-2026-149 | LOT-2026-146 | 992508762_LOT-2026-146.b2 | 18/11/2026 16:02:12 UTC | non exigée | non exigé | 531 — paiement 50,74 €, reçu 2026-11-20 16:16 UTC (RPCT du 20/11 12:45 Paris) — validé côté retour | **validé** — taux 055 (Annexe 30) |
+| 12 | F-2026-150 | LOT-2026-147 | 992508762_LOT-2026-147.b2 | 18/11/2026 16:03:02 UTC | non exigée | non exigé | 531 — paiement 106,92 €, reçu 2026-11-20 16:16 UTC (RPCT du 20/11 12:45 Paris) — validé côté retour | **validé** — taux 055 (Annexe 30) |
+| 13 | F-2026-151 | LOT-2026-148 | 992508762_LOT-2026-148.b2 | 18/11/2026 16:03:17 UTC | non exigée | non exigé | 531 — paiement 68,38 €, reçu 2026-11-20 16:16 UTC (RPCT du 20/11 12:45 Paris) — validé côté retour | **validé** — taux 055 (Annexe 30) |
+| 14 | F-2026-152 | LOT-2026-149 | 992508762_LOT-2026-149.b2 | 18/11/2026 16:03:39 UTC | non exigée | non exigé | 531 — paiement 86,84 €, reçu 2026-11-20 16:16 UTC (RPCT du 20/11 12:45 Paris) — validé côté retour | **validé** — taux 055 (Annexe 30) |
+| 15 ★ | F-2026-143 | LOT-2026-140 | 992508762_LOT-2026-140.b2 | 16/11/2026 19:21:27 UTC | non exigée | à produire | 531 — paiement 524,13 €, reçu 2026-11-18 15:54 UTC (RPCT du 18/11 12:45 Paris) — validé côté retour | **validé** — taux 055 (Annexe 30) ; schéma C2S : AMC = dépense − AMO |
+| 15 Bis ★ | F-2026-157 | LOT-2026-154 | 992508762_LOT-2026-154.b2 | 18/11/2026 16:13:42 UTC | non exigée | non exigé | 531 — paiement 126,69 €, reçu 2026-11-20 16:16 UTC (RPCT du 20/11 12:45 Paris) — validé côté retour | **validé** — taux 055 (Annexe 30) ; schéma C2S : AMC = dépense − AMO |
+| 16 ★ | F-2026-116 | LOT-2026-113 | 992508762_LOT-2026-113.b2 | 29/10/2026 16:32:19 | 250, file 35D50203F7 | 531 (paiement) | 531 — paiement, reçu 2026-11-02 20:23 UTC — validé côté retour | **validé** |
+| 17 | F-2026-073 | LOT-2026-070 | 992508762_LOT-2026-070.b2 | 17/10/2026 00:18:11 | 250, file 06A1E20095 | aucun (HTP) | sans objet | HTP — aucun RSP attendu — ne pas retransmettre (confirmation CNDA 23/10/2026, `01_cas_passants/CAS17/JUSTIFICATION_HTP.md`) |
+| 18 | F-2026-074 | LOT-2026-071 | 992508762_LOT-2026-071.b2 | 17/10/2026 00:18:17 | 250, file F2F5020095 | aucun (HTP) | sans objet | HTP — aucun RSP attendu — ne pas retransmettre (confirmation CNDA 23/10/2026, `01_cas_passants/CAS18/JUSTIFICATION_HTP.md`) |
+| 19 ★ | F-2026-075 | LOT-2026-072 | 992508762_LOT-2026-072.b2 | 17/10/2026 00:18:22 | 250, file 6DAB820095 | aucun (HTP) | sans objet | HTP — aucun RSP attendu — ne pas retransmettre (confirmation CNDA 23/10/2026, `01_cas_passants/CAS19/JUSTIFICATION_HTP.md`) |
+| 20 ★ | F-2026-076 | LOT-2026-073 | 992508762_LOT-2026-073.b2 | 17/10/2026 00:18:27 | 250, file C2F5920095 | aucun (HTP) | sans objet | HTP — aucun RSP attendu — ne pas retransmettre (confirmation CNDA 23/10/2026, `01_cas_passants/CAS20/JUSTIFICATION_HTP.md`) |
+| 21 | F-2026-158 | LOT-2026-155 | 992508762_LOT-2026-155.b2 | 18/11/2026 16:13:53 UTC | non exigée | non exigé | 531 — paiement 91,08 €, reçu 2026-11-20 16:16 UTC (RPCT du 20/11 12:45 Paris) — validé côté retour | **validé** — taux 055 (Annexe 30) ; schéma C2S : AMC = dépense − AMO |
+| 22 ★ | F-2026-159 | LOT-2026-156 | 992508762_LOT-2026-156.b2 | 18/11/2026 16:14:17 UTC | non exigée | à produire | 531 — paiement 546,48 €, reçu 2026-11-20 16:16 UTC (RPCT du 20/11 12:45 Paris) — validé côté retour | **validé** — taux 055 (Annexe 30) ; schéma C2S : AMC = dépense − AMO |
+| 23 ★ | F-2026-153 | LOT-2026-150 | 992508762_LOT-2026-150.b2 | 18/11/2026 16:04:00 UTC | non exigée | à produire | 531 — paiement 42,24 €, reçu 2026-11-20 16:16 UTC (RPCT du 20/11 12:45 Paris) — validé côté retour | **validé** — taux 055 (Annexe 30) |
+
+## Autres éléments du dossier
+
+| Cas | Facture | Lot | Fichier | Preuve B2 | Capture | Papier | RSP | Statut |
+|---|---|---|---|---|---|---|---|---|
+| NP 01 ★ | F-2026-012 | — | aucun flux | sans objet | produites (saisie, blocage) | sans objet | sans objet | exécuté le 18/09/2026 — validation refusée (chaînage des trajets), facture en brouillon, aucun lot |
+| NP 02 ★ | — | — | aucun flux | sans objet | produites (saisie, blocage) | sans objet | sans objet | exécuté le 18/09/2026 — saisie refusée (refus du partage en tiers payant), aucune facture créée |
+| NP 03 ★ | F-2026-013 | — | aucun flux | sans objet | produites (saisie, blocage) | sans objet | sans objet | exécuté le 18/09/2026 — validation refusée (partage refusé à 2 malades), facture en brouillon, aucun lot |
+| Tech 1 ★ | F-2026-014 | LOT-2026-012 | émetteur XXXXXXXXXXXXXX | versé (flux altéré) | produites (récupération, intégration) | sans objet | 2111 reçu le 18/09 20:12 UTC — T000 numéro émetteur non numérique | TERMINÉ — envoyé le 18/09/2026 20:10:47 UTC (file 6B24B2172B), 2111 reçu, rattaché au lot, intégré au logiciel |
+| Sécurisation | — | — | — | sans objet | produites (13) | sans objet | sans objet | exécuté le 18/09/2026 — 13 captures, référentiel lu sur le serveur réel |
+
+## Historique des envois et des rejets (traçabilité interne)
+
+| Vague | Lots | N° émetteur | Résultat |
+|---|---|---|---|
+| 18/09/2026 | LOT-2026-001 → 025 | 992521013 | rejets sur l'en-tête et le pied de lot ; corrections type 000 et type 6 |
+| 28/09/2026 | LOT-2026-028 → 052 | 992521013 | RSP 900 du 30/09 : 0512 PARTENAIRE DE SANTE INCONNU (numéro remplacé par le CNDA), 0021 ABSENCE DATE ENVOI ENTENTE PREAL. (corrigé : code accord préalable 9) |
+| 16-17/10/2026 | LOT-2026-053 → 076 | 992508762 | RSP 900 du 21/10 sur 20 lots : 0740 SPECIALITE EXEC. NON NUMERIQUE, 0750 ZONE TARIF EXEC. NON NUMERIQUE (corrigé : positions 64-67 = 00/00, confirmé par le CNDA). Lots 070-073 (cas 17-20, HTP) non cités : ce sont leurs lots de référence. |
+| 21/10/2026 | LOT-2026-077 → 096 | 992508762 | RSP 900 du 23/10 sur les 20 lots : 9060 NUMERO DE SEQUENCE NON NUMERIQUE (x20), 0650 PRIX UNITAIRE ABSENT (x11). 0740/0750 levés. |
+| 29/10/2026 | LOT-2026-097 → 116 | 992508762 | Vague corrigée (motifs 9060 et 0650 levés, conformité Annexes 29 & 30). 20 lots transmis et acceptés par le relais (250 Ok). En attente des RSP 531 du CNDA (session 7h30, retours à J+2). |
+| 02/11/2026 | LOT-2026-097 → 116 | 992508762 | RSP 900 pour LOT-2026-097 à 112 et 114 à 116 : 19 rejets, motif unique 0601 « le taux de remboursement demandé est différent du taux de remboursement calculé ». RSP 531 pour LOT-2026-113 (cas 16) : paiement de 711,52 €. Les retours sont importés ; aucun renvoi autorisé tant que le taux attendu n'est pas confirmé par le CNDA. |
+
+Les fichiers de chaque vague restent dans `01_cas_passants/CASxx/b2/` et leur version lisible dans `90_tracabilite_interne/CASxx/`. Seul le lot de référence sera versé au paquet de dépôt.
+
+## Légende
+
+- **Lot de référence** : dernier lot transmis pour le cas, celui que le dossier présente.
+- **HTP** : hors tiers payant (destinataire du règlement 00) ; le CNDA ne renvoie pas de RSP au transporteur pour ces factures.
+- **RSP attendu** : 531 (paiement) pour les factures en tiers payant (destinataire du règlement 05 ou 15).
+
+Aucun dépôt sur le portail CNDA. Aucun flux envoyé depuis ce dossier.

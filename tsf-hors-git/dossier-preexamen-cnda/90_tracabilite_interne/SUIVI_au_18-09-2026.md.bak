@@ -1,0 +1,52 @@
+# Suivi du dossier de pré-examen CNDA — TSF 1.0, HK INVEST
+
+Convention Taxis, package Facturation B2 v03.00.00. Numéro de facturation 992521013. État au 18/09/2026.
+
+★ = cas retenu pour l'examen de conformité (ressaisi en direct pendant l'examen).
+
+| Cas | Facture | Lot | Fichier | Preuve B2 | Capture | Papier | RSP | Statut |
+|---|---|---|---|---|---|---|---|---|
+| 01 | F-2026-001 | LOT-2026-001 | 992521013_LOT-2026-001.b2 | versé | non exigée | non exigé | en attente | envoyé le 18/09/2026, remis au RSV (250) |
+| 02 | F-2026-002 | LOT-2026-002 | 992521013_LOT-2026-002.b2 | versé | non exigée | non exigé | en attente | envoyé le 18/09/2026 à 11:17:23 UTC, accepté par le relais (250, file 9605E2172B) |
+| 03 | F-2026-003 | LOT-2026-003 | 992521013_LOT-2026-003.b2 | versé | non exigée | non exigé | en attente | envoyé le 18/09/2026 à 11:45:41 UTC, accepté par le relais (250, file 1E1DC217F5) |
+| 04 | F-2026-004 | LOT-2026-004 | 992521013_LOT-2026-004.b2 | versé | non exigée | non exigé | en attente | envoyé le 18/09/2026 à 12:10:56 UTC, accepté par le relais (250, file 4D4BD217F5) |
+| 05 | F-2026-015 | LOT-2026-013 | 992521013_LOT-2026-013.b2 | versé | non exigée | non exigé | en attente | envoyé le 18/09/2026 à 19:42:24 UTC, accepté par le relais (250, file B86F72172B) |
+| 06 | F-2026-016 | LOT-2026-014 | 992521013_LOT-2026-014.b2 | versé | non exigée | non exigé | en attente | envoyé le 18/09/2026 à 19:42:30 UTC, accepté par le relais (250, file 857562172B) |
+| 07 | F-2026-017 | LOT-2026-015 | 992521013_LOT-2026-015.b2 | versé | non exigée | non exigé | en attente | envoyé le 18/09/2026 à 19:42:36 UTC, accepté par le relais (250, file 5E9522172B) |
+| 08 | F-2026-018 | LOT-2026-016 | 992521013_LOT-2026-016.b2 | versé | non exigée | non exigé | en attente | envoyé le 18/09/2026 à 19:42:42 UTC, accepté par le relais (250, file AF7922172B) |
+| 09 | F-2026-019 | LOT-2026-017 | 992521013_LOT-2026-017.b2 | versé | non exigée | non exigé | en attente | envoyé le 18/09/2026 à 19:42:47 UTC, accepté par le relais (250, file 8986B217FE) |
+| 10 | F-2026-020 | LOT-2026-018 | 992521013_LOT-2026-018.b2 | versé | non exigée | non exigé | en attente | envoyé le 18/09/2026 à 19:42:53 UTC, accepté par le relais (250, file 7EB212172B) |
+| 11 | F-2026-005 | LOT-2026-005 | 992521013_LOT-2026-005.b2 | versé | non exigée | non exigé | en attente | envoyé le 18/09/2026 à 12:27:48 UTC, accepté par le relais (250, file 97F05217F5) |
+| 12 | F-2026-021 | LOT-2026-019 | 992521013_LOT-2026-019.b2 | versé | non exigée | non exigé | en attente | envoyé le 18/09/2026 à 19:53:01 UTC, accepté par le relais (250, file 461F52172B) |
+| 13 | F-2026-022 | LOT-2026-020 | 992521013_LOT-2026-020.b2 | versé | non exigée | non exigé | en attente | envoyé le 18/09/2026 à 19:53:08 UTC, accepté par le relais (250, file A75A82172B) |
+| 14 | F-2026-006 | LOT-2026-006 | 992521013_LOT-2026-006.b2 | versé | non exigée | non exigé | en attente | envoyé le 18/09/2026 à 12:40:56 UTC, accepté par le relais (250, file E69FB2172B) |
+| 15 ★ | F-2026-023 | LOT-2026-021 | 992521013_LOT-2026-021.b2 | versé | non exigée | versé (606b du 18/09, moteur) | en attente | envoyé le 18/09/2026 à 19:53:13 UTC, accepté par le relais (250, file 3E19E2172B) |
+| 15 Bis ★ | F-2026-024 | LOT-2026-022 | 992521013_LOT-2026-022.b2 | versé | non exigée | non exigé | en attente | envoyé le 18/09/2026 à 19:53:18 UTC, accepté par le relais (250, file 9C9D42172B) |
+| 16 ★ | F-2026-025 | LOT-2026-023 | 992521013_LOT-2026-023.b2 | versé | non exigée | versé (606b du 18/09, moteur) | en attente | envoyé le 18/09/2026 à 20:04:25 UTC, accepté par le relais (250, file B018F2172B) |
+| 17 | F-2026-007 | LOT-2026-007 | 992521013_LOT-2026-007.b2 | versé | non exigée | non exigé | en attente | envoyé le 18/09/2026 à 12:59:34 UTC, accepté par le relais (250, file D6A2C2172B) |
+| 18 | F-2026-008 | LOT-2026-008 | 992521013_LOT-2026-008.b2 | versé | non exigée | non exigé | en attente | envoyé le 18/09/2026 à 13:07:12 UTC, accepté par le relais (250, file AFCF12172B) |
+| 19 ★ | F-2026-009 | LOT-2026-009 | 992521013_LOT-2026-009.b2 | versé | non exigée | versé (606b du 18/09 19:19, corrigé) | en attente | envoyé le 18/09/2026 à 13:21:20 UTC, accepté par le relais (250, file 90D472172B) |
+| 20 ★ | F-2026-010 | LOT-2026-010 | 992521013_LOT-2026-010.b2 | versé | non exigée | non exigé | en attente | envoyé le 18/09/2026 à 15:51:46 UTC, accepté par le relais (250, file BA5352172B) |
+| 21 | F-2026-026 | LOT-2026-024 | 992521013_LOT-2026-024.b2 | versé | non exigée | non exigé | en attente | envoyé le 18/09/2026 à 20:04:31 UTC, accepté par le relais (250, file 698302172B) |
+| 22 ★ | F-2026-027 | LOT-2026-025 | 992521013_LOT-2026-025.b2 | versé | non exigée | versé (606b du 18/09, moteur) | en attente | envoyé le 18/09/2026 à 20:04:39 UTC, accepté par le relais (250, file 7AC3B2172B) |
+| 23 ★ | F-2026-011 | LOT-2026-011 | 992521013_LOT-2026-011.b2 | versé | non exigée | versé (606b du 18/09 19:20, corrigé) | en attente | envoyé le 18/09/2026 à 15:55:25 UTC, accepté par le relais (250, file 414AD2172B) |
+| NP 01 ★ | F-2026-012 | — | aucun flux | sans objet | produites (saisie, blocage) | sans objet | sans objet | exécuté le 18/09/2026 — validation refusée (chaînage des trajets), facture en brouillon, aucun lot |
+| NP 02 ★ | — | — | aucun flux | sans objet | produites (saisie, blocage) | sans objet | sans objet | exécuté le 18/09/2026 — saisie refusée (refus du partage en tiers payant), aucune facture créée |
+| NP 03 ★ | F-2026-013 | — | aucun flux | sans objet | produites (saisie, blocage) | sans objet | sans objet | exécuté le 18/09/2026 — validation refusée (partage refusé à 2 malades), facture en brouillon, aucun lot |
+| Tech 1 ★ | F-2026-014 | LOT-2026-012 | émetteur XXXXXXXXXXXXXX | versé (flux altéré) | produites (récupération, intégration) | sans objet | 2111 reçu le 18/09 20:12 UTC — T000 numéro émetteur non numérique | TERMINÉ — envoyé le 18/09/2026 20:10:47 UTC (file 6B24B2172B), 2111 reçu, rattaché au lot, intégré au logiciel |
+| Sécurisation | — | — | — | sans objet | produites (13) | sans objet | sans objet | exécuté le 18/09/2026 — 13 captures, référentiel lu sur le serveur réel |
+
+## Légende
+
+- **Preuve B2** : fichier B2 tel que transmis, versé dans `01_cas_passants/CASxx/b2/`.
+- **Papier** : volet destiné à l'organisme de paiement du support CNAM 606b-09/2025, et son annexe le cas échéant (cahier p. 5).
+- **Capture** : exigée seulement pour NP 01-03 (messages d'erreur), Tech 1 (récupération et intégration du 2111) et la sécurisation des données (cahier p. 5, 42, 44).
+- **Non exigée / non exigé / sans objet** : le cahier et le plan Rev6 ne demandent pas cette pièce pour ce cas.
+
+## Cas 01 — preuves déjà obtenues (traçabilité interne, non déposées)
+
+- Journal Postfix du relais : file `8F71F217F5`, message-id `<2026091807345972705@b2.investhk.fr>`, remis le 18/09/2026 à 07:35:00 UTC à `01348@348.01.rss.fr`, `status=sent (250 2.0.0 Ok: queued as 0E1408F00506)`.
+- Consignation en base : tentative 1 `accepte`, sujet `IR/00000992521013/2026091807345972705/00001`, statut `attente_rsp`.
+- Fichier B2 : en base (SHA-256 `228edc0c88c1530eaecabbb239ebe7266382ef23977399027a2b68890aec8442`), pas encore versé au dossier.
+
+Aucun dépôt sur le portail CNDA. Aucun flux envoyé depuis ce dossier.

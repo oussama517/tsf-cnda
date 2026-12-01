@@ -1,0 +1,23 @@
+{
+  "/Users/oussamaolt/Developer/DerivedData-TSF-tests/SourcePackages/checkouts/xctest-dynamic-overlay/Sources/IssueReporting/IssueSeverity.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/xctest-dynamic-overlay.build/Debug-iphonesimulator/IssueReporting.build/Objects-normal/arm64/IssueSeverity.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/xctest-dynamic-overlay.build/Debug-iphonesimulator/IssueReporting.build/Objects-normal/arm64/IssueSeverity.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/xctest-dynamic-overlay.build/Debug-iphonesimulator/IssueReporting.build/Objects-normal/arm64/IssueSeverity.dia",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/xctest-dynamic-overlay.build/Debug-iphonesimulator/IssueReporting.build/Objects-normal/arm64/IssueSeverity.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/xctest-dynamic-overlay.build/Debug-iphonesimulator/IssueReporting.build/Objects-normal/arm64/IssueSeverity.swiftdeps"
+  },
+  "/Users/oussamaolt/Developer/DerivedData-TSF-tests/SourcePackages/checkouts/xctest-dynamic-overlay/Sources/IssueReporting/ReportIssue.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/xctest-dynamic-overlay.build/Debug-iphonesimulator/IssueReporting.build/Objects-normal/arm64/ReportIssue.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/xctest-dynamic-overlay.build/Debug-iphonesimulator/IssueReporting.build/Objects-normal/arm64/ReportIssue.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/xctest-dynamic-overlay.build/Debug-iphonesimulator/IssueReporting.build/Objects-normal/arm64/ReportIssue.dia",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/xctest-dynamic-overlay.build/Debug-iphonesimulator/IssueReporting.build/Objects-normal/arm64/ReportIssue.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/xctest-dynamic-overlay.build/Debug-iphonesimulator/IssueReporting.build/Objects-normal/arm64/ReportIssue.swiftdeps"
+  },
+  "/Users/oussamaolt/Developer/DerivedData-TSF-tests/SourcePackages/checkouts/xctest-dynamic-overlay/Sources/IssueReporting/Symbolic Links/IssueReportingPackageSupport/_Test.swift" : {
+    "const-values" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/xctest-dynamic-overlay.build/Debug-iphonesimulator/IssueReporting.build/Objects-normal/arm64/_Test.swiftconstvalues",
+    "dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/xctest-dynamic-overlay.build/Debug-iphonesimulator/IssueReporting.build/Objects-normal/arm64/_Test.d",
+    "diagnostics" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/xctest-dynamic-overlay.build/Debug-iphonesimulator/IssueReporting.build/Objects-normal/arm64/_Test.dia",
+    "object" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/xctest-dynamic-overlay.build/Debug-iphonesimulator/IssueReporting.build/Objects-normal/arm64/_Test.o",
+    "swift-dependencies" : "/Users/oussamaolt/Developer/DerivedData-TSF-tests/Build/Intermediates.noindex/xctest-dynamic-overlay.build/Debug-iphonesimulator/IssueReporting.build/Objects-normal/arm64/_Test.swiftdeps"
+  }
+}

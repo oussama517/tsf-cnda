@@ -1,0 +1,55 @@
+ANALYSE — RSP 900 du 23/10/2026 (n° AM 992508762), motifs 9060 et 0650
+=======================================================================
+Brut : cnda-retours/2026-10-23T124350_b8426a1d4719_SV_00000992508762_2026102312450292994
+       (décodage : même nom + _DECODE.txt) — reçu le 23/10/2026 12:45 (Paris)
+
+1. CE QUE DIT LE RSP
+   20 lots rejetés sur 20 (LOT-2026-077 à 096), une ligne citée par lot.
+     9060 — NUMERO DE SEQUENCE NON NUMERIQUE  (x20)
+     0650 — PRIX UNITAIRE ABSENT              (x11 : 080, 084 à 091, 093, 095)
+   Disparus depuis le 900 du 21/10 : 0740 et 0750 (correctif 00/00 validé).
+
+2. MOTIF 9060 — SÉQUENCE
+   Norme B2 juin 2007 avec errata, TYPE 4 « ligne acte — toutes normes sauf CP »,
+   page 76 du cahier :
+     « Séquence  37-38  2  F  Toujours à zéro. »
+   Annexe 30 (CNAM, 26/09/2025) : 37-38 = « 00 » sur ses 115 lignes 4/4A d'exemple.
+   Nos fichiers : 37-38 à BLANC sur toutes les lignes 4 (73) et 4A (20) ; le gabarit
+   ne déclarait la séquence que pour 4T et 4U.
+   Valeur attendue : 00.
+
+3. MOTIF 0650 — PRIX UNITAIRE DES ACTES TRACEURS
+   Cahier des charges B2 taxis nouvelle convention, § 3.3.6.2 :
+     PRIX UNITAIRE ACTE TRACEUR B2-001 : « Le Prix Unitaire (type 4 position 89-95)
+     des actes NXN, NXF, AB0, AB2, AB3, AB4 et RX1 est égal à 0.02€ (« 0000002 »). »
+     BASE DE REMBOURSEMENT B2-001 : ARRONDI(PU × Quantité × Coefficient ; 2).
+   (§ 4.2.2 : même prix 0000002 pour TPR.)
+   Annexe 30 : PU 0000002 et base 0000002 sur toutes ses lignes traceurs
+   (AB0, AB2, AB3, AB4, NXF, NXN, RX1, TPR), taux 000, AMO 0, dépense 0, qualif. G.
+   Nos fichiers : PU = 0000000 sur les 25 lignes traceurs des 20 lots ; base, quantité,
+   coefficient, dénombrement, taux et qualificatif déjà conformes. Les 11 lots cités
+   sont exactement ceux qui portent au moins un traceur.
+   Cause : public.b2_tracer_acts applique bien 0,02 € (c_unit_cents = 2, base = 2 ×
+   quantité) mais public.b2_flow ne reportait que la base, jamais le prix unitaire.
+
+4. EXEMPLE — LOT-2026-080 (cas 04, cité 9060 + 0650)
+   transmis      4A FX1 37-38='  '  PU 0001300   |  4 RX1 37-38='  '  PU 0000000  base 0000002
+   régénéré      4A FX1 37-38='00'  PU 0001300   |  4 RX1 37-38='00'  PU 0000002  base 0000002
+
+5. CORRECTIF (déployé le 23/10/2026, RIEN TRANSMIS)
+   Migration 20261023150000_type4_sequence_et_pu_traceurs_9060_0650 :
+   - gabarit : « sequence » (37, N2) déclarée pour 4 et 4A ;
+   - b2_flow : sequence = 0 sur 4A, 4 tarifants et 4 traceurs ; prix_unitaire des
+     traceurs = base / quantité rendues par le moteur (= 2).
+   Rollback : supabase/rollback/20261023150000_…sql
+   Tests (tests/14_pricing_and_b2_flow.sql) : 37-38 strictement numérique et = 00,
+   gabarit ; nouveau bloc « fichier à traceurs » : PU = 0000002 et base = PU × quantité.
+   Sans le correctif le test échoue (9060) ; avec, les tests 1 à 23 passent.
+   Vérification sur les 20 lots régénérés : séquence 00 sur 93/93 lignes 4/4A, PU
+   0000002 sur 25/25 traceurs, aucune régression (64-67, code 9, longueur, n° AM).
+
+6. À NOTER (non touché)
+   44-49 (date d'accord préalable) reste à blanc chez nous alors que l'Annexe 30 porte
+   000000 ; le central ne l'a jamais rejeté et c'est le périmètre 0021, figé.
+   Le TPR (cas HTP 17-20 seulement) porte chez nous une quantité égale au nombre de
+   trajets ; le § 4.2.2 indique « 01 ». Ces cas ne sont pas à retransmettre.

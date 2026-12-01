@@ -1,0 +1,20 @@
+Bonjour,
+
+Suite à votre analyse, nous avons corrigé le pied de lot (type 6) d'après la
+norme B2 juin 2007 : nombre de lignes actes (types 3, 4, 4A) et comptabilisation
+des enregistrements de type 2 (famille 2, dont le 2E qui était omis).
+
+Nous avons retransmis les 24 cas de test passants — un cas = une facture = un
+lot = un fichier — dans des lots neufs, le 28/09/2026 entre 17:17:49 et 17:20:26
+(heure de Paris), en mode TEST non chiffré, agrément TESTCNDA0100, depuis
+992521013@b2.investhk.fr vers 01348@348.01.rss.fr (lots LOT-2026-029 à 052,
+identifiants 029 à 052). Chaque message a été accusé « 250 … queued as … ». Le
+flux témoin corrigé LOT-2026-028 avait été renvoyé peu avant, à 16:49:02.
+
+Le détail (cas, facture, lot, identifiant, heure, sujet SMTP) est en pièce jointe.
+
+Pouvez-vous confirmer leur transmission au Système Central et que les RSP seront
+postés sur 992521013@b2.investhk.fr ?
+
+Cordialement,
+HABBANI Souleimane - HK INVEST

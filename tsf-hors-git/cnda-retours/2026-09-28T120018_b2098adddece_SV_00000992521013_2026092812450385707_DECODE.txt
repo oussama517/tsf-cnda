@@ -1,0 +1,43 @@
+DÉCODAGE DU RSP DE REJET — lecture seule (le brut BASE64 reste intact)
+Brut : 2026-09-28T120018_b2098adddece_SV_00000992521013_2026092812450385707
+
+TRANSPORT
+  De         : 01348@348.01.rss.fr
+  Pour       : 992521013@b2.investhk.fr
+  Reçu       : lun. 28/09/2026 12:45:57 +0200 (CEST) ; remis au relais 28/09 10:45 UTC
+  Message-Id : <SV/00000992521013/2026092812450385707@55.228.11.25>
+  Sujet      : SV/00000992521013/2026092812450385707
+  Content-Description : RSPTEST/NOEMIE  (RSP de test NOEMIE)
+  Encodage   : BASE64  (929 octets décodés)
+
+EN-TÊTE RSP (enregistrement 000), tel quel :
+  000CP      01348000      TP00000992521013      RJCTIRAA280926900 003NU            128
+    Destinataire : 01348
+    Émetteur     : 00000992521013   (notre n° de facturation de test)
+    Nature       : RJCT = REJET ; indicatif « IRAA »
+    Date         : 280926 = 28/09/2026
+    Type retour  : 900   ← RSP de REJET / signalement NOEMIE
+    Long. enreg. : 128
+
+RAPPROCHEMENT (références du flux rejeté, telles quelles) :
+  08003 250926 027  → date 25/09/2026, lot/fichier 027 = notre LOT-2026-027
+                       (flux témoin corrigé, facture F-2026-029, id fichier 027)
+  07002 280926      → date de traitement 28/09/2026
+  → correspond au seul flux corrigé réémis. Rapprochement certain.
+
+MOTIFS DE REJET (enregistrements type 29, codes et libellés PRÉSENTS dans le retour) :
+  1) code 90820322 — libellé exact : « NB DE LIGNES ACTES LOT ERRONE »
+  2) code 90830322 — libellé exact : « NB D ENREGS DE TYPE  2  ERRONE »
+
+TOTAUX DÉCLARÉS DANS LE RSP (enregistrements 99xxx), tels quels :
+  99005 ...............0000000400000000000
+  99004 ...............0000000100000000000
+  99003 250926027 .....0000000100000000000
+  99002 280926 .......0000000100000000000
+  99001 000000992521013 0000000100000000000
+  999CP      01348000      TP00000992521013      RJCTIRAA00000008 ... 00100000000000
+
+REMARQUE (sans interprétation de cause) : les deux motifs portent sur des
+COMPTEURS du lot — le nombre de lignes actes, et le nombre d'enregistrements de
+type 2. Conformément à la consigne : motif identifié, AUCUNE correction et AUCUN
+renvoi à ce stade.

@@ -1,0 +1,49 @@
+Objet : Retransmission des 24 cas de test corrigés - n° de facturation de test 992521013 - HK INVEST / TSF 1.0
+
+Bonjour,
+
+Éditeur HK INVEST, logiciel TSF 1.0, numéro de facturation de test 992521013,
+package Facturation B2 Nouvelle Convention Taxis v03.00.00, plan de tests Rev6.
+
+Merci pour vos analyses. Le flux témoin corrigé a bien été traité par le central
+et le RSP de rejet 900 en résultant portait, sur le pied de lot (type 6), deux
+motifs : « NB DE LIGNES ACTES LOT ERRONE » et « NB D ENREGS DE TYPE 2 ERRONE ».
+Nous les avons corrigés d'après le cahier des charges de la norme B2 juin 2007
+(type 6, page 117) :
+  - nombre de lignes actes (pos 14-17) = enregistrements de type 3, 4, 4A ;
+  - comptabilisation des enregistrements de type 2 (pos 18-21) = 2, 2A, 2B, 2C,
+    2E, 2M, 2P, 2S — l'enregistrement 2E était omis.
+Les valeurs d'en-tête (types 000 et 1) restent celles que vous aviez confirmées.
+
+Un flux témoin corrigé a d'abord été retransmis, le 28/09/2026 à 16:49:02
+(heure de Paris) : lot LOT-2026-028, facture F-2026-031, identifiant 028.
+
+Puis, conformément à votre demande - un cas de test = une facture = un lot =
+un fichier -, nous avons retransmis les VINGT-QUATRE cas passants, dans des lots
+neufs (jamais transmis auparavant), le 28/09/2026 entre 17:17:49 et 17:20:26
+(heure de Paris). Émission en mode TEST, sans chiffrement de transport (volet
+technique rev2, § 1.2.5), agrément TESTCNDA0100 en type 6, depuis la boîte
+émettrice 992521013@b2.investhk.fr vers 01348@348.01.rss.fr. Chaque message a été
+remis au RSV avec un accusé « 250 … queued as … ».
+
+Le détail des vingt-quatre flux - cas, facture, lot, identifiant de fichier,
+date et heure d'émission, sujet SMTP, identifiant de file du relais - figure en
+pièce jointe (preuves_envoi_24_cas.txt), de même que le manifeste des empreintes
+SHA-256 (manifeste_24_cas_corriges.txt). Les fichiers B2 transmis et les
+journaux du relais sont à votre disposition.
+
+Nos questions :
+
+  1. Confirmez-vous la réception de ces vingt-quatre fichiers par le serveur
+     Frontal, puis leur transmission au Système Central, et à quelle session ?
+  2. Les RSP (531 de paiement, ou 900 le cas échéant) seront-ils bien postés sur
+     la boîte de retour 992521013@b2.investhk.fr ?
+  3. Une action de notre part reste-t-elle nécessaire ?
+
+Nous restons à votre disposition pour tout complément.
+
+Cordialement,
+
+HABBANI Souleimane
+HK INVEST
+soulh@live.fr

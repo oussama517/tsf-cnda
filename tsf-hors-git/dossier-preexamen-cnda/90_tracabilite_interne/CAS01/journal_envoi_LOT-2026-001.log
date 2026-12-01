@@ -1,0 +1,16 @@
+lot LOT-2026-001 (société TAXIS CNDA, SIRET 00000000000000) — /send demandé à 2026-09-18T07:34:58Z UTC
+(consigné a posteriori depuis la sortie du terminal, onglet « Envoi CNDA cas 1 » : le journal local n'existait pas encore)
+contrôles avant envoi : 7/7 OK — TAXIS CNDA, CNDA_TEST, chiffrement aucun, From 992521013@b2.investhk.fr, To 01348@348.01.rss.fr, Type 6 TESTCNDA0100, SHA-256 228edc0c88c1530eaecabbb239ebe7266382ef23977399027a2b68890aec8442
+rendu à 2026-09-18T07:34:59Z UTC — HTTP 500
+{"erreur": "record_transmission_attempt : 400 {\"code\":\"23514\",\"details\":null,\"hint\":\"encryption_id_unassigned\",\"message\":\"the GIE encryption software identifier has not been assigned yet\"}"}
+lecture : cette garde n'est évaluée que pour p_status = 'accepte', que la fonction ne produit qu'après « 250 » au point final de DATA puis « 221 » au QUIT. Le relais a donc accepté le message ; le texte du 250 et le compostage envoyé n'ont été ni rendus ni stockés.
+état en base après coup : lot statut prepare, sent_at vide, aucune tentative.
+
+2026-09-18 08:48 UTC — preuve de remise retrouvée dans le journal Postfix du relais (preuve_smtp_00000000000000_LOT-2026-001.log) :
+file 8F71F217F5, message-id <2026091807345972705@b2.investhk.fr>, remis à 07:35:00 UTC à 01348@348.01.rss.fr via smtp25.rsv.rss.fr,
+status=sent (250 2.0.0 Ok: queued as 0E1408F00506). NE PAS RENVOYER : le lot a été reçu par le RSV.
+
+2026-09-18 — envoi consigné en base par cnda_consigner.sh (reconcile_transmission_attempt), sans retransmission :
+tentative 1, accepte, smtp_cnda, sujet IR/00000992521013/2026091807345972705/00001, envoyé le 2026-09-18T07:34:59Z,
+remote « 8F71F217F5 (file du relais) ; remis au RSV : 250 2.0.0 Ok: queued as 0E1408F00506 », statut du lot : attente_rsp.
+CAS 1 CONFIRMÉ ENVOYÉ — RETOUR CNDA EN ATTENTE.

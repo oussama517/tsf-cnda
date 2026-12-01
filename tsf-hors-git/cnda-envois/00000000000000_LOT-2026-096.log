@@ -1,0 +1,16 @@
+lot LOT-2026-096 (lot_id 4d712ef9-bbd2-4a90-8f6f-659792d61869, SIRET 00000000000000) — /send demandé à 2026-10-21T15:22:21Z UTC
+rendu à 2026-10-21T15:22:22Z UTC — HTTP 200
+{
+  "envoye": true,
+  "transport": "smtp_cnda",
+  "fichier": "992508762_LOT-2026-096.b2",
+  "identifiantFichier": "096",
+  "sha256": "1b3ee302748b7755dff24432c2897109c1dc78b72dd50364db79732927268d6b",
+  "sujet": "IR/00000992508762/2026102115222164687/00001",
+  "compostage": "2026102115222164687",
+  "destinataire": "01348@348.01.rss.fr",
+  "natureDuContenu": "IRISTEST/B2",
+  "remoteMessageId": "250 2.0.0 Ok: queued as ECFEE203CC",
+  "erreur": null,
+  "consigne": true
+}

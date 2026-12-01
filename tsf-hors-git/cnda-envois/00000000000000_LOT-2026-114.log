@@ -1,0 +1,16 @@
+lot LOT-2026-114 (lot_id ffc98283-d084-44a0-9224-cbc53e36899d, SIRET 00000000000000) — /send demandé à 2026-10-29T15:32:25Z UTC
+rendu à 2026-10-29T15:32:26Z UTC — HTTP 200
+{
+  "envoye": true,
+  "transport": "smtp_cnda",
+  "fichier": "992508762_LOT-2026-114.b2",
+  "identifiantFichier": "114",
+  "sha256": "92f8b3b0426aff46f11f21b25110ac4f8b4ae01f4d9a32731c59981fac2ed0e4",
+  "sujet": "IR/00000992508762/2026102915322608840/00001",
+  "compostage": "2026102915322608840",
+  "destinataire": "01348@348.01.rss.fr",
+  "natureDuContenu": "IRISTEST/B2",
+  "remoteMessageId": "250 2.0.0 Ok: queued as 2E7CE203F7",
+  "erreur": null,
+  "consigne": true
+}

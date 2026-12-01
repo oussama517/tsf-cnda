@@ -1,0 +1,85 @@
+ANALYSE — RSP 900 du 21/10/2026 (n° AM 992508762), motifs 0740 et 0750
+=======================================================================
+Brut : cnda-retours/2026-10-21T145735_a6a37e237462_SV_00000992508762_2026102112450292226
+       (SHA-256 a6a37e23…37275c9) — décodage : même nom + _DECODE.txt
+
+1. CE QUE DIT LE RSP
+   20 lots rejetés sur 24 (LOT-2026-053 à 069, 074, 075, 076), une ligne acte
+   citée par lot, deux motifs sur cette ligne :
+     0740 — SPECIALITE EXEC. NON NUMERIQUE
+     0750 — ZONE TARIF EXEC. NON NUMERIQUE
+   Non cités : LOT-2026-070 à 073 (cas 17 à 20).
+   Disparus depuis le 900 du 30/09 : 0512 (PS inconnu) et 0021 (entente préalable).
+
+2. LA DONNÉE EXACTE (sources officielles)
+   Norme B2 juin 2007 avec errata, TYPE 4 « ligne acte — toutes normes sauf CP »,
+   pages 77-78 du cahier :
+     64-65  2  N  F  Zone tarif de l'exécutant — « Obligatoire s'il s'agit d'un
+                    salarié de l'exécutant (indiquer la zone tarif du salarié).
+                    Voir Annexe 21. »
+     66-67  2  N  F  Spécialité de l'exécutant — « Obligatoire s'il s'agit d'un
+                    salarié de l'exécutant (indiquer la spécialité du salarié). »
+   Même norme, § 27 « Règles de présentation des informations » (page 22) :
+     « Les zones numériques ne doivent jamais être laissées à blanc. Elles doivent
+     être complétées par des zéros. […] Quand [une rubrique facultative] n'est pas
+     servie, elle ne doit contenir que des zéros si elle est numérique ou des
+     blancs si elle est alphanumérique. »
+   Cahier des charges B2 taxis nouvelle convention, § 5.1.6 : le n° exécutant est
+   en 55-63 « des types 4A et 4 » — la ligne 4A suit le plan du type 4.
+   Cahier de test v03.00.00, mémento : la société TAXIS CNDA (spécialité 56,
+   caisse de rattachement 381) est elle-même l'exécutant ; aucun cas ne fait
+   intervenir un salarié de l'exécutant.
+
+3. CE QUE NOUS ENVOYIONS
+   Positions 64-67 à BLANC sur toutes les lignes 4 et 4A des 24 lots (115 lignes),
+   y compris les cas 17 à 20. Notre gabarit ne déclarait pas ces deux zones.
+
+4. POURQUOI LES CAS 17 À 20 NE SONT PAS CITÉS
+   Seul champ qui les distingue : type 2, destinataire du règlement (115-116)
+   = 00, contre 05 ou 15 (tiers payant) pour les 20 lots rejetés. Lecture
+   probable (déduction, non écrite par le CNDA) : le central ne contrôle les
+   zones de l'exécutant que lorsqu'il règle le PS. Ces 4 lots portent pourtant
+   les mêmes blancs ; ils ne sont ni rejetés ni payés à ce jour.
+
+5. CORRECTIF PRÉPARÉ (NON DÉPLOYÉ, RIEN TRANSMIS)
+   Migration 20261021160000_type4_zone_tarif_specialite_executant_0740_0750 :
+   - déclare zone_tarif_executant (64-65, N) et specialite_executant (66-67, N)
+     pour les types 4 et 4A ;
+   - b2_flow les pose à 0 → « 00 » + « 00 » sur chaque ligne 4 et 4A
+     (4T et 4U non touchés). Aucune valeur inventée : règle du § 27.
+   Rollback : supabase/rollback/20261021160000_…sql
+   Test de non-régression : tests/14_pricing_and_b2_flow.sql — aucune ligne 4/4A
+   sans « 0000 » en 64-67.
+
+6. À NOTER (non corrigé, hors périmètre)
+   D'autres zones numériques facultatives du type 4 partent encore à blanc
+   (44-49 date d'accord préalable, 51-52 séquence de renouvellement). Le central
+   ne les a pas rejetées ; on n'y touche pas sans nouvel élément.
+
+7. COMPLÉMENT DU 21/10 (après le diagnostic CNDA confirmé)
+   Sources supplémentaires consultées (ameli.fr) :
+   - Addenda E au cahier des charges B2 (octobre 2023), type 4 p. 77 : 64-65 et
+     66-67 inchangés (2, N, facultatifs, « obligatoire s'il s'agit d'un salarié »).
+   - Cahier des charges B2 taxis nouvelle convention : ne redéfinit pas 64-67 ;
+     renvoie au CDC juin 2007 pour les champs qu'il ne traite pas.
+   - ANNEXE 30 « Facturation B2 nouvelle convention et TP contre TP taxis »
+     (26/09/2025) : exemples de factures B2 complets. Société d'exemple
+     « N° AM 422500009 SPECIALITE : 56 ». Sur ses 115 lignes 4/4A d'exemple
+     (FX1, FX2, KXN, SX1, RX1…), positions 64-65 = 00 et 66-67 = 00, sans
+     exception. → La spécialité 56 du mémento ne va PAS en 66-67.
+   - Plan de tests personnalisé Rev6 : aucune donnée de zone tarif ni de
+     spécialité exécutant.
+   Valeur attendue retenue : 64-65 = 00, 66-67 = 00 (norme § 27 + Annexe 30).
+
+   Lot rejeté LOT-2026-053, ligne 4A (FX1), positions 55-73 :
+     transmis le 16/10 : 992508762 ␠␠ ␠␠ 250701   (hexa 64-67 : 20 20 20 20)
+     générateur corrigé : 992508762 00 00 250701   (hexa 64-67 : 30 30 30 30)
+   Fonction responsable : public.b2_flow (migration 20261021160000), appels
+   app.b2_set(v_rec, '4A'|'4', 'zone_tarif_executant'|'specialite_executant', '0')
+   après chaque numero_executant ; zones déclarées 'N' dans public.b2_field_layout,
+   que app.b2_set complète de zéros à gauche.
+
+   Pourquoi 20 / 4 : destinataire du règlement (type 2, 115-116). Libellés
+   officiels de l'Annexe 30 : 05 = TP AMO SEUL, 15 = TP AMO & TP AMC (les 20
+   rejetés), 00 = HTP — hors tiers payant (cas 17 à 20). En HTP le central ne
+   règle pas le PS et ne contrôle pas les zones tarifaires de l'exécutant.

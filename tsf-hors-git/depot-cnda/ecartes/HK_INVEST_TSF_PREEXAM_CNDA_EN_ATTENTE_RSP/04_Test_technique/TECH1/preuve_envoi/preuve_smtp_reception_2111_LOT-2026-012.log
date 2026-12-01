@@ -1,0 +1,4 @@
+# Journal Postfix du relais mail.b2.investhk.fr (instance « hk-invest »), lu le 2026-09-23 par
+# journalctl, horloge du serveur en UTC. Réception du message de service 2111 émis par le CNDA
+# (from=<01348@348.01.rss.fr>) et déposé dans la BAL 992521013@b2.investhk.fr — lot LOT-2026-012.
+Sep 18 20:12:36 hk-invest postfix/qmgr[12172]: 3B7482172B: from=<01348@348.01.rss.fr>, size=1950, nrcpt=1 (queue active)
