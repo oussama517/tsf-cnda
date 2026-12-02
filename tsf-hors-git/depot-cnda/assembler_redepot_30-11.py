@@ -210,6 +210,8 @@ def main():
     ap.add_argument("--sortie", type=Path, default=Path("HK_INVEST_TSF_REDEPOT_CNDA_30-11"))
     ap.add_argument("--remplacer", action="store_true")
     ap.add_argument("--avec-22", action="store_true", help="joindre aussi le papier du cas 22 (OK au CR)")
+    ap.add_argument("--flux-seulement", action="store_true",
+                    help="contrôler seulement les flux (pas de papier, aucun dossier produit)")
     a = ap.parse_args()
 
     with a.table.open(encoding="utf-8", newline="") as f:
@@ -232,13 +234,13 @@ def main():
                 raise Anomalie(f"cas {cas} : flux absent ({b2})")
             flux_cas[cas] = lire_flux(b2)
             verifier_flux(cas, l, flux_cas[cas])
-            if cas in papiers:
+            if cas in papiers and not a.flux_seulement:
                 if not l["papier"]:
                     raise Anomalie(f"cas {cas} : papier 606b requis, colonne vide")
                 verifier_papier(cas, a.base / l["papier"], len(flux_cas[cas]["trips"]))
         except Anomalie as e:
             anomalies.append(str(e))
-    if a.avec_22 and "22" in lignes:
+    if a.avec_22 and "22" in lignes and not a.flux_seulement:
         try:
             verifier_papier("22", a.base / lignes["22"]["papier"], 4)
         except Anomalie as e:
@@ -252,6 +254,9 @@ def main():
             print("  ·", m, file=sys.stderr)
         sys.exit(1)
 
+    if a.flux_seulement:
+        print(f"Flux conformes : {len(CAS_REQUIS)} cas contrôlés (T1, KXN, traceurs, TPR). Aucun dossier produit.")
+        return
     if a.sortie.exists():
         if not a.remplacer:
             sys.exit(f"{a.sortie} existe déjà (--remplacer pour l'écraser)")
