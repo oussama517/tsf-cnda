@@ -6,8 +6,11 @@
 
 Lecture seule : la base est lue par `supabase db query --linked` (projet lié, comme cnda_depot.py).
 Chaque fichier est écrit « tel qu'il partira » : les enregistrements de 128 octets bout à bout, sans
-séparateur. Son SHA-256 est affiché : il doit être celui de la dernière colonne du tableau de
-`cnda_preparer_cas.sh`.
+séparateur. Deux empreintes sont affichées pour chaque lot :
+  · SHA « transmis » : celui du fichier tel qu'il partira ; c'est la dernière colonne du tableau de
+    `cnda_preparer_cas.sh` ;
+  · SHA « base » : celui du fichier tel que la base le garde (un enregistrement par ligne) ; c'est la valeur
+    de `--sha256` de `cnda_envoi.sh`.
 
 Pour tester sans base : --json <fichier> (lignes {"filename": ..., "content": ...}).
 """
@@ -70,7 +73,7 @@ def main():
         sys.exit("aucun fichier trouvé")
 
     a.sortie.mkdir(parents=True, exist_ok=True)
-    print(f"{'FICHIER':<34} {'OCTETS':>7}  SHA-256")
+    print(f"{'FICHIER':<28} {'TRANSMIS':>8} {'BASE':>6}  SHA transmis / SHA base (--sha256 de cnda_envoi.sh)")
     for l in sorted(lignes, key=lambda x: x["filename"]):
         enregistrements = [x for x in l["content"].split("\n") if x]
         transmis = "".join(enregistrements)
@@ -78,7 +81,10 @@ def main():
             sys.exit(f"{l['filename']} : enregistrement qui n'a pas 128 octets")
         chemin = a.sortie / l["filename"]
         chemin.write_bytes(transmis.encode("latin-1"))
-        print(f"{l['filename']:<34} {len(transmis):>7}  {hashlib.sha256(transmis.encode('latin-1')).hexdigest()}")
+        en_base = l["content"].encode("latin-1")
+        print(f"{l['filename']:<28} {len(transmis):>8} {len(en_base):>6}")
+        print(f"    transmis {hashlib.sha256(transmis.encode('latin-1')).hexdigest()}")
+        print(f"    base     {hashlib.sha256(en_base).hexdigest()}")
     print(f"\n{len(lignes)} fichier(s) écrit(s) dans {a.sortie}")
 
 
