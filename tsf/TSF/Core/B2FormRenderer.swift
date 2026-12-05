@@ -291,6 +291,14 @@ struct B2FormRenderer {
         "annexe_detail_supplements_locaux": (112, 0),
     ]
 
+    private static func drawLine(
+        _ value: String, in target: CGRect, attributes: [NSAttributedString.Key: Any], cgContext: CGContext
+    ) {
+        UIGraphicsPushContext(cgContext)
+        (value as NSString).draw(with: target, options: [.usesLineFragmentOrigin], attributes: attributes, context: nil)
+        UIGraphicsPopContext()
+    }
+
     /// Un caractère par case : centré sur l'abscisse de sa case, sur la ligne du widget.
     private static func drawBoxedCharacters(
         _ value: String,
@@ -322,7 +330,11 @@ struct B2FormRenderer {
             var box = widget.bounds
             // Case dont le widget du modèle AcroForm n'est pas sur la case imprimée.
             if let dx = Self.buttonShift[widget.fieldName ?? ""] { box.origin.x += dx }
-            let rect = CGRect(x: box.minX, y: pageHeight - box.maxY, width: box.width, height: box.height)
+            var rect = CGRect(x: box.minX, y: pageHeight - box.maxY, width: box.width, height: box.height)
+            // Page principale : la coche se pose sur le carré IMPRIMÉ, pas sur le widget du modèle.
+            if widget.widgetFieldType == .button, let printed = B2PrintedGeometry.checkboxes[widget.fieldName ?? ""] {
+                rect = printed
+            }
             if widget.widgetFieldType == .button {
                 guard widget.buttonWidgetState == .onState else { continue }
                 let inset = min(rect.width, rect.height) * 0.2
@@ -350,6 +362,23 @@ struct B2FormRenderer {
                     Self.drawBoxedCharacters(value, boxes: boxes, in: rect,
                                              lineY: B2DigitBoxes.lineY[widget.fieldName ?? ""],
                                              attributes: attributes, font: font, cgContext: cgContext)
+                    continue
+                }
+                let name = widget.fieldName ?? ""
+                // Cellule ou cadre imprimé : texte centré verticalement dedans.
+                if let cell = B2PrintedGeometry.cells[name] {
+                    let top = cell.midY + font.capHeight / 2 - font.ascender
+                    Self.drawLine(value, in: CGRect(x: cell.minX + 2.5, y: top, width: cell.width - 3, height: font.lineHeight),
+                                  attributes: attributes, cgContext: cgContext)
+                    continue
+                }
+                // Trait pointillé imprimé : texte posé juste au-dessus, sans le traverser.
+                if let leader = B2PrintedGeometry.leaderY[name] {
+                    var x = rect.minX + 2, width = rect.width - 4
+                    if let shift = Self.labelShift[name] { x += shift.dx; width -= shift.dx }
+                    Self.drawLine(value, in: CGRect(x: x, y: leader - B2PrintedGeometry.leaderGap - font.ascender,
+                                                    width: width, height: font.lineHeight),
+                                  attributes: attributes, cgContext: cgContext)
                     continue
                 }
                 var padded = rect.insetBy(dx: 2, dy: 1)

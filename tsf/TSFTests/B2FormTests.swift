@@ -257,13 +257,13 @@ final class B2FormTests: XCTestCase {
             "beneficiaire_date_naissance": 8,
             "prescripteur_numero_am": 9, "prescripteur_numero_rpps": 11,
             "annexe_numero_facture": 9, "annexe_immatriculation": 15, "annexe_entreprise_numero_am": 9,
-            "entreprise_identifiant": 9, "annexe_feuillet_numero": 2
+            "entreprise_identifiant": 9
         ]
         for (name, count) in expected {
             XCTAssertEqual(B2DigitBoxes.count(of: name), count, name)
             // Chaque champ à cases a la ligne de ses cases : sans elle, les chiffres flotteraient ou
             // tomberaient sur le trait (le champ du modèle n'est pas aligné sur les cases imprimées).
-            XCTAssertNotNil(B2DigitBoxes.lineY[name], name)
+            if B2FormField.mainPage.contains(name) { XCTAssertNotNil(B2DigitBoxes.lineY[name], name) }
             XCTAssertTrue(B2FormField.mainPage.contains(name) || B2FormField.annexPage.contains(name), name)
             // Les cases se suivent de gauche à droite, sans se chevaucher.
             let boxes = B2DigitBoxes.boxes[name] ?? []
@@ -290,7 +290,20 @@ final class B2FormTests: XCTestCase {
         let annex = B2FormFiller.annexPageValues(for: makeSnapshot(trips: 3), sheet: 0, timeZone: Self.paris)
         XCTAssertEqual(annex.text["annexe_numero_facture"], "002026777")
         XCTAssertEqual(annex.text["annexe_entreprise_numero_am"], "990123456")
-        XCTAssertEqual(annex.text["annexe_feuillet_numero"], "11")
+        XCTAssertEqual(annex.text["annexe_feuillet_numero"], "1 / 1")
+    }
+
+    func testPrintedGeometryOnlyConcernsFieldsOfTheMainPage() {
+        // Mesures du fond officiel : l'annexe n'en a aucune (elle reste placée d'après ses widgets).
+        for name in B2PrintedGeometry.checkboxes.keys { XCTAssertTrue(B2FormField.checkboxes.contains(name), name) }
+        for name in B2PrintedGeometry.leaderY.keys { XCTAssertTrue(B2FormField.mainPage.contains(name), name) }
+        for name in B2PrintedGeometry.cells.keys { XCTAssertTrue(B2FormField.mainPage.contains(name), name) }
+        for name in B2DigitBoxes.lineY.keys { XCTAssertTrue(B2FormField.mainPage.contains(name), name) }
+        // 15 cellules du tableau de tarification + 5 cadres (nombre de trajets, taux, 3 totaux), et 14 cases à cocher.
+        XCTAssertEqual(B2PrintedGeometry.cells.count, 20)
+        XCTAssertEqual(B2PrintedGeometry.checkboxes.count, 14)
+        // Une cellule est plus grande qu'une ligne de texte.
+        for (name, cell) in B2PrintedGeometry.cells { XCTAssertGreaterThan(cell.height, 7, name) }
     }
 
     func testSupplementDetailNamesEveryTripAndItsCodes() {
@@ -378,7 +391,7 @@ final class B2FormTests: XCTestCase {
         XCTAssertEqual(B2FormFiller.annexTrips(of: snapshot, sheet: 2).count, 0)
 
         let second = B2FormFiller.annexPageValues(for: snapshot, sheet: 1, timeZone: Self.paris)
-        XCTAssertEqual(second.text["annexe_feuillet_numero"], "22")   // une case par chiffre
+        XCTAssertEqual(second.text["annexe_feuillet_numero"], "2 / 2")
     }
 
     // MARK: - Cas papier du cahier CNDA : 15, 16, 19, 22, 23

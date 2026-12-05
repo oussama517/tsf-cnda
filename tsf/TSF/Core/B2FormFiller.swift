@@ -283,11 +283,7 @@ enum B2FormFiller {
 
         values.text["annexe_numero_facture"] = B2Format.boxedNumber(
             invoice.number, boxes: B2DigitBoxes.count(of: "annexe_numero_facture"))
-        // Deux cases (n° du feuillet, nombre de feuillets) : un chiffre chacune. Au-delà de neuf feuillets,
-        // le texte « n / m » ne tient plus dans les cases et reste imprimé tel quel.
-        let feuillets = max(snapshot.annexSheetCount, 1)
-        values.text["annexe_feuillet_numero"] = (sheet + 1 < 10 && feuillets < 10)
-            ? "\(sheet + 1)\(feuillets)" : "\(sheet + 1) / \(feuillets)"
+        values.text["annexe_feuillet_numero"] = "\(sheet + 1) / \(max(snapshot.annexSheetCount, 1))"
         values.text["annexe_immatriculation"] = B2Format.nir(snapshot.beneficiary.nir)
         values.text["annexe_personne_transportee"] = B2Format.name(
             first: snapshot.beneficiary.firstName,

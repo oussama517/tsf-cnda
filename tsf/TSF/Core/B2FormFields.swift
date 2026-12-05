@@ -236,7 +236,6 @@ enum B2DigitBoxes {
         "annexe_immatriculation": [(126.9, 138.0), (143.4, 154.5), (156.6, 167.6), (173.1, 184.2), (186.3, 197.4), (202.8, 213.9), (216.0, 227.1), (232.5, 243.6), (245.9, 257.0), (259.1, 270.2), (275.6, 286.7), (289.0, 300.1), (302.2, 313.3), (323.8, 334.9), (337.0, 348.1)],
         "annexe_entreprise_numero_am": [(663.0, 674.1), (676.2, 687.3), (689.2, 700.2), (702.3, 713.4), (715.3, 726.4), (728.4, 739.5), (741.4, 752.5), (754.6, 765.6), (767.5, 778.6)],
         "entreprise_identifiant": [(342.9, 354.0), (356.1, 367.2), (369.1, 380.1), (382.2, 393.3), (395.2, 406.3), (408.3, 419.4), (421.3, 432.4), (434.5, 445.5), (447.4, 458.5)],
-        "annexe_feuillet_numero": [(509.1, 520.2), (522.3, 533.4)],
     ]
 
     /// Ordonnée (repère UIKit, origine en haut de la page) du trait du bas des cases de chaque champ.
@@ -253,19 +252,77 @@ enum B2DigitBoxes {
         "assure_immatriculation": 228.9,
         "prescripteur_numero_am": 294.0,
         "prescripteur_numero_rpps": 307.6,
-        "annexe_numero_facture": 52.0,
-        "annexe_immatriculation": 99.7,
-        "annexe_entreprise_numero_am": 102.6,
-        "entreprise_identifiant": 667.9,
-        "annexe_feuillet_numero": 52.0
+        "entreprise_identifiant": 667.9
     ]
 
     /// Distance entre la base d'un chiffre et le trait du bas de sa case, en points.
-    static let digitGap: CGFloat = 2.4
+    static let digitGap: CGFloat = 2.2
 
     /// Les champs dont la valeur est faite de chiffres seuls, un par case.
     static func isBoxed(_ fieldName: String) -> Bool { boxes[fieldName] != nil }
 
     /// Le nombre de cases d'un champ (0 s'il n'en a pas).
     static func count(of fieldName: String) -> Int { boxes[fieldName]?.count ?? 0 }
+}
+
+/// Éléments IMPRIMÉS de la page principale du 606b, mesurés sur le fond officiel (`606b-09-2025.pdf`) : les
+/// widgets du modèle AcroForm ne sont pas alignés sur eux, et l'écart varie d'un champ à l'autre (de 0 à
+/// 9 pt). Le texte et les coches se posent donc sur ces mesures, en repère UIKit (origine en haut de la page).
+/// L'annexe n'est pas concernée : elle reste placée d'après ses widgets.
+enum B2PrintedGeometry {
+    /// Carré imprimé de chaque case à cocher de la page principale.
+    static let checkboxes: [String: CGRect] = [
+        "volet_organisme": CGRect(x: 172.6, y: 67.6, width: 8.3, height: 8.2),
+        "volet_assure": CGRect(x: 364.2, y: 67.6, width: 8.3, height: 8.2),
+        "volet_taxi": CGRect(x: 546.3, y: 67.6, width: 8.3, height: 8.2),
+        "teletransmission_b2_sefi": CGRect(x: 546.3, y: 81.2, width: 8.3, height: 8.3),
+        "accident_tiers_non": CGRect(x: 273.2, y: 234.3, width: 8.3, height: 8.2),
+        "accident_tiers_oui": CGRect(x: 300.7, y: 234.3, width: 8.2, height: 8.2),
+        "transports_multiples": CGRect(x: 410.7, y: 322.5, width: 8.3, height: 8.2),
+        "forfait_fx1": CGRect(x: 39.8, y: 514.1, width: 8.3, height: 8.2),
+        "forfait_fx2": CGRect(x: 39.8, y: 535.7, width: 8.3, height: 8.3),
+        "dispense_avance_totale": CGRect(x: 220.0, y: 638.0, width: 8.3, height: 8.2),
+        "dispense_avance_partielle": CGRect(x: 265.7, y: 638.0, width: 8.2, height: 8.2),
+        "paiement_direct": CGRect(x: 547.2, y: 639.0, width: 8.3, height: 8.2),
+        "refus_transport_partage": CGRect(x: 415.3, y: 756.0, width: 8.3, height: 8.2),
+        "impossibilite_signer": CGRect(x: 547.2, y: 769.1, width: 8.3, height: 8.2)
+    ]
+
+    /// Ordonnée du trait pointillé imprimé sous chaque champ texte : le texte se pose `leaderGap` au-dessus,
+    /// au lieu de le traverser.
+    static let leaderY: [String: CGFloat] = [
+        "beneficiaire_nom_prenoms": 143.5,
+        "assure_nom_prenoms": 207.9,
+        "prescripteur_nom_prenoms": 279.9,
+        "structure_raison_sociale": 279.9,
+        "structure_identifiant": 293.6,
+        "prescription_en_ligne_numero": 307.3,
+        "detail_supplements_locaux": 476.4,
+        "entreprise_raison_sociale": 680.7,
+        "entreprise_adresse": 694.4
+    ]
+    static let leaderGap: CGFloat = 1.8
+
+    /// Cellule ou cadre imprimé dans lequel le texte est centré verticalement. Les lignes du tableau de
+    /// tarification dérivaient de 2 à 5 pt vers le bas du haut au bas du tableau.
+    static let cells: [String: CGRect] = {
+        var c: [String: CGRect] = [
+            "nombre_total_trajets": CGRect(x: 335.3, y: 479.9, width: 41.4, height: 12.2),
+            "taux_prise_en_charge": CGRect(x: 112.3, y: 569.0, width: 64.6, height: 17.4),
+            "montant_total_facture": CGRect(x: 129.2, y: 607.9, width: 47.7, height: 20.5),
+            "montant_total_organisme": CGRect(x: 320.4, y: 607.9, width: 47.5, height: 20.5),
+            "montant_total_assure": CGRect(x: 507.8, y: 607.7, width: 47.5, height: 20.3)
+        ]
+        let lignes: [(String, CGFloat, CGFloat)] = [
+            ("forfait", 529.8, 542.9), ("tarif_kilometrique", 542.9, 556.0), ("supplement_local", 556.0, 569.1),
+            ("peage", 569.1, 582.1), ("tpmr", 582.1, 595.2)
+        ]
+        let colonnes: [(String, CGFloat)] = [("depense_reelle", 301.8), ("part_organisme", 386.5), ("part_assure", 471.2)]
+        for (composant, haut, bas) in lignes {
+            for (colonne, x) in colonnes {
+                c["\(composant)_\(colonne)"] = CGRect(x: x, y: haut, width: 83.4, height: bas - haut)
+            }
+        }
+        return c
+    }()
 }
