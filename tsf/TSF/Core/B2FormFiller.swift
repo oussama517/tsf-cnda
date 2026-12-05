@@ -191,7 +191,7 @@ enum B2FormFiller {
         values.text["entreprise_fait_a"] =
             snapshot.companySignature?.place ?? company.signatureCity ?? ""
         values.text["entreprise_date"] = B2Format.day(snapshot.companySignature?.signedOn)
-        values.text["entreprise_identifiant"] = company.amNumber ?? ""
+        values.text["entreprise_identifiant"] = B2Format.digits(company.amNumber)
         // La signature du transporteur est un TRACÉ, apposé par le moteur de
         // rendu depuis l'actif privé de la facture. Le champ texte reste vide :
         // y écrire un nom vaudrait signature dactylographiée, ce que le
@@ -283,7 +283,11 @@ enum B2FormFiller {
 
         values.text["annexe_numero_facture"] = B2Format.boxedNumber(
             invoice.number, boxes: B2DigitBoxes.count(of: "annexe_numero_facture"))
-        values.text["annexe_feuillet_numero"] = "\(sheet + 1) / \(max(snapshot.annexSheetCount, 1))"
+        // Deux cases (n° du feuillet, nombre de feuillets) : un chiffre chacune. Au-delà de neuf feuillets,
+        // le texte « n / m » ne tient plus dans les cases et reste imprimé tel quel.
+        let feuillets = max(snapshot.annexSheetCount, 1)
+        values.text["annexe_feuillet_numero"] = (sheet + 1 < 10 && feuillets < 10)
+            ? "\(sheet + 1)\(feuillets)" : "\(sheet + 1) / \(feuillets)"
         values.text["annexe_immatriculation"] = B2Format.nir(snapshot.beneficiary.nir)
         values.text["annexe_personne_transportee"] = B2Format.name(
             first: snapshot.beneficiary.firstName,

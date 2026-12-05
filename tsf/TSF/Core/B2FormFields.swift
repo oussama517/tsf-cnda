@@ -235,6 +235,8 @@ enum B2DigitBoxes {
         "annexe_numero_facture": [(325.0, 336.1), (338.2, 349.3), (351.1, 362.2), (364.3, 375.4), (377.2, 388.3), (390.4, 401.5), (403.3, 414.4), (416.5, 427.6), (429.5, 440.5)],
         "annexe_immatriculation": [(126.9, 138.0), (143.4, 154.5), (156.6, 167.6), (173.1, 184.2), (186.3, 197.4), (202.8, 213.9), (216.0, 227.1), (232.5, 243.6), (245.9, 257.0), (259.1, 270.2), (275.6, 286.7), (289.0, 300.1), (302.2, 313.3), (323.8, 334.9), (337.0, 348.1)],
         "annexe_entreprise_numero_am": [(663.0, 674.1), (676.2, 687.3), (689.2, 700.2), (702.3, 713.4), (715.3, 726.4), (728.4, 739.5), (741.4, 752.5), (754.6, 765.6), (767.5, 778.6)],
+        "entreprise_identifiant": [(342.9, 354.0), (356.1, 367.2), (369.1, 380.1), (382.2, 393.3), (395.2, 406.3), (408.3, 419.4), (421.3, 432.4), (434.5, 445.5), (447.4, 458.5)],
+        "annexe_feuillet_numero": [(509.1, 520.2), (522.3, 533.4)],
     ]
 
     /// Ordonnée (repère UIKit, origine en haut de la page) du trait du bas des cases de chaque champ.
@@ -253,11 +255,13 @@ enum B2DigitBoxes {
         "prescripteur_numero_rpps": 307.6,
         "annexe_numero_facture": 52.0,
         "annexe_immatriculation": 99.7,
-        "annexe_entreprise_numero_am": 102.6
+        "annexe_entreprise_numero_am": 102.6,
+        "entreprise_identifiant": 667.9,
+        "annexe_feuillet_numero": 52.0
     ]
 
     /// Distance entre la base d'un chiffre et le trait du bas de sa case, en points.
-    static let digitGap: CGFloat = 1.5
+    static let digitGap: CGFloat = 2.4
 
     /// Les champs dont la valeur est faite de chiffres seuls, un par case.
     static func isBoxed(_ fieldName: String) -> Bool { boxes[fieldName] != nil }

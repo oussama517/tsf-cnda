@@ -256,7 +256,8 @@ final class B2FormTests: XCTestCase {
             "beneficiaire_immatriculation": 15, "assure_immatriculation": 15,
             "beneficiaire_date_naissance": 8,
             "prescripteur_numero_am": 9, "prescripteur_numero_rpps": 11,
-            "annexe_numero_facture": 9, "annexe_immatriculation": 15, "annexe_entreprise_numero_am": 9
+            "annexe_numero_facture": 9, "annexe_immatriculation": 15, "annexe_entreprise_numero_am": 9,
+            "entreprise_identifiant": 9, "annexe_feuillet_numero": 2
         ]
         for (name, count) in expected {
             XCTAssertEqual(B2DigitBoxes.count(of: name), count, name)
@@ -280,6 +281,7 @@ final class B2FormTests: XCTestCase {
         XCTAssertEqual(main.text["beneficiaire_immatriculation"], "299999900000071")
         XCTAssertEqual(main.text["prescripteur_numero_am"], "991122334")
         XCTAssertEqual(main.text["prescripteur_numero_rpps"], "10101010101")
+        XCTAssertEqual(main.text["entreprise_identifiant"], "990123456")
         for name in B2DigitBoxes.boxes.keys where main.text[name] != nil {
             let value = main.text[name] ?? ""
             XCTAssertLessThanOrEqual(value.count, B2DigitBoxes.count(of: name), name)
@@ -288,6 +290,7 @@ final class B2FormTests: XCTestCase {
         let annex = B2FormFiller.annexPageValues(for: makeSnapshot(trips: 3), sheet: 0, timeZone: Self.paris)
         XCTAssertEqual(annex.text["annexe_numero_facture"], "002026777")
         XCTAssertEqual(annex.text["annexe_entreprise_numero_am"], "990123456")
+        XCTAssertEqual(annex.text["annexe_feuillet_numero"], "11")
     }
 
     func testSupplementDetailNamesEveryTripAndItsCodes() {
@@ -375,7 +378,7 @@ final class B2FormTests: XCTestCase {
         XCTAssertEqual(B2FormFiller.annexTrips(of: snapshot, sheet: 2).count, 0)
 
         let second = B2FormFiller.annexPageValues(for: snapshot, sheet: 1, timeZone: Self.paris)
-        XCTAssertEqual(second.text["annexe_feuillet_numero"], "2 / 2")
+        XCTAssertEqual(second.text["annexe_feuillet_numero"], "22")   // une case par chiffre
     }
 
     // MARK: - Cas papier du cahier CNDA : 15, 16, 19, 22, 23
