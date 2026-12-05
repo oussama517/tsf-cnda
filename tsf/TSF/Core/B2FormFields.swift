@@ -323,6 +323,33 @@ enum B2PrintedGeometry {
                 c["\(composant)_\(colonne)"] = CGRect(x: x, y: haut, width: 83.4, height: bas - haut)
             }
         }
+        // Tableau « Transport effectué » : lignes aller et retour de l'en-tête (date, départ, arrivée), puis des
+        // dix-sept colonnes du second tableau. Les widgets du modèle tombaient 1,5 pt (en-tête) à 4,5 pt (second
+        // tableau) trop bas : le texte collait au trait du haut ou du bas de sa cellule.
+        let enTete: [(String, CGFloat, CGFloat)] = [
+            ("date", 69.5, 99.0), ("depart_heure_adresse_insee_finess", 99.0, 312.3),
+            ("arrivee_heure_adresse_insee_finess", 312.3, 555.1)
+        ]
+        let lignesEnTete: [(String, CGFloat, CGFloat)] = [("aller", 369.7, 386.6), ("retour", 386.6, 403.6)]
+        for (ligne, haut, bas) in lignesEnTete {
+            for (colonne, gauche, droite) in enTete {
+                c["\(ligne)_\(colonne)"] = CGRect(x: gauche, y: haut, width: droite - gauche, height: bas - haut)
+            }
+        }
+        let colonnesTrajet: [(String, CGFloat, CGFloat)] = [
+            ("majoration", 69.5, 104.8), ("nb_patients", 104.8, 132.7), ("trajet_seul_30km", 132.8, 167.4),
+            ("abattement_transport_partage", 167.6, 211.1), ("distance_km", 211.1, 244.4),
+            ("conducteur", 244.4, 281.2), ("immatriculation_vehicule", 281.3, 328.7),
+            ("numero_ads", 328.7, 353.5), ("trajet_vide_hospitalisation", 353.5, 398.2),
+            ("tarif_km", 398.2, 422.6), ("supplement_local", 422.6, 460.1),
+            ("numero_telepeage", 460.3, 500.2), ("peage", 500.2, 531.4), ("tpmr", 531.4, 555.1)
+        ]
+        let lignesTrajet: [(String, CGFloat, CGFloat)] = [("aller", 431.5, 445.7), ("retour", 445.7, 459.9)]
+        for (ligne, haut, bas) in lignesTrajet {
+            for (colonne, gauche, droite) in colonnesTrajet {
+                c["\(ligne)_\(colonne)"] = CGRect(x: gauche, y: haut, width: droite - gauche, height: bas - haut)
+            }
+        }
         return c
     }()
 }

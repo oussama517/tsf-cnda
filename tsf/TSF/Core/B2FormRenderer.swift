@@ -380,8 +380,16 @@ struct B2FormRenderer {
                 let name = widget.fieldName ?? ""
                 // Cellule ou cadre imprimé : texte centré verticalement dedans.
                 if let cell = B2PrintedGeometry.cells[name] {
-                    let top = cell.midY + font.capHeight / 2 - font.ascender
-                    Self.drawLine(value, in: CGRect(x: cell.minX + 2.5, y: top, width: cell.width - 3, height: font.lineHeight),
+                    let width = cell.width - 3
+                    // Texte sur plusieurs lignes (adresse de départ ou d'arrivée) : le bloc est centré ;
+                    // sur une ligne, c'est la hauteur des chiffres qui est centrée.
+                    let block = (value as NSString).boundingRect(
+                        with: CGSize(width: width, height: .greatestFiniteMagnitude),
+                        options: [.usesLineFragmentOrigin], attributes: attributes, context: nil).height
+                    let top = (widget.isMultiline && block > font.lineHeight * 1.2)
+                        ? cell.midY - block / 2
+                        : cell.midY + font.capHeight / 2 - font.ascender
+                    Self.drawLine(value, in: CGRect(x: cell.minX + 2.5, y: top, width: width, height: max(block, font.lineHeight)),
                                   attributes: attributes, cgContext: cgContext)
                     continue
                 }

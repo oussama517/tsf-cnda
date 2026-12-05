@@ -299,8 +299,9 @@ final class B2FormTests: XCTestCase {
         for name in B2PrintedGeometry.leaderY.keys { XCTAssertTrue(B2FormField.mainPage.contains(name), name) }
         for name in B2PrintedGeometry.cells.keys { XCTAssertTrue(B2FormField.mainPage.contains(name), name) }
         for name in B2DigitBoxes.lineY.keys { XCTAssertTrue(B2FormField.mainPage.contains(name), name) }
-        // 15 cellules du tableau de tarification + 5 cadres (nombre de trajets, taux, 3 totaux), et 14 cases à cocher.
-        XCTAssertEqual(B2PrintedGeometry.cells.count, 20)
+        // 15 cellules du tableau de tarification + 5 cadres (nombre de trajets, taux, 3 totaux), 6 cellules d'en-tête
+        // du tableau « Transport effectué » et 28 de son second tableau (aller et retour), et 14 cases à cocher.
+        XCTAssertEqual(B2PrintedGeometry.cells.count, 54)
         XCTAssertEqual(B2PrintedGeometry.checkboxes.count, 14)
         // Une cellule est plus grande qu'une ligne de texte.
         for (name, cell) in B2PrintedGeometry.cells { XCTAssertGreaterThan(cell.height, 7, name) }
