@@ -185,6 +185,15 @@ struct B2FormRenderer {
             // suppléments locaux : ») ne dispose que de la largeur restante.
             let available = CGSize(width: widget.bounds.width - (Self.labelShift[name]?.dx ?? 0),
                                    height: widget.bounds.height)
+            // Le modèle limite ces champs à 100 caractères, ce que le détail des suppléments d'un cas à
+            // cinq trajets dépasse (129). Le document final est redessiné par notre propre code : la limite
+            // ne protège rien ici et refuserait un détail pourtant complet (CR CNDA du 30/11/2026 : « détail de
+            // chaque trajet »). Elle est relevée pour ces deux champs seulement, jusqu'à 400 caractères ;
+            // les autres champs gardent leur limite et le refus d'un texte coupé.
+            if Self.supplementDetailFields.contains(name), widget.maximumLength > 0,
+               value.count > widget.maximumLength, value.count <= Self.supplementDetailLimit {
+                widget.maximumLength = value.count
+            }
             guard let fit = Self.fit(value, font: font, in: available,
                                      maximumLength: widget.maximumLength) else {
                 throw B2RenderError.valueDoesNotFit(field: name, value: value)
@@ -218,6 +227,10 @@ struct B2FormRenderer {
     }
 
     // MARK: - Corps du texte
+
+    /// Champs « Détail des suppléments locaux » (page principale et annexe) et leur longueur maximale réelle.
+    static let supplementDetailFields: Set<String> = ["detail_supplements_locaux", "annexe_detail_supplements_locaux"]
+    static let supplementDetailLimit = 400
 
     static let defaultFontSize: CGFloat = 7
     static let annexFontSize: CGFloat = 8

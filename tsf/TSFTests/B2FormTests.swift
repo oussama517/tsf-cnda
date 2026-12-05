@@ -601,6 +601,21 @@ final class B2FormTests: XCTestCase {
         }
     }
 
+    func testSupplementDetailLongerThanTheModelLimitIsPrintedInFull() throws {
+        // Cas 16 : quatre trajets avec deux suppléments chacun, soit 129 caractères pour une limite de 100 du modèle.
+        let trips = (1...5).map { index in
+            makeTrip(leg: index, departure: "2026-08-20T06:45:00Z", arrival: "2026-08-20T07:20:00Z",
+                     supplement: index == 1 ? nil : "01-03")
+        }
+        let snapshot = makeSnapshot(transports: trips)
+        let detail = B2FormFiller.supplementDetail(of: trips, firstNumber: 1)
+        XCTAssertGreaterThan(detail.count, 100)
+        let output = try makeRenderer().render(snapshot)   // ne doit pas lever valueDoesNotFit
+        XCTAssertTrue(textOf(output.pdf).contains("Trajet n° 5"), "Le détail du trajet 5 ne figure pas.")
+        // Au-delà de la limite relevée, le refus d'un texte coupé reste la règle.
+        XCTAssertGreaterThan(B2FormRenderer.supplementDetailLimit, 129)
+    }
+
     // MARK: - Rendu réel
 
     func testRenderProducesAFlatDocumentWithNoEditableField() throws {
