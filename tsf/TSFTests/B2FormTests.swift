@@ -751,10 +751,22 @@ final class B2RenderHarnessTests: XCTestCase {
             throw DecodingError.dataCorruptedError(in: try d.singleValueContainer(), debugDescription: raw)
         }
         let renderer = try B2FormRenderer()
+        // Chaque fichier est traité à part : une erreur sur un cas n'empêche pas les autres, et sa cause
+        // exacte (décodage, champ, valeur qui ne tient pas) est écrite dans erreurs.txt.
+        var echecs: [String] = []
         for file in files.sorted(by: { $0.lastPathComponent < $1.lastPathComponent }) {
-            let snapshot = try decoder.decode(B2InvoiceSnapshot.self, from: Data(contentsOf: file))
-            let output = try renderer.render(snapshot)
-            try output.pdf.write(to: outDir.appendingPathComponent(file.deletingPathExtension().lastPathComponent + ".pdf"))
+            do {
+                let snapshot = try decoder.decode(B2InvoiceSnapshot.self, from: Data(contentsOf: file))
+                let output = try renderer.render(snapshot)
+                try output.pdf.write(to: outDir.appendingPathComponent(file.deletingPathExtension().lastPathComponent + ".pdf"))
+            } catch {
+                echecs.append("\(file.lastPathComponent) : \(error.localizedDescription) | \(error)")
+            }
+        }
+        if !echecs.isEmpty {
+            let rapport = echecs.joined(separator: "\n")
+            try rapport.write(to: dir.appendingPathComponent("erreurs.txt"), atomically: true, encoding: .utf8)
+            XCTFail("Rendu en échec :\n" + rapport)
         }
     }
 }
