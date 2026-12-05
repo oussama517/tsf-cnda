@@ -237,6 +237,28 @@ enum B2DigitBoxes {
         "annexe_entreprise_numero_am": [(663.0, 674.1), (676.2, 687.3), (689.2, 700.2), (702.3, 713.4), (715.3, 726.4), (728.4, 739.5), (741.4, 752.5), (754.6, 765.6), (767.5, 778.6)],
     ]
 
+    /// Ordonnée (repère UIKit, origine en haut de la page) du trait du bas des cases de chaque champ.
+    ///
+    /// Les champs du modèle AcroForm ne sont pas alignés sur les cases imprimées, et l'écart varie de
+    /// −0,6 pt (RPPS) à −9 pt (n° AM de l'annexe) : centrer les chiffres sur le champ les faisait flotter
+    /// au-dessus des cases ou tomber sur leur trait (CR CNDA du 30/11/2026 : « les digits doivent être
+    /// renseignés dans les cases correspondantes »). Les chiffres se posent à `digitGap` au-dessus de ce trait.
+    static let lineY: [String: CGFloat] = [
+        "numero_facture": 89.5,
+        "date_facture": 89.5,
+        "beneficiaire_immatriculation": 164.4,
+        "beneficiaire_date_naissance": 178.1,
+        "assure_immatriculation": 228.9,
+        "prescripteur_numero_am": 294.0,
+        "prescripteur_numero_rpps": 307.6,
+        "annexe_numero_facture": 52.0,
+        "annexe_immatriculation": 99.7,
+        "annexe_entreprise_numero_am": 102.6
+    ]
+
+    /// Distance entre la base d'un chiffre et le trait du bas de sa case, en points.
+    static let digitGap: CGFloat = 1.5
+
     /// Les champs dont la valeur est faite de chiffres seuls, un par case.
     static func isBoxed(_ fieldName: String) -> Bool { boxes[fieldName] != nil }
 

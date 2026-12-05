@@ -296,11 +296,14 @@ struct B2FormRenderer {
         _ value: String,
         boxes: [(min: CGFloat, max: CGFloat)],
         in rect: CGRect,
+        lineY: CGFloat?,
         attributes: [NSAttributedString.Key: Any],
         font: UIFont,
         cgContext: CGContext
     ) {
-        let y = rect.midY - font.lineHeight / 2
+        // Base du chiffre posée juste au-dessus du trait du bas de la case ; à défaut de mesure,
+        // centré sur le champ.
+        let y = lineY.map { $0 - B2DigitBoxes.digitGap - font.ascender } ?? rect.midY - font.lineHeight / 2
         UIGraphicsPushContext(cgContext)
         for (index, character) in value.enumerated() {
             let glyph = String(character) as NSString
@@ -345,6 +348,7 @@ struct B2FormRenderer {
                    value.count <= boxes.count,
                    value.allSatisfy({ $0.isASCII && ($0.isLetter || $0.isNumber) }) {
                     Self.drawBoxedCharacters(value, boxes: boxes, in: rect,
+                                             lineY: B2DigitBoxes.lineY[widget.fieldName ?? ""],
                                              attributes: attributes, font: font, cgContext: cgContext)
                     continue
                 }

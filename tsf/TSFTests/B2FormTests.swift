@@ -260,6 +260,9 @@ final class B2FormTests: XCTestCase {
         ]
         for (name, count) in expected {
             XCTAssertEqual(B2DigitBoxes.count(of: name), count, name)
+            // Chaque champ à cases a la ligne de ses cases : sans elle, les chiffres flotteraient ou
+            // tomberaient sur le trait (le champ du modèle n'est pas aligné sur les cases imprimées).
+            XCTAssertNotNil(B2DigitBoxes.lineY[name], name)
             XCTAssertTrue(B2FormField.mainPage.contains(name) || B2FormField.annexPage.contains(name), name)
             // Les cases se suivent de gauche à droite, sans se chevaucher.
             let boxes = B2DigitBoxes.boxes[name] ?? []
