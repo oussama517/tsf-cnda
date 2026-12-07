@@ -1,4 +1,5 @@
 import XCTest
+import CryptoKit
 import PDFKit
 @testable import TSF
 
@@ -256,10 +257,14 @@ final class B2FormTests: XCTestCase {
             "beneficiaire_immatriculation": 15, "assure_immatriculation": 15,
             "beneficiaire_date_naissance": 8,
             "prescripteur_numero_am": 9, "prescripteur_numero_rpps": 11,
-            "annexe_numero_facture": 9, "annexe_immatriculation": 15, "annexe_entreprise_numero_am": 9
+            "annexe_numero_facture": 9, "annexe_immatriculation": 15, "annexe_entreprise_numero_am": 9,
+            "entreprise_identifiant": 9
         ]
         for (name, count) in expected {
             XCTAssertEqual(B2DigitBoxes.count(of: name), count, name)
+            // Chaque champ à cases a la ligne de ses cases : sans elle, les chiffres flotteraient ou
+            // tomberaient sur le trait (le champ du modèle n'est pas aligné sur les cases imprimées).
+            if B2FormField.mainPage.contains(name) { XCTAssertNotNil(B2DigitBoxes.lineY[name], name) }
             XCTAssertTrue(B2FormField.mainPage.contains(name) || B2FormField.annexPage.contains(name), name)
             // Les cases se suivent de gauche à droite, sans se chevaucher.
             let boxes = B2DigitBoxes.boxes[name] ?? []
@@ -277,6 +282,7 @@ final class B2FormTests: XCTestCase {
         XCTAssertEqual(main.text["beneficiaire_immatriculation"], "299999900000071")
         XCTAssertEqual(main.text["prescripteur_numero_am"], "991122334")
         XCTAssertEqual(main.text["prescripteur_numero_rpps"], "10101010101")
+        XCTAssertEqual(main.text["entreprise_identifiant"], "990123456")
         for name in B2DigitBoxes.boxes.keys where main.text[name] != nil {
             let value = main.text[name] ?? ""
             XCTAssertLessThanOrEqual(value.count, B2DigitBoxes.count(of: name), name)
@@ -285,6 +291,21 @@ final class B2FormTests: XCTestCase {
         let annex = B2FormFiller.annexPageValues(for: makeSnapshot(trips: 3), sheet: 0, timeZone: Self.paris)
         XCTAssertEqual(annex.text["annexe_numero_facture"], "002026777")
         XCTAssertEqual(annex.text["annexe_entreprise_numero_am"], "990123456")
+        XCTAssertEqual(annex.text["annexe_feuillet_numero"], "1 / 1")
+    }
+
+    func testPrintedGeometryOnlyConcernsFieldsOfTheMainPage() {
+        // Mesures du fond officiel : l'annexe n'en a aucune (elle reste placée d'après ses widgets).
+        for name in B2PrintedGeometry.checkboxes.keys { XCTAssertTrue(B2FormField.checkboxes.contains(name), name) }
+        for name in B2PrintedGeometry.leaderY.keys { XCTAssertTrue(B2FormField.mainPage.contains(name), name) }
+        for name in B2PrintedGeometry.cells.keys { XCTAssertTrue(B2FormField.mainPage.contains(name), name) }
+        for name in B2DigitBoxes.lineY.keys { XCTAssertTrue(B2FormField.mainPage.contains(name), name) }
+        // 15 cellules du tableau de tarification + 5 cadres (nombre de trajets, taux, 3 totaux), 6 cellules d'en-tête
+        // du tableau « Transport effectué » et 28 de son second tableau (aller et retour), et 14 cases à cocher.
+        XCTAssertEqual(B2PrintedGeometry.cells.count, 54)
+        XCTAssertEqual(B2PrintedGeometry.checkboxes.count, 14)
+        // Une cellule est plus grande qu'une ligne de texte.
+        for (name, cell) in B2PrintedGeometry.cells { XCTAssertGreaterThan(cell.height, 7, name) }
     }
 
     func testSupplementDetailNamesEveryTripAndItsCodes() {
@@ -582,6 +603,21 @@ final class B2FormTests: XCTestCase {
         }
     }
 
+    func testSupplementDetailLongerThanTheModelLimitIsPrintedInFull() throws {
+        // Cas 16 : quatre trajets avec deux suppléments chacun, soit 129 caractères pour une limite de 100 du modèle.
+        let trips = (1...5).map { index in
+            makeTrip(leg: index, departure: "2026-08-20T06:45:00Z", arrival: "2026-08-20T07:20:00Z",
+                     supplement: index == 1 ? nil : "01-03")
+        }
+        let snapshot = makeSnapshot(transports: trips)
+        let detail = B2FormFiller.supplementDetail(of: trips, firstNumber: 1)
+        XCTAssertGreaterThan(detail.count, 100)
+        let output = try makeRenderer().render(snapshot)   // ne doit pas lever valueDoesNotFit
+        XCTAssertTrue(textOf(output.pdf).contains("Trajet n° 5"), "Le détail du trajet 5 ne figure pas.")
+        // Au-delà de la limite relevée, le refus d'un texte coupé reste la règle.
+        XCTAssertGreaterThan(B2FormRenderer.supplementDetailLimit, 129)
+    }
+
     // MARK: - Rendu réel
 
     func testRenderProducesAFlatDocumentWithNoEditableField() throws {
@@ -618,6 +654,32 @@ final class B2FormTests: XCTestCase {
         let second = try renderer.render(snapshot)
         XCTAssertEqual(first.pageCount, second.pageCount)
         XCTAssertEqual(textOf(first.pdf), textOf(second.pdf))
+    }
+
+    func testCarrierSignatureIsDrawnOnlyWhenItsDigestMatches() throws {
+        let renderer = try makeRenderer()
+        let png = try XCTUnwrap(SignatureRasteriser.png(
+            strokes: [[CGPoint(x: 0, y: 40), CGPoint(x: 60, y: 0), CGPoint(x: 120, y: 40)]]))
+        let digest = SHA256.hash(data: png).map { String(format: "%02x", $0) }.joined()
+        let base = makeSnapshot()
+        let signed = B2InvoiceSnapshot(
+            formVersion: base.formVersion, generatedAt: base.generatedAt, company: base.company,
+            invoice: base.invoice, beneficiary: base.beneficiary, insured: base.insured,
+            prescription: base.prescription, transports: base.transports, lines: base.lines,
+            totals: base.totals,
+            companySignature: .init(place: "Villeneuve", signedOn: "2026-08-21",
+                                    signedAt: nil, signatureSHA256: digest),
+            insuredAttestation: base.insuredAttestation)
+
+        let without = try renderer.render(signed)
+        let with = try renderer.render(signed, carrierSignaturePNG: png)
+        XCTAssertNotEqual(without.sha256, with.sha256)
+        try with.pdf.write(to: URL(fileURLWithPath: "/private/tmp/tsf-signature-606b.pdf"))
+
+        // Un tracé qui n'est pas celui de la facture est refusé.
+        XCTAssertThrowsError(try renderer.render(base, carrierSignaturePNG: png)) { error in
+            XCTAssertEqual(error as? B2RenderError, .carrierSignatureMismatch)
+        }
     }
 
     func testUnbalancedPricingIsRefusedBeforeAnythingIsDrawn() throws {
@@ -751,10 +813,22 @@ final class B2RenderHarnessTests: XCTestCase {
             throw DecodingError.dataCorruptedError(in: try d.singleValueContainer(), debugDescription: raw)
         }
         let renderer = try B2FormRenderer()
+        // Chaque fichier est traité à part : une erreur sur un cas n'empêche pas les autres, et sa cause
+        // exacte (décodage, champ, valeur qui ne tient pas) est écrite dans erreurs.txt.
+        var echecs: [String] = []
         for file in files.sorted(by: { $0.lastPathComponent < $1.lastPathComponent }) {
-            let snapshot = try decoder.decode(B2InvoiceSnapshot.self, from: Data(contentsOf: file))
-            let output = try renderer.render(snapshot)
-            try output.pdf.write(to: outDir.appendingPathComponent(file.deletingPathExtension().lastPathComponent + ".pdf"))
+            do {
+                let snapshot = try decoder.decode(B2InvoiceSnapshot.self, from: Data(contentsOf: file))
+                let output = try renderer.render(snapshot)
+                try output.pdf.write(to: outDir.appendingPathComponent(file.deletingPathExtension().lastPathComponent + ".pdf"))
+            } catch {
+                echecs.append("\(file.lastPathComponent) : \(error.localizedDescription) | \(error)")
+            }
+        }
+        if !echecs.isEmpty {
+            let rapport = echecs.joined(separator: "\n")
+            try rapport.write(to: dir.appendingPathComponent("erreurs.txt"), atomically: true, encoding: .utf8)
+            XCTFail("Rendu en échec :\n" + rapport)
         }
     }
 }

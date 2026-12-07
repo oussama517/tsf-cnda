@@ -191,7 +191,7 @@ enum B2FormFiller {
         values.text["entreprise_fait_a"] =
             snapshot.companySignature?.place ?? company.signatureCity ?? ""
         values.text["entreprise_date"] = B2Format.day(snapshot.companySignature?.signedOn)
-        values.text["entreprise_identifiant"] = company.amNumber ?? ""
+        values.text["entreprise_identifiant"] = B2Format.digits(company.amNumber)
         // La signature du transporteur est un TRACÉ, apposé par le moteur de
         // rendu depuis l'actif privé de la facture. Le champ texte reste vide :
         // y écrire un nom vaudrait signature dactylographiée, ce que le
