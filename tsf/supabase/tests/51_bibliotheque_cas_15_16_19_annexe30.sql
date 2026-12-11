@@ -1,4 +1,4 @@
-\echo '-- 51 : bibliothèque de cas alignée sur l''Annexe 30 (cas 15, 16, 18, 19)'
+\echo '-- 51 : bibliothèque de cas alignée sur le Cahier de test v03 (cas 15, 16, 18, 19) — attendus mis à jour par la migration 20261211100000'
 
 -- Les indicateurs par trajet (retour à vide, trajet seul) de la feuille « LISTE DES CAS ANNEXE 30 » se
 -- lisent dans les actes traceurs des feuilles de flux :
@@ -21,10 +21,10 @@ declare
 begin
   for v_cas, v_att in
     select * from (values
-      ('15', '{"NXN":"01","NXF":"01","AB3":"01","AB4":"01","RX1":"01"}'::jsonb),
+      ('15', '{"NXN":"01","NXF":"01","AB0":"01","AB3":"01","RX1":"01"}'::jsonb),
       ('16', '{"NXN":"01","NXF":"02","AB0":"02","AB2":"02","RX1":"02"}'::jsonb),
       ('18', '{"NXN":"01","RX1":"01","TPR":"01"}'::jsonb),
-      ('19', '{"NXN":"01","NXF":"01","RX1":"01","TPR":"01"}'::jsonb)) t(c, a)
+      ('19', '{"NXN":"01","NXF":"01","RX1":"02","TPR":"01"}'::jsonb)) t(c, a)
   loop
     v_inv := public.cnda_prepare_case(v_cas, 'Suite 51 — cas ' || v_cas);
     perform public.transition_invoice(v_inv.id, 'a_facturer');
