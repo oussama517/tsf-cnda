@@ -174,9 +174,15 @@ enum B2FormFiller {
 
         // Dispense et paiement direct : le refus du transport partagé impose le
         // paiement direct sans dispense, ce que le serveur contraint déjà.
+        // CR CNDA du 11/12/2026 (cas 16, maternité à 100 %) : une dispense « partielle » est
+        // incohérente quand la part de l'assuré est nulle — l'organisme règle tout et l'assuré
+        // n'avance rien. Le papier porte alors « totale ». Le fichier B2 n'est pas touché : son
+        // destinataire du règlement reste celui de l'Annexe 30.
+        let partAssureNulle = snapshot.totals.insuredCents == 0 && snapshot.totals.organismeCents > 0
         switch invoice.advanceWaiver {
         case "totale":    values.checked.insert("dispense_avance_totale")
-        case "partielle": values.checked.insert("dispense_avance_partielle")
+        case "partielle":
+            values.checked.insert(partAssureNulle ? "dispense_avance_totale" : "dispense_avance_partielle")
         default: break
         }
         if invoice.directPayment { values.checked.insert("paiement_direct") }
