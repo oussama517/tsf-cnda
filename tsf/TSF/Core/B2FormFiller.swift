@@ -251,15 +251,16 @@ enum B2FormFiller {
         values.text["\(prefix)_conducteur"] = trip.driver?.printedName ?? ""
         values.text["\(prefix)_immatriculation_vehicule"] = trip.vehicle?.registration ?? ""
         values.text["\(prefix)_numero_ads"] = trip.vehicle?.adsNumber ?? ""
-        values.text["\(prefix)_trajet_vide_hospitalisation"] =
-            trip.emptyLegHospitalisation ? "Oui" : "Non"
+        // CR CNDA 15/12 (cahier § 5.1.4, points 012 et 023) : « aller ou retour à vide » et
+        // « TPMR » sont laissées vides ou valorisées par « X » — jamais « Oui »/« Non ».
+        values.text["\(prefix)_trajet_vide_hospitalisation"] = trip.emptyLegHospitalisation ? "X" : ""
         values.text["\(prefix)_tarif_km"] = trip.kmRateCents.map(B2Format.euros) ?? ""
         // Le supplément est imprimé en EUROS ; les numéros de barème figurent au
         // « Détail des suppléments locaux ».
         values.text["\(prefix)_supplement_local"] = supplementAmount(trip)
         values.text["\(prefix)_numero_telepeage"] = trip.tollBadgeNumber ?? ""
         values.text["\(prefix)_peage"] = trip.tollCents > 0 ? B2Format.euros(trip.tollCents) : ""
-        values.text["\(prefix)_tpmr"] = trip.isTpmr ? "Oui" : "Non"
+        values.text["\(prefix)_tpmr"] = trip.isTpmr ? "X" : ""
         return values
     }
 
@@ -356,12 +357,12 @@ enum B2FormFiller {
         values.text[prefix + "conducteur"] = trip.driver?.printedName ?? ""
         values.text[prefix + "immatriculation"] = trip.vehicle?.registration ?? ""
         values.text[prefix + "numero_ads"] = trip.vehicle?.adsNumber ?? ""
-        values.text[prefix + "trajet_vide_hospitalisation"] = trip.emptyLegHospitalisation ? "Oui" : "Non"
+        values.text[prefix + "trajet_vide_hospitalisation"] = trip.emptyLegHospitalisation ? "X" : ""
         values.text[prefix + "tarif_km"] = trip.kmRateCents.map(B2Format.euros) ?? ""
         values.text[prefix + "supplement_local"] = supplementAmount(trip)
         values.text[prefix + "numero_telepeage"] = trip.tollBadgeNumber ?? ""
         values.text[prefix + "peage"] = trip.tollCents > 0 ? B2Format.euros(trip.tollCents) : ""
-        values.text[prefix + "tpmr"] = trip.isTpmr ? "Oui" : "Non"
+        values.text[prefix + "tpmr"] = trip.isTpmr ? "X" : ""
         return values
     }
 }
